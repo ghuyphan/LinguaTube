@@ -18,6 +18,12 @@ binding = "VOCAB_DB"
 database_name = "linguatube-vocab"
 database_id = "35b6faad-cba0-4ad0-8033-f55799d061aa"
 
+# Dedicated D1 Database for durable dictionary & kanji storage
+[[d1_databases]]
+binding = "DICT_DB"
+database_name = "voca-dict"
+database_id = "66b723ca-9a2d-4079-8bed-cfcb91c6b770"
+
 # R2 Bucket for transcript storage
 # Create with: wrangler r2 bucket create linguatube-transcripts
 [[r2_buckets]]
