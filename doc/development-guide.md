@@ -98,8 +98,23 @@ The Express dictionary route uses the Pages handler. To exercise Cloudflare bind
 npm run build:functions
 
 # Run Cloudflare Pages emulation with Wrangler
-npx wrangler pages dev dist/lingua-tube/browser --compatibility-date=2024-12-20
+npx wrangler pages dev dist/lingua-tube/browser --compatibility-date=2026-07-30
 ```
+
+### 3.3. Maintenance Cron Worker (`workers/maintenance-cron/`)
+Cloudflare Pages Functions cannot declare Cron Triggers natively, so scheduled reconciliation (`POST /api/internal/reconcile` and `POST /api/heal-levels?action=reconcile`) is driven by a small standalone Worker:
+
+```bash
+# Test the scheduled handler locally
+npx wrangler dev --config workers/maintenance-cron/wrangler.jsonc --test-scheduled
+curl "http://localhost:8787/__scheduled?cron=*/5+*+*+*+*"
+
+# Configure secret (must match Pages BACKEND_MAINTENANCE_SECRET) and deploy
+npx wrangler secret put BACKEND_MAINTENANCE_SECRET --config workers/maintenance-cron/wrangler.jsonc
+npx wrangler deploy --config workers/maintenance-cron/wrangler.jsonc
+```
+
+For Pages Functions observability, enable **Workers Logs / Traces** in Cloudflare Dashboard (**Workers & Pages → lingua-tube → Settings → Observability**), since Pages `wrangler.toml` does not support the `[observability]` block.
 
 ---
 

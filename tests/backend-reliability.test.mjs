@@ -13,6 +13,7 @@ import { readBoundedBody } from '../functions-src/utils/response-body.js';
 import { translateBatch, translateText } from '../functions-src/providers/lingva.js';
 import { onRequest as tokenizeBatch } from '../functions-src/api/tokenize-batch/[lang].js';
 import { onRequest as tokenizeSingle } from '../functions-src/api/tokenize/[lang].js';
+import { writeKvJson } from '../functions-src/utils/cache-manager.js';
 
 const context = (path, body, env = {}) => ({ request: new Request(`https://voca.study${path}`, {
     method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {})
@@ -349,4 +350,57 @@ test('dictionary upstream honors Retry-After without retrying blocked requests',
     now += 1000;
     assert.equal(await attempt(), 200);
     assert.equal(calls, 2);
+});
+
+test('writeKvJson enforces UTF-8 byte cap, binds context.waitUntil, and swallows errors', async () => {
+    const puts = [];
+    const pending = [];
+    const kv = { async put(k, v, opts) { puts.push({ k, v, opts }); if (k === 'fail') throw new Error('boom'); } };
+    const ctx = { waitUntil(p) { assert.equal(this, ctx); pending.push(p); } };
+
+    assert.equal(writeKvJson(kv, 'small', { a: 1 }, { ttlSeconds: 60, maxBytes: 32, context: ctx }), true);
+    assert.equal(writeKvJson(kv, 'too-big-utf8', { s: '日本語日本語' }, { ttlSeconds: 60, maxBytes: 16, context: ctx }), false);
+    assert.equal(writeKvJson(kv, 'fail', { ok: true }, { ttlSeconds: 60, context: ctx }), true);
+    await Promise.all(pending);
+
+    assert.deepEqual(puts.map(p => p.k), ['small', 'fail']);
+    assert.deepEqual(puts[0].opts, { expirationTtl: 60 });
+});
+
+test('tokenize-batch and translate/batch persist validated results to KV once via waitUntil', async t => {
+    const tokenPuts = [];
+    const tokenPending = [];
+    const tokenKv = {
+        async get() { await new Promise(r => setTimeout(r, 10)); return null; },
+        async put(k, v, opts) { tokenPuts.push({ k, v: JSON.parse(v), opts }); }
+    };
+    const makeTokCtx = () => {
+        const c = context('/api/tokenize-batch/en', { videoId: 'kvPersist01', texts: ['Hello Voca KV'] }, { TRANSCRIPT_CACHE: tokenKv });
+        c.params = { lang: 'en' };
+        c.waitUntil = function (p) { assert.equal(this, c); tokenPending.push(p); };
+        return c;
+    };
+    const tokResponses = await Promise.all([tokenizeBatch(makeTokCtx()), tokenizeBatch(makeTokCtx())]);
+    await Promise.all(tokenPending);
+    assert.equal(tokResponses.every(r => r.status === 200), true);
+    assert.equal(tokenPuts.filter(p => p.k.startsWith('tokens:')).length, 1);
+
+    const trPuts = [];
+    const trPending = [];
+    const trKv = {
+        async get() { return null; },
+        async put(k, v, opts) { trPuts.push({ k, v: JSON.parse(v), opts }); }
+    };
+    t.mock.method(globalThis, 'fetch', async () => Response.json([[['<t id="0">good morning</t>']]]));
+    const makeTrCtx = () => {
+        const c = context('/api/translate/batch', { source: 'ja', target: 'en', texts: ['kv-persist-unique-ohayo'] }, { TRANSCRIPT_CACHE: trKv });
+        c.waitUntil = function (p) { assert.equal(this, c); trPending.push(p); };
+        return c;
+    };
+    const trResponses = await Promise.all([batch(makeTrCtx()), batch(makeTrCtx())]);
+    await Promise.all(trPending);
+    assert.equal(trResponses.every(r => r.status === 200), true);
+    const batchWrites = trPuts.filter(p => p.k.startsWith('trbatch:v2:'));
+    assert.equal(batchWrites.length, 1);
+    assert.deepEqual(batchWrites[0].v.translations, ['good morning']);
 });

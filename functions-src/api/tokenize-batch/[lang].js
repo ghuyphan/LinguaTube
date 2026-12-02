@@ -25,19 +25,22 @@ import {
     SUPPORTED_LEARNING_LANGUAGE_SET
 } from '../../utils/utils.js';
 import { tokenize, isTokenizerReady, getKuromojiTokenizer, isKuromojiSafeToken } from '../../utils/tokenizer.js';
+import { SimpleLRUCache, writeKvJson } from '../../utils/cache-manager.js';
 
-// Tiered rate limiting - anonymous: 50/hr, free: 100/hr, premium: 1000/hr (effectively unlimited)
+// Tiered rate limiting - anonymous: 60/hr, free: 150/hr, pro: 1500/hr, premium: 2000/hr
 const RATE_LIMIT_CONFIG = {
     max: { anonymous: 60, free: 150, pro: 1500, premium: 2000 },
     windowSeconds: 3600,
     keyPrefix: 'tokenize'
 };
 const MAX_BATCH_SIZE = 800;
+const TOKEN_CACHE_TTL_SECONDS = 7 * 24 * 3600;
+const MAX_KV_CACHE_BYTES = 2 * 1024 * 1024;
 
-// In-memory token batch cache across warm Worker isolates (Rule 2: In-Memory First)
-const memTokenBatchCache = new Map();
-const inFlightBatches = new Map();
+// L1 warm-isolate LRU cache (0ms) backed by L2 Cloudflare KV (7-day TTL)
 const MAX_MEM_BATCH_VIDEOS = 100;
+const memTokenBatchCache = new SimpleLRUCache(MAX_MEM_BATCH_VIDEOS, TOKEN_CACHE_TTL_SECONDS * 1000);
+const inFlightBatches = new Map();
 
 function isValidTokensArray(tokens, expectedLength) {
     if (!Array.isArray(tokens) || tokens.length !== expectedLength) return false;
@@ -150,8 +153,7 @@ export async function onRequest(context) {
         // 1. Check warm in-memory cache (0 KV ops, < 0.1ms) — never serve fallback entries
         const memHit = memTokenBatchCache.get(cacheKey);
         if (memHit) {
-            const isExpired = memHit.cachedAt && (Date.now() - memHit.cachedAt > 7 * 24 * 3600 * 1000);
-            if (isExpired || memHit.isFallback || !isValidTokensArray(memHit.tokens, texts.length)) {
+            if (memHit.isFallback || !isValidTokensArray(memHit.tokens, texts.length)) {
                 memTokenBatchCache.delete(cacheKey);
             } else {
                 return jsonResponse(memHit, 200, {
@@ -167,10 +169,6 @@ export async function onRequest(context) {
                 const cached = await TOKEN_CACHE.get(cacheKey, 'json');
                 if (cached && !cached.isFallback && isValidTokensArray(cached.tokens, texts.length)) {
                     console.log(`[Tokenize Batch] Cache hit for ${videoId} (hash: ${textsHash})`);
-                    if (memTokenBatchCache.size >= MAX_MEM_BATCH_VIDEOS) {
-                        const oldest = memTokenBatchCache.keys().next().value;
-                        if (oldest) memTokenBatchCache.delete(oldest);
-                    }
                     const entry = { ...cached, cachedAt: Date.now() };
                     memTokenBatchCache.set(cacheKey, entry);
                     return jsonResponse(entry, 200, {
@@ -202,7 +200,16 @@ export async function onRequest(context) {
             });
         }
 
-        // 4. Deduplicate concurrent in-flight tokenization work (isolated from caller abort/rate state)
+        // 4. Re-check L1 cache after async KV/auth/rate-limit awaits, then deduplicate in-flight work
+        const warmedHit = memTokenBatchCache.get(cacheKey);
+        if (warmedHit && !warmedHit.isFallback && isValidTokensArray(warmedHit.tokens, texts.length)) {
+            return jsonResponse(warmedHit, 200, {
+                'Cache-Control': cacheControl,
+                'X-Cache': 'HIT-MEM',
+                ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt)
+            });
+        }
+
         let inFlight = inFlightBatches.get(cacheKey);
         if (!inFlight) {
             if (inFlightBatches.size >= 8) {
@@ -237,12 +244,13 @@ export async function onRequest(context) {
                     isFallback
                 };
 
-                if (!isFallback) {
-                    if (memTokenBatchCache.size >= MAX_MEM_BATCH_VIDEOS) {
-                        const oldest = memTokenBatchCache.keys().next().value;
-                        if (oldest) memTokenBatchCache.delete(oldest);
-                    }
+                if (!isFallback && isValidTokensArray(computed.tokens, texts.length)) {
                     memTokenBatchCache.set(cacheKey, computed);
+                    writeKvJson(TOKEN_CACHE, cacheKey, computed, {
+                        ttlSeconds: TOKEN_CACHE_TTL_SECONDS,
+                        maxBytes: MAX_KV_CACHE_BYTES,
+                        context
+                    });
                 }
 
                 return computed;

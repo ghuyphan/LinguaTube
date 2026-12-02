@@ -1,0 +1,22 @@
+{
+  "name": "voca-maintenance-cron",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "vars": {
+    "TARGET_ORIGIN": "https://voca.study"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { SimpleLRUCache } from '../../utils/cache-manager.js';
+import { SimpleLRUCache, writeKvJson } from '../../utils/cache-manager.js';
 import { TRANSLATION_RATE_LIMIT } from '../../middlewares/rate-limiter.js';
 /**
  * Batch Translation API (Cloudflare Function)
@@ -6,7 +6,7 @@ import { TRANSLATION_RATE_LIMIT } from '../../middlewares/rate-limiter.js';
  * Route: POST /api/translate/batch
  */
 
-import { jsonResponse, handleOptions, errorResponse, validateBody, sha256, sanitizeLanguage, validateBatchSize, getRequestJson } from '../../utils/utils.js';
+import { jsonResponse, errorResponse, validateBody, sha256, sanitizeLanguage, validateBatchSize, getRequestJson } from '../../utils/utils.js';
 import {
     consumeRateLimitUnits,
     getClientIdentifier,
@@ -19,9 +19,11 @@ import { validateAuthToken, getUserTier } from '../../middlewares/auth.js';
 import { translationsMatchLanguage } from '../../utils/translation-cache.js';
 
 const MAX_BATCH_SIZE = 80;
+const BATCH_CACHE_TTL_SECONDS = 3 * 24 * 3600;
+const MAX_KV_BATCH_BYTES = 256 * 1024;
 
-// In-memory LRU cache for hot phrases across warm Worker isolates (Rule 2: In-Memory First)
-const memPhraseCache = new SimpleLRUCache(1000);
+// L1 warm-isolate LRU caches backed by L2 Cloudflare KV for full batches
+const memPhraseCache = new SimpleLRUCache(1000, 24 * 3600 * 1000);
 
 function getFromMemCache(source, target, text) {
     const key = `${source}:${target}:${text}`;
@@ -34,8 +36,7 @@ function setInMemCache(source, target, text, translation) {
     memPhraseCache.set(key, translation);
 }
 
-// In-memory batch cache across warm Worker isolates
-const memBatchCache = new SimpleLRUCache(200);
+const memBatchCache = new SimpleLRUCache(200, BATCH_CACHE_TTL_SECONDS * 1000);
 const inFlightBatches = new Map();
 
 export async function onRequestPost(context) {
@@ -83,7 +84,6 @@ export async function onRequestPost(context) {
 
         // 1. Check Batch-Level Cache (In-Memory first, then KV read fallback)
         // Cache hits incur ZERO rate limit quota deduction!
-        let translations = new Array(texts.length).fill(null);
         let batchKey = null;
 
         if (texts.length > 0) {
@@ -115,40 +115,44 @@ export async function onRequestPost(context) {
             }
         }
 
+        // Authorize and meter each miss independently, even when provider work is shared.
+        const uniqueTexts = new Set(texts.map(text => text.trim()).filter(Boolean));
+        const translationMap = new Map();
+        const uncachedTexts = [];
+        for (const text of uniqueTexts) {
+            const cached = getFromMemCache(source, target, text);
+            if (cached) translationMap.set(text, cached);
+            else uncachedTexts.push(text);
+        }
+        const consumeAmount = uncachedTexts.length;
+        const authResult = consumeAmount ? await validateAuthToken(request, env, { accessState: 'cached' }) : { valid: false };
+        if (authResult.response) return authResult.response;
+        const tier = authResult.valid ? getUserTier(authResult.user) : 'anonymous';
+        const rateCheck = await consumeRateLimitUnits(
+            env.TRANSCRIPT_CACHE, getClientIdentifier(request, authResult),
+            getTieredConfig(TRANSLATION_RATE_LIMIT, tier), consumeAmount, context
+        );
+        if (!rateCheck.allowed) return rateLimitResponse(rateCheck.resetAt);
+
+        // Re-check L1 cache after async KV/auth/rate-limit awaits before starting upstream work
+        const warmedBatch = batchKey && memBatchCache.get(batchKey);
+        if (warmedBatch && Array.isArray(warmedBatch) && warmedBatch.length === texts.length) {
+            return jsonResponse({ translations: warmedBatch }, 200, {
+                'X-Cache': 'HIT-MEM',
+                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
+            });
+        }
+
         const existing = batchKey && inFlightBatches.get(batchKey);
         if (existing) {
-            const shared = await existing;
-            if (shared.ok) return jsonResponse(await shared.clone().json(), 200, { 'X-Cache': 'HIT-INFLIGHT' });
+            return jsonResponse({ translations: await existing }, 200, {
+                'X-Cache': 'HIT-INFLIGHT',
+                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
+            });
         }
         const run = async () => {
-            // Cache misses consume approximate quota for uncached phrases only
-            // Extract unique non-empty texts to translate (deduplication)
-            const uniqueTexts = Array.from(new Set(texts.map(t => t.trim()).filter(Boolean)));
-            const translationMap = new Map();
-            const uncachedTexts = [];
-            for (const text of uniqueTexts) {
-                const cached = getFromMemCache(source, target, text);
-                if (cached) translationMap.set(text, cached);
-                else uncachedTexts.push(text);
-            }
-            const consumeAmount = uncachedTexts.length;
-
-            // Rate limit by number of unique texts
-            const authResult = consumeAmount ? await validateAuthToken(request, env, { accessState: 'cached' }) : { valid: false };
-            if (authResult.response) return authResult.response;
-            const tier = authResult.valid ? getUserTier(authResult.user) : 'anonymous';
-            const rateLimitConfig = getTieredConfig(TRANSLATION_RATE_LIMIT, tier);
-            const clientId = getClientIdentifier(request, authResult);
-
-            const rateCheck = await consumeRateLimitUnits(env.TRANSCRIPT_CACHE, clientId, rateLimitConfig, consumeAmount, context);
-            if (!rateCheck.allowed) {
-                return rateLimitResponse(rateCheck.resetAt);
-            }
-
             // 3. Translate only uncached items
-            let isFreshTranslation = false;
             if (uncachedTexts.length > 0) {
-                isFreshTranslation = true;
                 const batchResults = await translateBatch(uncachedTexts, source, target, { deadline });
 
                 uncachedTexts.forEach((text, i) => {
@@ -160,7 +164,7 @@ export async function onRequestPost(context) {
             }
 
             // Map results back to original text sequence
-            translations = texts.map(text => {
+            let translations = texts.map(text => {
                 if (!text || !text.trim()) return text;
                 return translationMap.get(text.trim()) || (source === target ? text : null);
             });
@@ -177,25 +181,33 @@ export async function onRequestPost(context) {
                 translations = texts.map(text => (!text || !text.trim()) ? text : null);
             }
 
-            // 4. Save batch to in-memory cache (Rule 2: Preserves 1,000 writes/day KV quota)
-            // Note: Permanent full-transcript caching is handled by Cloudflare R2 via SubtitleService / dual-subtitles.js
+            // 4. Persist validated batches to L1 memory + L2 KV (best-effort via waitUntil)
+            // Note: Permanent full-transcript caching is handled by Cloudflare R2 via dual-subtitles.js
             const allSucceeded = matchesTarget && translations.every(t => typeof t === 'string' && t.length > 0);
             if (batchKey && allSucceeded) {
                 memBatchCache.set(batchKey, translations);
+                writeKvJson(env.TRANSCRIPT_CACHE, batchKey, { translations, cachedAt: Date.now() }, {
+                    ttlSeconds: BATCH_CACHE_TTL_SECONDS,
+                    maxBytes: MAX_KV_BATCH_BYTES,
+                    context
+                });
             }
 
-            return jsonResponse({ translations }, 200, {
-                'X-Cache': isFreshTranslation ? 'MISS' : 'HIT-MEM',
-                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
-            });
+            return translations;
         };
+
         const pending = run();
         if (batchKey && inFlightBatches.size < 100) {
             inFlightBatches.set(batchKey, pending);
-            try { return (await pending).clone(); }
-            finally { if (inFlightBatches.get(batchKey) === pending) inFlightBatches.delete(batchKey); }
         }
-        return await pending;
+        try {
+            return jsonResponse({ translations: await pending }, 200, {
+                'X-Cache': consumeAmount ? 'MISS' : 'HIT-MEM',
+                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
+            });
+        } finally {
+            if (inFlightBatches.get(batchKey) === pending) inFlightBatches.delete(batchKey);
+        }
 
     } catch (error) {
         console.error('[Translate Batch] Error:', error);

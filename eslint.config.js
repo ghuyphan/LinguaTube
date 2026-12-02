@@ -11,7 +11,7 @@ module.exports = tseslint.config(
     ],
   },
   {
-    files: ['functions-src/**/*.js'],
+    files: ['functions-src/**/*.js', 'workers/**/*.js'],
     extends: [eslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2022,

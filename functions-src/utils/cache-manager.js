@@ -11,6 +11,33 @@
 const memCache = new Map();
 const inFlightFetches = new Map();
 const MAX_MEM_CACHE_ENTRIES = 500;
+const textEncoder = new TextEncoder();
+
+/**
+ * Best-effort bounded JSON write to Cloudflare KV via context.waitUntil.
+ * Never throws and avoids full UTF-8 encoding unless near maxBytes.
+ */
+export function writeKvJson(kv, key, value, { ttlSeconds, maxBytes, context } = {}) {
+    if (!kv || !key) return false;
+    let serialized;
+    try {
+        serialized = JSON.stringify(value);
+    } catch {
+        return false;
+    }
+    if (maxBytes) {
+        if (serialized.length > maxBytes) return false;
+        if (serialized.length * 3 > maxBytes && textEncoder.encode(serialized).byteLength > maxBytes) return false;
+    }
+    const options = ttlSeconds ? { expirationTtl: ttlSeconds } : undefined;
+    const putPromise = Promise.resolve()
+        .then(() => kv.put(key, serialized, options))
+        .catch(() => {});
+    if (context?.waitUntil) {
+        try { context.waitUntil(putPromise); } catch {}
+    }
+    return true;
+}
 
 /** Share pending work by cache key within a warm isolate. */
 export function coalesceCacheFetch(key, fetchFn) {

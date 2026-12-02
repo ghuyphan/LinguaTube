@@ -251,6 +251,9 @@ lingua-tube/
 │
 ├── functions/                 # COMPILED FUNCTIONS (DO NOT EDIT DIRECTLY)
 │
+├── workers/                   # Standalone Cloudflare Workers (non-Pages)
+│   └── maintenance-cron/      # 5-min Cron Worker for /api/internal/reconcile & /api/heal-levels
+│
 ├── server/                    # Local Express Dev Server
 │   ├── server.js              # Dev mock & live Innertube (youtubei.js) caption fetcher
 │   └── transcripts_cache/     # Local disk cache for dev transcripts
