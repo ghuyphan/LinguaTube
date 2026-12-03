@@ -14,7 +14,8 @@ export async function fixture(t) {
     sqlite.exec(await readFile(new URL('../../db/migrations/d1/20261114_primary_language.sql',import.meta.url),'utf8'));
     sqlite.exec(await readFile(new URL('../../db/migrations/d1/20261121_elevenlabs_asr.sql',import.meta.url),'utf8'));
     for (const name of ['20261120_video_catalog_index.sql', '20261120_video_catalog_reverse_index.sql',
-        '20261122_add_embed_blocked.sql', '20261123_video_region_availability.sql']) {
+        '20261122_add_embed_blocked.sql', '20261123_video_region_availability.sql',
+        '20261201_video_view_count.sql']) {
         sqlite.exec(await readFile(new URL(`../../db/migrations/d1/${name}`, import.meta.url), 'utf8'));
     }
     const db={prepare(sql){
