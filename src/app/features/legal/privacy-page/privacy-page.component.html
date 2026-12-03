@@ -77,31 +77,21 @@
         <span class="summary-note__tape" aria-hidden="true"></span>
         <h2 class="summary-note__title">
           <app-icon name="clipboard-check" [size]="17" />
-          <span>{{ i18n.t('legal.privacySummaryTitle') }}</span>
+          <span>{{ sidebar().title }}</span>
         </h2>
         <ul class="summary-list">
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.privacySummaryNoAdsTitle') }}:</strong> {{ i18n.t('legal.privacySummaryNoAdsDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.privacySummaryGuestTitle') }}:</strong> {{ i18n.t('legal.privacySummaryGuestDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.privacySummarySyncTitle') }}:</strong> {{ i18n.t('legal.privacySummarySyncDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.privacySummaryControlTitle') }}:</strong> {{ i18n.t('legal.privacySummaryControlDesc') }}</span>
-          </li>
+          @for (item of sidebar().items; track $index) {
+            <li class="summary-item">
+              <app-icon name="check" [size]="15" class="summary-check" />
+              <span><strong>{{ item.title }}:</strong> {{ item.desc }}</span>
+            </li>
+          }
         </ul>
       </div>
 
       <div class="legal-contact-card">
-        <strong>{{ i18n.t('legal.privacyContactTitle') }}</strong>
-        <p>{{ i18n.t('legal.privacyContactBody') }}</p>
+        <strong>{{ sidebar().contactTitle }}</strong>
+        <p>{{ sidebar().contactBody }}</p>
         <a href="mailto:giahuyphan0110@gmail.com">giahuyphan0110&#64;gmail.com</a>
       </div>
     </aside>

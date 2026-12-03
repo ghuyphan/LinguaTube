@@ -85,31 +85,21 @@
         <span class="summary-note__tape" aria-hidden="true"></span>
         <h2 class="summary-note__title">
           <app-icon name="clipboard-check" [size]="17" />
-          <span>{{ i18n.t('legal.termsSummaryTitle') }}</span>
+          <span>{{ sidebar().title }}</span>
         </h2>
         <ul class="summary-list">
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.termsSummaryVideoTitle') }}:</strong> {{ i18n.t('legal.termsSummaryVideoDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.termsSummaryDataTitle') }}:</strong> {{ i18n.t('legal.termsSummaryDataDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.termsSummaryNoAdsTitle') }}:</strong> {{ i18n.t('legal.termsSummaryNoAdsDesc') }}</span>
-          </li>
-          <li class="summary-item">
-            <app-icon name="check" [size]="15" class="summary-check" />
-            <span><strong>{{ i18n.t('legal.termsSummaryGuestTitle') }}:</strong> {{ i18n.t('legal.termsSummaryGuestDesc') }}</span>
-          </li>
+          @for (item of sidebar().items; track $index) {
+            <li class="summary-item">
+              <app-icon name="check" [size]="15" class="summary-check" />
+              <span><strong>{{ item.title }}:</strong> {{ item.desc }}</span>
+            </li>
+          }
         </ul>
       </div>
 
       <div class="legal-contact-card">
-        <strong>{{ i18n.t('legal.termsContactTitle') }}</strong>
-        <p>{{ i18n.t('legal.termsContactBody') }}</p>
+        <strong>{{ sidebar().contactTitle }}</strong>
+        <p>{{ sidebar().contactBody }}</p>
         <a href="mailto:giahuyphan0110@gmail.com">giahuyphan0110&#64;gmail.com</a>
       </div>
     </aside>

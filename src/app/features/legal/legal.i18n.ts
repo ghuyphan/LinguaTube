@@ -1067,3 +1067,126 @@ export const PRIVACY_SECTIONS: Record<UILanguage, readonly LegalSection[]> = {
     }
   ]
 };
+
+export interface LegalSidebarSummary {
+  title: string;
+  items: readonly { title: string; desc: string }[];
+  contactTitle: string;
+  contactBody: string;
+}
+
+export const TERMS_SIDEBAR: Record<UILanguage, LegalSidebarSummary> = {
+  en: {
+    title: 'Terms Summary',
+    items: [
+      { title: 'Video Playback', desc: "Videos play through YouTube's official player under YouTube's Terms of Service. Voca never stores or distributes video files." },
+      { title: 'Your Study Data', desc: 'You own your saved words, custom definitions, and decks. We store them only to sync across your devices.' },
+      { title: 'No Ad Trackers', desc: 'We do not sell your personal data or run third-party ad trackers.' },
+      { title: 'Guest or Synced', desc: 'Study offline as a guest without an account, or sign in with Google to sync across devices.' }
+    ],
+    contactTitle: 'Questions?',
+    contactBody: 'Email us anytime about these terms or your account.'
+  },
+  vi: {
+    title: 'Tóm tắt điều khoản',
+    items: [
+      { title: 'Phát video', desc: 'Video phát qua trình phát chính thức của YouTube theo Điều khoản của YouTube. Voca không lưu trữ hay phân phối tệp video.' },
+      { title: 'Dữ liệu học tập của bạn', desc: 'Bạn sở hữu từ vựng đã lưu, định nghĩa riêng và bộ thẻ. Chúng tôi chỉ lưu để đồng bộ giữa các thiết bị của bạn.' },
+      { title: 'Không theo dõi quảng cáo', desc: 'Chúng tôi không bán dữ liệu cá nhân hay chạy mã theo dõi quảng cáo bên thứ ba.' },
+      { title: 'Khách hoặc đồng bộ', desc: 'Học ngoại tuyến không cần tài khoản, hoặc đăng nhập bằng Google để đồng bộ giữa các thiết bị.' }
+    ],
+    contactTitle: 'Có câu hỏi?',
+    contactBody: 'Gửi email cho chúng tôi bất cứ lúc nào về điều khoản hoặc tài khoản của bạn.'
+  },
+  ja: {
+    title: '規約の要点',
+    items: [
+      { title: '動画の再生', desc: '動画はYouTube公式プレイヤーで再生され、YouTubeの利用規約が適用されます。Vocaは動画ファイルを保存・配布しません。' },
+      { title: '学習データの所有権', desc: '保存した単語、カスタム定義、デッキはあなたのものです。端末間の同期のためだけに保存します。' },
+      { title: '広告トラッキングなし', desc: '個人データの販売や第三者の広告トラッカーの実行は行いません。' },
+      { title: 'ゲスト利用または同期', desc: 'アカウントなしでオフライン学習することも、Googleでログインして端末間で同期することもできます。' }
+    ],
+    contactTitle: 'ご質問ですか？',
+    contactBody: '規約やアカウントについていつでもメールでお問い合わせください。'
+  },
+  ko: {
+    title: '약관 요약',
+    items: [
+      { title: '영상 재생', desc: '영상은 YouTube 공식 플레이어로 재생되며 YouTube 약관이 적용됩니다. Voca는 영상 파일을 저장하거나 배포하지 않습니다.' },
+      { title: '학습 데이터 소유권', desc: '저장한 단어, 직접 적은 뜻, 플래시카드 덱은 모두 사용자 소유이며 기기 간 동기화를 위해서만 저장됩니다.' },
+      { title: '광고 추적 없음', desc: '개인정보를 판매하거나 제3자 광고 추적 스크립트를 실행하지 않습니다.' },
+      { title: '게스트 또는 동기화', desc: '계정 없이 오프라인으로 학습하거나 Google로 로그인해 여러 기기에서 동기화할 수 있습니다.' }
+    ],
+    contactTitle: '문의가 있으신가요?',
+    contactBody: '약관이나 계정에 대해 언제든 이메일로 문의해 주세요.'
+  },
+  zh: {
+    title: '条款摘要',
+    items: [
+      { title: '视频播放', desc: '视频通过 YouTube 官方播放器播放并遵守 YouTube 服务条款。Voca 不会存储或分发视频文件。' },
+      { title: '你的学习数据', desc: '你拥有自己保存的生词、自定义释义和卡组。我们仅用于在你自己的设备间同步。' },
+      { title: '无广告追踪', desc: '我们不会出售你的个人数据，也不会运行第三方广告追踪脚本。' },
+      { title: '访客或云同步', desc: '无需注册即可作为访客离线学习，或使用 Google 登录在多设备间同步。' }
+    ],
+    contactTitle: '有疑问？',
+    contactBody: '关于这些条款或你的账号，随时发邮件联系我们。'
+  }
+};
+
+export const PRIVACY_SIDEBAR: Record<UILanguage, LegalSidebarSummary> = {
+  en: {
+    title: 'Privacy at a Glance',
+    items: [
+      { title: 'No Ad Networks', desc: 'We do not track you across sites, sell your data, or run marketing pixels.' },
+      { title: 'Offline Guest Mode', desc: 'Without an account, your flashcards, watch history, and word lists stay only on your device.' },
+      { title: 'Protected Cloud Sync', desc: 'Signed-in accounts sync through Supabase with Row Level Security so only your account can read or write your data.' },
+      { title: 'Full Data Control', desc: 'Export your word lists or request full deletion of your account and synced data anytime.' }
+    ],
+    contactTitle: 'Privacy questions?',
+    contactBody: 'Email us anytime for data exports or account deletion.'
+  },
+  vi: {
+    title: 'Tóm tắt bảo mật',
+    items: [
+      { title: 'Không mạng quảng cáo', desc: 'Chúng tôi không theo dõi bạn trên các trang web khác, không bán dữ liệu và không gắn pixel quảng cáo.' },
+      { title: 'Chế độ khách ngoại tuyến', desc: 'Khi không đăng nhập, thẻ nhớ, lịch sử xem và danh sách từ chỉ nằm trên thiết bị của bạn.' },
+      { title: 'Đồng bộ đám mây an toàn', desc: 'Tài khoản đã đăng nhập đồng bộ qua Supabase với Row Level Security để chỉ bạn mới truy cập được dữ liệu của mình.' },
+      { title: 'Toàn quyền với dữ liệu', desc: 'Xuất danh sách từ vựng hoặc yêu cầu xóa toàn bộ tài khoản và dữ liệu đồng bộ bất cứ lúc nào.' }
+    ],
+    contactTitle: 'Thắc mắc về bảo mật?',
+    contactBody: 'Gửi email cho chúng tôi bất cứ lúc nào để xuất dữ liệu hoặc xóa tài khoản.'
+  },
+  ja: {
+    title: 'プライバシーの要点',
+    items: [
+      { title: '広告ネットワークなし', desc: '他サイトをまたぐ追跡、データの販売、マーケティングピクセルの設置は行いません。' },
+      { title: 'オフラインのゲスト利用', desc: 'ログインしない場合、暗記カード・視聴履歴・単語帳はお使いの端末内だけに保存されます。' },
+      { title: '保護されたクラウド同期', desc: 'ログイン済みのアカウントはRow Level Securityで保護されたSupabaseで同期され、本人以外は読み書きできません。' },
+      { title: 'データの管理権', desc: 'いつでも単語帳をエクスポートしたり、アカウントと同期データの完全削除を依頼したりできます。' }
+    ],
+    contactTitle: 'プライバシーに関するご質問',
+    contactBody: 'データのエクスポートやアカウント削除はいつでもメールでご連絡ください。'
+  },
+  ko: {
+    title: '개인정보 요약',
+    items: [
+      { title: '광고 네트워크 없음', desc: '웹사이트 간 추적, 데이터 판매, 마케팅 픽셀을 사용하지 않습니다.' },
+      { title: '오프라인 게스트 모드', desc: '로그인하지 않으면 플래시카드, 시청 기록, 단어장이 모두 내 기기에만 저장됩니다.' },
+      { title: '안전한 클라우드 동기화', desc: '로그인한 계정은 Row Level Security가 적용된 Supabase로 동기화되어 본인 계정만 데이터에 접근할 수 있습니다.' },
+      { title: '데이터 제어권', desc: '언제든 단어장을 내보내거나 계정과 동기화된 데이터의 완전 삭제를 요청할 수 있습니다.' }
+    ],
+    contactTitle: '개인정보 문의',
+    contactBody: '데이터 내보내기나 계정 삭제는 언제든 이메일로 문의해 주세요.'
+  },
+  zh: {
+    title: '隐私概览',
+    items: [
+      { title: '无广告网络', desc: '我们不跨站追踪你，不出售你的数据，也不使用营销像素。' },
+      { title: '离线访客模式', desc: '不登录时，你的闪卡、观看记录和生词本仅保存在当前设备上。' },
+      { title: '受保护的云同步', desc: '登录账号通过受行级安全策略（RLS）保护的 Supabase 同步，只有你本人可以读写数据。' },
+      { title: '完全掌控数据', desc: '你可以随时导出词表，或申请彻底删除账号及所有同步记录。' }
+    ],
+    contactTitle: '隐私相关问题？',
+    contactBody: '如需导出数据或删除账号，随时发邮件联系我们。'
+  }
+};
