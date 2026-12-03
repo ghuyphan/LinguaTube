@@ -2,7 +2,7 @@
 export const routes = [
  ['diamonds','GET'], ['dict','GET'], ['dual-subtitles','POST'], ['elevenlabs-webhook','POST'], ['geo','GET'],
  ['gladia-webhook','POST'], ['grammar','GET'], ['grammar-detect','POST'], ['heal-levels','POST'], ['internal/reconcile','POST'],
- ['kanji','GET'], ['leaderboard','GET'], ['payment/check-status','GET'],
+ ['kanji','GET'], ['leaderboard','GET'], ['og/card','GET'], ['payment/check-status','GET'],
  ['payment/create-order','POST'], ['payment/revenuecat-webhook','POST'], ['payment/webhook','POST'],
  ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'],
  ['transcript','POST'], ['translate/[[path]]','GET'], ['translate/batch','POST'],
@@ -17,8 +17,8 @@ const signed = { Authorization: `Bearer ${validToken}` };
 // Every public route passes through the real middleware for size/bot controls.
 for (const [route,method] of routes) {
  if (route === 'elevenlabs-webhook') continue;
- const webhook = ['payment/webhook','payment/revenuecat-webhook','gladia-webhook','internal/reconcile'].includes(route);
- if (!webhook) add('bot rejected',route,{method,headers:{'User-Agent':'python-requests/2.31'},body:method==='POST'?{}:undefined,status:403,noUpstream:true});
+ const skipBot = ['payment/webhook','payment/revenuecat-webhook','gladia-webhook','internal/reconcile','og/card'].includes(route);
+ if (!skipBot) add('bot rejected',route,{method,headers:{'User-Agent':'python-requests/2.31'},body:method==='POST'?{}:undefined,status:403,noUpstream:true});
  if (method==='POST' || ['tts','video-info','video-category','leaderboard'].includes(route)) {
   add('oversized streamed body rejected',route,{method:'POST',raw:'x'.repeat(2*1024*1024+1),status:413,noUpstream:true});
   for(const raw of ['{', 'null','[]','"text"','true','42','']) add(`invalid JSON object ${JSON.stringify(raw)}`,route,{method:'POST',raw,status:raw===''&&['heal-levels','internal/reconcile'].includes(route)?401:400,noUpstream:true});
@@ -28,7 +28,7 @@ for (const route of ['video-category','video-level','payment/create-order']) {
  for (const Authorization of [undefined,'Bearer bad','Basic abc',`Bearer fixture.${btoa(JSON.stringify({sub:'x',exp:1}))}.fixture`])
   add(`unauthenticated write ${Authorization||'missing'}`,route,{method:'POST',body:{videoId:'abcdefghijk',category:'news',language:'en',level:'CEFR B1'},headers:Authorization?{Authorization}:{},status:401,noUpstream:true});
 }
-for(const route of ['dict','kanji','video-info','dual-subtitles','translate/[[path]]']) add('missing required query',route,{method:'GET',status:400,noUpstream:true});
+for(const route of ['dict','kanji','og/card','video-info','dual-subtitles','translate/[[path]]']) add('missing required query',route,{method:'GET',status:400,noUpstream:true});
 add('level status requires a video and language','video-level',{method:'GET',status:400,noUpstream:true});
 add('level status reads an unknown video without starting grading','video-level',{
  method:'GET',query:{videoId:'abcdefghijk',language:'en'},status:200,noUpstream:true

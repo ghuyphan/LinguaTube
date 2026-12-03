@@ -40,8 +40,15 @@ async function handleApiMiddleware(context) {
     const path = new URL(request.url).pathname.replace(/\/$/, '');
     // The Scribe endpoint bounds and authenticates its raw payload before parsing.
     if (path === '/api/elevenlabs-webhook') return next();
-    const webhook = ['/api/payment/webhook', '/api/payment/revenuecat-webhook', '/api/gladia-webhook', '/api/internal/reconcile'].includes(path);
-    if (!webhook) {
+    // Public OG image proxy must remain fetchable by social preview crawlers.
+    const skipBotCheck = [
+        '/api/payment/webhook',
+        '/api/payment/revenuecat-webhook',
+        '/api/gladia-webhook',
+        '/api/internal/reconcile',
+        '/api/og/card',
+    ].includes(path);
+    if (!skipBotCheck) {
         const botCheck = checkBot(request);
         if (botCheck.isBot) {
             return jsonResponse({ error: 'Access denied: automated requests not allowed', code: 'BOT_DETECTED' }, 403);
