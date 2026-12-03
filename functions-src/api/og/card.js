@@ -12,6 +12,7 @@
  */
 
 import { normalizeReferralCode } from '../../services/og-preview.service.js';
+import { jsonResponse } from '../../utils/utils.js';
 
 const DEFAULT_SUPABASE_URL = 'https://edbkvzviqeulwzcnrrlb.supabase.co';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -49,7 +50,7 @@ async function serveStaticFallback(request, env, fallbackPath) {
 export async function handleOgCardProxy(context, { fetchImpl = fetch, cacheStorage = null } = {}) {
   const { request, env, waitUntil } = context;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
-    return new Response('Method Not Allowed', { status: 405, headers: SECURITY_HEADERS });
+    return jsonResponse({ error: 'Method Not Allowed' }, 405, SECURITY_HEADERS, request);
   }
 
   const url = new URL(request.url);
@@ -72,7 +73,7 @@ export async function handleOgCardProxy(context, { fetchImpl = fetch, cacheStora
     upstreamQuery = `kind=learner&id=${encodeURIComponent(id)}`;
     fallbackPath = '/og-profile.png';
   } else {
-    return new Response('Invalid card kind', { status: 400, headers: SECURITY_HEADERS });
+    return jsonResponse({ error: 'Invalid card kind' }, 400, SECURITY_HEADERS, request);
   }
 
   const edgeCache = cacheStorage ?? (typeof caches !== 'undefined' ? caches.default : null);
