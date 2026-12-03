@@ -22,7 +22,7 @@ test('subscriber failure releases a durable claim for retry instead of confirmin
         if(url.includes('/finish_revenuecat_event')){finish=JSON.parse(options.body);return Response.json(true);}
         throw new Error(`Unexpected request ${url}`);
     });
-    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}),false);
+    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}),'deferred');
     assert.equal(finish.p_success,false);
 });
 test('transfer recovery resumes only the unfinished identity in a partial batch',async t=>{
@@ -34,7 +34,7 @@ test('transfer recovery resumes only the unfinished identity in a partial batch'
         if(url.includes('/finish_revenuecat_event'))return Response.json(true);
         throw new Error(`Unexpected request ${url}`);
     });
-    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}),true);
+    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}),'confirmed');
     assert.equal(lookups.length,1);assert.ok(lookups[0].endsWith(second));assert.equal(applied.p_user_id,second);assert.deepEqual(applied.p_grants,[]);
 });
 test('maintenance rejects missing and incorrect dedicated secrets before storage access',async()=>{
@@ -75,6 +75,26 @@ test('subscriber recovery defers rate-limited work for Retry-After', async t => 
         if (url.includes('/finish_revenuecat_event')) { finish=JSON.parse(options.body); return Response.json(true); }
         throw new Error('Unexpected request');
     });
-    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}), false);
+    assert.equal(await recoverRevenueCatEvent({REVENUECAT_SECRET_API_KEY:'provider',SUPABASE_SERVICE_ROLE_KEY:'service'}), 'deferred');
     assert.equal(finish.p_retry_after, 900);
+});
+
+test('subscriber recovery distinguishes empty inbox and unconfirmed finishes', async t => {
+    let job = null;
+    let finish = false;
+    t.mock.method(globalThis, 'fetch', async url => {
+        if (url.includes('/claim_revenuecat_event')) return Response.json(job);
+        if (url.includes('api.revenuecat.com')) {
+            return Response.json({ request_date_ms: Date.now(), subscriber: { entitlements: {} } });
+        }
+        if (url.includes('/apply_revenuecat_snapshot')) return Response.json(true);
+        if (url.includes('/finish_revenuecat_event')) return Response.json(finish);
+        throw new Error('Unexpected fetch');
+    });
+    const env = { REVENUECAT_SECRET_API_KEY: 'provider', SUPABASE_SERVICE_ROLE_KEY: 'service' };
+    assert.equal(await recoverRevenueCatEvent(env), 'empty');
+    job = { event_id: 'fixture', lease_token: 'lease', user_ids: [uid] };
+    assert.equal(await recoverRevenueCatEvent(env), 'unconfirmed');
+    finish = true;
+    assert.equal(await recoverRevenueCatEvent(env), 'confirmed');
 });

@@ -113,6 +113,7 @@ CREATE TABLE IF NOT EXISTS video_languages (
   levels TEXT DEFAULT '{}',
   category TEXT DEFAULT 'general',
   tags TEXT DEFAULT '[]',
+  view_count INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER DEFAULT (strftime('%s', 'now')),
   updated_at INTEGER DEFAULT (strftime('%s', 'now'))
 );
@@ -176,3 +177,14 @@ CREATE TABLE IF NOT EXISTS video_grading_jobs (
 );
 CREATE INDEX IF NOT EXISTS idx_video_grading_jobs_due
 ON video_grading_jobs (grader_version, due_at, video_id, language) WHERE state='pending';
+
+-- Per-viewer UTC-day deduplication for global video view counts
+CREATE TABLE IF NOT EXISTS video_view_dedupe (
+  video_id TEXT NOT NULL,
+  viewer_key TEXT NOT NULL,
+  view_day INTEGER NOT NULL,
+  PRIMARY KEY (video_id, viewer_key, view_day)
+) WITHOUT ROWID;
+
+CREATE INDEX IF NOT EXISTS idx_video_view_dedupe_day
+  ON video_view_dedupe (view_day);

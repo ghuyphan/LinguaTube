@@ -36,6 +36,17 @@ test('official metadata cache, quota and fresh verification execute in workerd/D
     const body=await display.json();assert.equal(body.title,'Official fixture title');assert.equal(body.category,'vlog');assert.equal(body.youtubeCategoryId,'22');
     assert.equal((await db.prepare('SELECT title FROM video_languages').first()).title,'Official fixture title');
     assert.equal(body.playbackAvailability,'region_blocked');
+    const before = await db.prepare('SELECT metadata_observed_at, updated_at FROM video_languages').first();
+    await db.prepare('UPDATE video_languages SET primary_language = ?, ai_languages = ?, sub_languages = ?')
+        .bind('vi', '["zh"]', '["zh","vi"]').run();
+    const corrected = await mf.dispatchFetch('https://fixture.invalid/?details&videoId=abcdefghijk');
+    assert.equal(corrected.status, 200, await corrected.clone().text());
+    assert.equal((await corrected.json()).primaryLanguage, 'zh');
+    assert.deepEqual(
+        await db.prepare('SELECT primary_language, sub_languages, metadata_observed_at, updated_at FROM video_languages').first(),
+        { ...before, primary_language: 'zh', sub_languages: '["zh","vi"]' }
+    );
+
     assert.equal(display.headers.get('Cache-Control'),'private, no-store');
     assert.equal(calls,2);
     assert.equal((await db.prepare('SELECT requests FROM video_metadata_api_budget').first()).requests,2);

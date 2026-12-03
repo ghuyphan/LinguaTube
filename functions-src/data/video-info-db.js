@@ -25,6 +25,10 @@ const recommendationCandidates = new WeakMap();
 const dbsWithoutTagsColumn = new WeakSet();
 const dbsWithoutCatalogIndex = new WeakSet();
 const dbsWithoutSearchText = new WeakSet();
+const videoViewDedupeCaches = new WeakMap();
+const VIDEO_VIEW_DEDUPE_CACHE_SIZE = 2000;
+const VIDEO_VIEW_DEDUPE_TTL_MS = 60 * 60 * 1000;
+const VIDEO_VIEW_DEDUPE_RETENTION_DAYS = 3;
 const RECOMMENDATION_CANDIDATE_TTL_MS = 15_000;
 const EDGE_CANDIDATE_TTL_SECONDS = 60;
 const MAX_RECOMMENDATION_CANDIDATE_KEYS = 20;
@@ -103,7 +107,8 @@ export function parseVideoLanguageRow(row) {
         primaryLanguage: normalizePrimaryLanguage(row.primary_language),
         embedBlocked: !!row.embed_blocked,
         regionRestriction: row.region_restriction || null,
-        tags: parsedTags
+        tags: parsedTags,
+        viewCount: Math.max(0, Math.trunc(Number(row.view_count) || 0))
     };
 }
 
@@ -1090,7 +1095,7 @@ async function loadRecommendationCandidates(db, r2, lang, targetTier, category, 
         return { videos: cached.videos, fromCache: true };
     }
     const edge = typeof caches !== 'undefined' ? caches.default : null;
-    const edgeKey = 'https://voca.study/__internal/rec-pool/v3/' + [epoch, lang, targetTier || 'all', category || 'all', country || 'unknown', useAssetGenerations]
+    const edgeKey = 'https://voca.study/__internal/rec-pool/v5/' + [epoch, lang, targetTier || 'all', category || 'all', country || 'unknown', useAssetGenerations]
         .map(encodeURIComponent).join('/');
     const store = videos => {
         if (catalogCacheEpoch !== epoch || (cache.get(key)?.version ?? 0) > version) return;
@@ -1332,10 +1337,9 @@ async function discoverRecommendationCandidates(db, r2, lang, targetTier, catego
                 channel: row.channel,
                 tags,
                 aiLanguages,
-                availableLanguages,
-                subLanguages: languages
+                availableLanguages
             });
-            if (inferredLang && inferredLang !== lang) continue;
+            if (inferredLang !== lang) continue;
             eligible.push({ row, level, catalogLevel, videoTier, languages, tags, inferredLang, resolvedCategory });
         }
 
@@ -1370,8 +1374,9 @@ async function discoverRecommendationCandidates(db, r2, lang, targetTier, catego
                     levels: catalogLevel ? { [lang]: catalogLevel } : undefined,
                     tier: videoTier || undefined,
                     category: resolvedCategory,
-                    ...(inferredLang ? { primaryLanguage: inferredLang } : {}),
+                    primaryLanguage: inferredLang,
                     ...(tags.length ? { tags } : {}),
+                    viewCount: Math.max(0, Math.trunc(Number(row.view_count) || 0)),
                     ...(row.created_at ? { createdAt: row.created_at } : {}),
                     updatedAt: row.updated_at || 0
                 });
@@ -1384,5 +1389,76 @@ async function discoverRecommendationCandidates(db, r2, lang, targetTier, catego
         throw new Error('Recommendation scan budget exceeded');
     }
     return [...candidates.values()];
+}
+
+/**
+ * Record a deduplicated qualified view for an existing catalog video.
+ * Deduplicates per (video_id, viewer_key, UTC day) in D1 with a warm-isolate LRU
+ * short-circuit so repeat calls avoid D1 and never burn Cloudflare KV writes.
+ * Updating view_count intentionally leaves updated_at untouched.
+ *
+ * @param {D1Database} db
+ * @param {string} videoId
+ * @param {string} viewerKey
+ * @param {Object} [options]
+ * @param {number} [options.nowSeconds]
+ * @param {Function} [options.waitUntil]
+ * @param {number} [options.pruneRoll]
+ * @returns {Promise<{counted: boolean, viewCount: number|null}>}
+ */
+export async function recordVideoView(db, videoId, viewerKey, options = {}) {
+    if (!db || !videoId || !viewerKey) {
+        return { counted: false, viewCount: null };
+    }
+    const nowSeconds = Number.isFinite(options.nowSeconds)
+        ? Math.floor(options.nowSeconds)
+        : Math.floor(Date.now() / 1000);
+    const viewDay = Math.floor(nowSeconds / 86400);
+
+    let dedupeCache = videoViewDedupeCaches.get(db);
+    if (!dedupeCache) {
+        dedupeCache = new SimpleLRUCache(VIDEO_VIEW_DEDUPE_CACHE_SIZE, VIDEO_VIEW_DEDUPE_TTL_MS);
+        videoViewDedupeCaches.set(db, dedupeCache);
+    }
+    const cacheKey = `${viewDay}:${videoId}:${viewerKey}`;
+    if (dedupeCache.has(cacheKey)) {
+        return { counted: false, viewCount: null };
+    }
+
+    const insertRes = await db.prepare(`
+        INSERT OR IGNORE INTO video_view_dedupe (video_id, viewer_key, view_day)
+        SELECT ?, ?, ?
+        WHERE EXISTS (SELECT 1 FROM video_languages WHERE video_id = ?)
+    `).bind(videoId, viewerKey, viewDay, videoId).run();
+
+    dedupeCache.set(cacheKey, true);
+
+    if ((insertRes?.meta?.changes ?? 0) !== 1) {
+        return { counted: false, viewCount: null };
+    }
+
+    const updated = await db.prepare(`
+        UPDATE video_languages
+        SET view_count = view_count + 1
+        WHERE video_id = ?
+        RETURNING view_count
+    `).bind(videoId).first();
+
+    const pruneRoll = Number.isFinite(options.pruneRoll) ? options.pruneRoll : Math.random();
+    if (pruneRoll < 0.01) {
+        const pruneCutoff = viewDay - VIDEO_VIEW_DEDUPE_RETENTION_DAYS;
+        const prunePromise = db.prepare('DELETE FROM video_view_dedupe WHERE view_day < ?')
+            .bind(pruneCutoff)
+            .run()
+            .catch(err => console.warn('[VideoView] Dedupe prune failed:', err?.message));
+        if (typeof options.waitUntil === 'function') {
+            options.waitUntil(prunePromise);
+        }
+    }
+
+    const viewCount = updated && Number.isFinite(Number(updated.view_count))
+        ? Math.max(0, Math.trunc(Number(updated.view_count)))
+        : null;
+    return { counted: true, viewCount };
 }
 

@@ -9,12 +9,13 @@ This document tracks the subtitle status, acoustic alignment methods, and dual-l
 
 ## 1. Catalog Summary & Key Metrics
 
-- **Total Catalog Videos in D1**: 259
-- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **161** (62% of catalog)
+- **Total Catalog Videos in D1**: 359
+- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **213** (59% of catalog)
   - 🎬 **Doraemon TV Episodes**: 29 active upgraded (5 unavailable episodes removed from D1)
   - 🍿 **Doraemon Feature Movies**: 2 upgraded (full 100+ min on-device Qwen3-ASR 1.7B)
   - 🌟 **Doraemon Specials & Short Movies**: 6 upgraded (20–40 min on-device Qwen3-ASR 1.7B)
-  - 🎵 **Music & Synchronized Songs**: 72 dual-sub (`89` total music in D1)
+  - ⚔️ **Anime & Drama (`anime_drama`)**: 91 dual-sub (`128` total in D1, including *Frieren* SS1 Ep 01–28 & *Mushoku Tensei* SS1 Ep 01–23 + OVA)
+  - 🎵 **Music & Synchronized Songs**: 74 dual-sub (`107` total music in D1)
   - 🇯🇵 **Japanese Curated (Education / Vlog / Podcast)**: 28 upgraded
   - 🌏 **Multi-Language Curated (EN / ZH / KO / VI)**: 10+ upgraded
 - **Pending Doraemon Videos Requiring Upgrade**: **3 in D1** (16s bumper & 9h Vietnamese dub)
@@ -162,6 +163,7 @@ The following 37 core music tracks have been upgraded to **Qwen3-ForcedAligner-U
 | `dQw4w9WgXcQ` | Rick Astley - Never Gonna Give You Up | en | 64 | 369 | ✅ Ultra Local Boundary (0 collapsed, 0 collisions) |
 | `RvIlfvCNUew` | AmaLee - I Say Yes | en | 48 | 306 | ✅ Ultra Local Boundary + Curated VI/JA (0 collapsed, 0 collisions) |
 | `9eL4Scy4-Ys` | Đạt G - Ác Mộng Đẹp | vi | 47 | 469 | ✅ PhoWhisper + wav2vec2 VI CTC + Curated EN/JA (0 collapsed, 0 collisions) |
+| `kagoEGKHZvU` | 【imase】NIGHT DANCER（MV） | ja | 43 | 270 | ✅ MMS JA Karaoke CTC (`NextFire`) + Curated VI/EN (0 collapsed, 0 collisions) |
 
 | Video ID | Song / Artist | Lang | Duration | Sub Languages |
 | :--- | :--- | :---: | :---: | :---: |
@@ -198,6 +200,7 @@ The following 37 core music tracks have been upgraded to **Qwen3-ForcedAligner-U
 | `pyDCubgU57g` | 蒼のワルツ - Eve MV | ja | 4:48 | `["ja","vi","en"]` |
 | `ZGp_x1O2-e0` | Aiobahn +81『INTERNET ANGEL』Official Music Video│TVアニメ『NEEDY GIRL OVERDOSE』アニメMV | ja | 4:19 | `["ja","vi","en"]` |
 | `p0JFc5giu9U` | Yamano Satoko ドラえもんのうた Doraemon no uta Lyrics | ja | 2:59 | `["ja","vi","en"]` |
+| `kagoEGKHZvU` | 【imase】NIGHT DANCER（MV） | ja | 3:31 | `["ja","vi","en"]` |
 | `ptiK8U4WlSc` | Fujii Kaze - Michi Teyu Ku (Overflowing) / Official Video | ja | 6:02 | `["ja","vi","en"]` |
 | `ylLOn6KXzAc` | 【Ref:rain】色づく世界の明日から【AMV/MAD】 | ja | 4:50 | `["ja","vi","en"]` |
 | `5QhwXoy8CT8` | 【Spirits】-『如果這是無法反抗的命運的話 我會為了你而活下去』 | ja | 4:51 | `["ja","vi","en"]` |
@@ -230,6 +233,51 @@ Batch-updated with Qwen3-ASR acoustic alignment and dual subtitles for natural l
 | `0Z_BWOEZgVY` | Frieren: Beyond Journey's End - Episode 05 [English Sub] *(400 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
 | `3mdePwWGNvU` | Frieren: Beyond Journey's End - Episode 06 [English Sub] *(456 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
 | `83kleurzdAQ` | Frieren: Beyond Journey's End - Episode 07 [English Sub] *(407 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `5Ra3tjHqwdE` | Frieren: Beyond Journey's End - Episode 08 [English Sub] *(382 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
+| `TUVw6Ouyjl4` | Frieren: Beyond Journey's End - Episode 09 [English Sub] *(398 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `F5micLL6Ke0` | Frieren: Beyond Journey's End - Episode 10 [English Sub] *(404 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `arfA9EjkhKI` | Frieren: Beyond Journey's End - Episode 11 [English Sub] *(444 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `qeawoON_YpA` | Frieren: Beyond Journey's End - Episode 12 [English Sub] *(434 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `ZuTg9RUgbsE` | Frieren: Beyond Journey's End - Episode 13 [English Sub] *(486 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `JKea6lGHt7A` | Frieren: Beyond Journey's End - Episode 14 [English Sub] *(409 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
+| `_reYVy5d4u0` | Frieren: Beyond Journey's End - Episode 15 [English Sub] *(391 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `wbenqvV9w64` | Frieren: Beyond Journey's End - Episode 16 [English Sub] *(401 cues, Ultra + Verified VI/EN)* | anime_drama | 24:07 | JLPT N4 | `["ja","vi","en"]` |
+| `oHcPOdoHqmk` | Frieren: Beyond Journey's End - Episode 17 [English Sub] *(411 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `BkLginHoiyM` | Frieren: Beyond Journey's End - Episode 18 [English Sub] *(421 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `VVRLa4Xhzuw` | Frieren: Beyond Journey's End - Episode 19 [English Sub] *(385 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `9Z9bEnjpLcI` | Frieren: Beyond Journey's End - Episode 20 [English Sub] *(418 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
+| `h2APYnj0nrI` | Frieren: Beyond Journey's End - Episode 21 [English Sub] *(390 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `1UPzR6r0hzQ` | Frieren: Beyond Journey's End - Episode 22 [English Sub] *(445 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `Mg2KUzEdlQk` | Frieren: Beyond Journey's End - Episode 23 [English Sub] *(348 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `rZ_PlCRFu60` | Frieren: Beyond Journey's End - Episode 24 [English Sub] *(357 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `HFjKqsFvkuY` | Frieren: Beyond Journey's End - Episode 25 [English Sub] *(372 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `E0YodwMG6yE` | Frieren: Beyond Journey's End - Episode 26 [English Sub] *(359 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
+| `LwLHttdqGsc` | Frieren: Beyond Journey's End - Episode 27 [English Sub] *(427 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
+| `KGZjtqfza18` | Frieren: Beyond Journey's End - Episode 28 [English Sub] *(405 cues, Ultra + Verified VI/EN)* | anime_drama | 24:24 | JLPT N4 | `["ja","vi","en"]` |
+| `mKS67U6ZEWM` | Mushoku Tensei jobless reincarnation - Episode 01 [English Sub] *(444 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `Y4bP1PMvsag` | Mushoku Tensei jobless reincarnation - Episode 02 [English Sub] *(416 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `WqlyT_-kIGM` | Mushoku Tensei jobless reincarnation - Episode 03 [English Sub] *(456 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `5erYkpLWFDM` | Mushoku Tensei jobless reincarnation - Episode 04 [English Sub] *(455 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `Cnk2AE-fpU0` | Mushoku Tensei jobless reincarnation - Episode 05 [English Sub] *(425 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `UmW7C9WO9Ys` | Mushoku Tensei jobless reincarnation - Episode 06 [English Sub] *(473 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `xYyrhWIVz3Y` | Mushoku Tensei jobless reincarnation - Episode 07 [English Sub] *(331 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `4Txga5H63T0` | Mushoku Tensei jobless reincarnation - Episode 08 [English Sub] *(437 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `tQRZ7uNYvI0` | Mushoku Tensei jobless reincarnation - Episode 09 [English Sub] *(414 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `rYP8cQFB8Lw` | Mushoku Tensei jobless reincarnation - Episode 10 [English Sub] *(454 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
+| `eOoDm_HAzn0` | Mushoku Tensei jobless reincarnation - Episode 11 [English Sub] *(358 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `b2UulZTwmgo` | Mushoku Tensei jobless reincarnation - Episode 12 [English Sub] *(449 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `azF6Md0h6-Y` | Mushoku Tensei jobless reincarnation - Episode 13 [English Sub] *(393 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `p5Tv1nRrCf8` | Mushoku Tensei jobless reincarnation - Episode 14 [English Sub] *(314 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `m7NTHYCOkHw` | Mushoku Tensei jobless reincarnation - Episode 15 [English Sub] *(418 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `qzTzy2L7fCw` | Mushoku Tensei jobless reincarnation - Episode 16 [English Sub] *(425 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `ykEWrQ1dmTw` | Mushoku Tensei jobless reincarnation - Episode 17 [English Sub] *(419 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `T7JGMkE9ykw` | Mushoku Tensei jobless reincarnation - Episode 18 [English Sub] *(342 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `GB_lLr2vLrE` | Mushoku Tensei jobless reincarnation - Episode 19 [English Sub] *(417 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `FCpr6ai-c-A` | Mushoku Tensei jobless reincarnation - Episode 20 [English Sub] *(411 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `EQlACX9jxoE` | Mushoku Tensei jobless reincarnation - Episode 21 [English Sub] *(348 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `5uMwO2Sxklw` | Mushoku Tensei jobless reincarnation - Episode 22 [English Sub] *(257 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `ncSPqgk8zKI` | Mushoku Tensei jobless reincarnation - Episode 23 [English Sub] *(314 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `F5fNfcqMLdo` | Mushoku Tensei jobless reincarnation - OVA [English Sub] *(298 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:35 | JLPT N4 | `["ja","vi","en"]` |
 | `Tz47jQTM7Xw` | NAGASAKI 1945 アンゼラスの鐘 [Raw Anime] (Movie - 2005) | anime_drama | 77:05 | JLPT N4 | `["ja","vi","en"]` |
 | `vULntXmZRuw` | Phineas and Ferb - Opening Theme (Japanese) | anime_drama | 0:57 | JLPT N4 | `["ja","vi","en"]` |
 | `ufNTZZ2zX2E` | ため口で話す / Casual talk in Japanese - Feeling behind in life-【日本語リスニング】 | conversation | 14:25 | JLPT N4 | `["ja","vi","en"]` |

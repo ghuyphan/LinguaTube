@@ -3,7 +3,7 @@ import { serviceRoleRequest } from '../services/supabase-rest.js';
  * Supabase JWT Authentication Module for Cloudflare Functions.
  *
  * - Asymmetric Supabase JWTs (ES256 / RS256 with `kid`) are verified locally via
- *   Web Crypto against the project's JWKS endpoint (cached 1h), eliminating
+ *   Web Crypto against the project's JWKS endpoint (cached locally for up to 60 seconds), eliminating
  *   per-request `/auth/v1/user` round-trips.
  * - Legacy HS256 / non-JWKS tokens fall back to `/auth/v1/user` with an
  *   in-memory verification cache.
@@ -21,7 +21,7 @@ const TEST_FALLBACK_ANON_KEY = typeof process !== 'undefined'
 
 const TOKEN_CACHE_TTL_MS = 5 * 60 * 1000;
 const ACCESS_STATE_CACHE_TTL_MS = 60 * 1000;
-const JWKS_CACHE_TTL_MS = 60 * 60 * 1000;
+const JWKS_CACHE_TTL_MS = 60 * 1000;
 const JWKS_REFRESH_COOLDOWN_MS = 30 * 1000;
 const MAX_CACHE_ENTRIES = 1000;
 
@@ -106,36 +106,12 @@ async function fetchJwksKeys(supabaseUrl, forceRefresh = false) {
 
     const promise = (async () => {
         const jwksUrl = `${baseUrl}/auth/v1/.well-known/jwks.json`;
-        const cache = typeof caches !== 'undefined' ? caches.default : null;
-        let data = null;
-
-        if (!forceRefresh && cache) {
-            try {
-                const cachedResp = await cache.match(jwksUrl);
-                if (cachedResp?.ok) data = await cachedResp.json();
-            } catch { /* Fall through to live JWKS fetch */ }
-        }
-
-        if (!data) {
-            const response = await fetch(jwksUrl, {
-                signal: AbortSignal.timeout(4000),
-                redirect: 'manual'
-            });
-            if (!response.ok) {
-                throw new Error(`JWKS service returned ${response.status}`);
-            }
-            data = await response.json();
-            if (cache && Array.isArray(data?.keys)) {
-                try {
-                    await cache.put(jwksUrl, new Response(JSON.stringify(data), {
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Cache-Control': 'public, max-age=3600'
-                        }
-                    }));
-                } catch { /* Non-fatal cache write failure */ }
-            }
-        }
+        const response = await fetch(jwksUrl, {
+            signal: AbortSignal.timeout(4000),
+            redirect: 'manual'
+        });
+        if (!response.ok) throw new Error(`JWKS service returned ${response.status}`);
+        const data = await response.json();
 
         const keys = new Map();
         for (const jwk of Array.isArray(data?.keys) ? data.keys : []) {
@@ -278,7 +254,9 @@ async function verifySupabaseToken(token, env, { accessState = 'live' } = {}) {
 
     try {
         let authUser = null;
-        const jwksResult = await tryVerifyAsymmetricJwt(token, payload, supabaseUrl);
+        // Emergency mode delegates signature and revocation checks to Supabase Auth.
+        const freshAuth = env.AUTH_FORCE_REMOTE_VERIFICATION === 'true';
+        const jwksResult = freshAuth ? null : await tryVerifyAsymmetricJwt(token, payload, supabaseUrl);
         if (jwksResult !== null) {
             if (!jwksResult.valid) return jwksResult;
             authUser = jwksResult.authUser;
@@ -288,7 +266,7 @@ async function verifySupabaseToken(token, env, { accessState = 'live' } = {}) {
                 return { valid: false, unavailable: true, error: 'Authentication configuration unavailable' };
             }
             const cacheKey = `${supabaseUrl}:${token}`;
-            const cached = memTokenCache.get(cacheKey);
+            const cached = freshAuth ? null : memTokenCache.get(cacheKey);
             if (cached && cached.expiresAt > now) {
                 authUser = cached.authUser;
             } else {
@@ -307,7 +285,7 @@ async function verifySupabaseToken(token, env, { accessState = 'live' } = {}) {
                 if (!authUser || authUser.id !== payload.sub) {
                     return { valid: false, error: 'Token user identity mismatch' };
                 }
-                setBoundedCache(memTokenCache, cacheKey, {
+                if (!freshAuth) setBoundedCache(memTokenCache, cacheKey, {
                     authUser,
                     expiresAt: Math.min(now + TOKEN_CACHE_TTL_MS, (payload.exp || 0) * 1000)
                 });

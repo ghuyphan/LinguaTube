@@ -508,6 +508,135 @@ export function resolveIngestedLanguage(segments, detectedLang, requestedLang) {
     return inferTranscriptScriptLanguage(segments) || normRequested || normDetected;
 }
 
+const NO_SPACE_CJK_CHAR = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/;
+const CLOSING_PUNCT_START = /^[,.;:!?。、！？，；：」』”"')\]}]/;
+const OPENING_PUNCT_END = /[「『“"(\[{]$/;
+
+function parseFiniteTime(value) {
+    if (typeof value === 'number') return value;
+    if (typeof value === 'string' && value.trim() !== '') return Number(value);
+    return NaN;
+}
+
+function needsSpaceBetween(prevText, nextText, spaced) {
+    if (!prevText) return false;
+    if (typeof spaced === 'boolean') return spaced;
+    if (CLOSING_PUNCT_START.test(nextText) || OPENING_PUNCT_END.test(prevText)) return false;
+    return !(NO_SPACE_CJK_CHAR.test(prevText[prevText.length - 1]) && NO_SPACE_CJK_CHAR.test(nextText[0]));
+}
+
+/**
+ * Group a word timing stream into readable subtitle cues with boundaries locked to word timestamps.
+ * Shared by ElevenLabs Scribe and Gladia v2 word-level transcription outputs.
+ *
+ * @param {Array<{text?: string, word?: string, start: number, end: number, spaced?: boolean}>} words
+ * @returns {{ segments: Array<{start: number, duration: number, text: string}>, wordTimings: Array<{text: string, start: number, end: number}> }}
+ */
+export function buildSegmentsFromWords(words) {
+    const segments = [];
+    const wordTimings = [];
+    if (!Array.isArray(words) || words.length === 0) {
+        return { segments, wordTimings };
+    }
+
+    let cue = null;
+    const flush = () => {
+        if (cue) {
+            segments.push({
+                start: cue.start,
+                duration: Math.max(0.1, cue.end - cue.start),
+                text: cue.text
+            });
+        }
+        cue = null;
+    };
+
+    for (const word of words) {
+        const rawText = typeof word?.text === 'string' ? word.text : (typeof word?.word === 'string' ? word.word : '');
+        const text = rawText.trim();
+        const start = parseFiniteTime(word?.start);
+        const end = parseFiniteTime(word?.end);
+        if (!text || !Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start) continue;
+
+        wordTimings.push({ text, start, end });
+
+        if (cue) {
+            const maxChars = NO_SPACE_CJK_CHAR.test(cue.text) ? 32 : 72;
+            const sepLen = needsSpaceBetween(cue.text, text, word.spaced) ? 1 : 0;
+            if (start - cue.end >= 0.8 || end - cue.start > 6 || cue.text.length + sepLen + text.length > maxChars) {
+                flush();
+            }
+        }
+        if (!cue) cue = { start, end, text: '' };
+        cue.text += (needsSpaceBetween(cue.text, text, word.spaced) ? ' ' : '') + text;
+        cue.end = Math.max(cue.end, end);
+
+        if (/[。！？.!?][」』”"]?$/.test(text)) flush();
+    }
+    flush();
+
+    return { segments, wordTimings };
+}
+
+/**
+ * Extract normalized word timings from the primary populated source in a Gladia v2 payload.
+ * Picks the first source containing valid words to avoid double-counting across utterances/sentences.
+ *
+ * @param {Object} resultData
+ * @returns {Array<{text: string, start: number, end: number}>}
+ */
+export function extractGladiaWordTimings(resultData) {
+    if (!resultData) return [];
+
+    const res = resultData.result || resultData.payload?.result || resultData;
+    const transcription = res.transcription || {};
+    const wordSources = [
+        transcription.utterances,
+        transcription.sentences,
+        res.sentences?.results,
+        res.sentences,
+        res.utterances
+    ];
+
+    for (const source of wordSources) {
+        if (!Array.isArray(source) || source.length === 0) continue;
+        const collected = [];
+        for (const item of source) {
+            if (!Array.isArray(item?.words)) continue;
+            for (const w of item.words) {
+                const rawText = typeof w?.word === 'string' ? w.word : (typeof w?.text === 'string' ? w.text : '');
+                const text = rawText.trim();
+                const start = parseFiniteTime(w?.start);
+                const end = parseFiniteTime(w?.end);
+                if (!text || !Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start) continue;
+                collected.push({ text, start, end });
+            }
+        }
+        if (collected.length > 0) return collected;
+    }
+
+    return [];
+}
+
+/**
+ * Extract segments and optional wordTimings from a Gladia v2 payload.
+ * When per-word timestamps are present, groups cues directly from words so cue boundaries
+ * remain locked to wordTimings; otherwise falls back to sentence/utterance extraction.
+ *
+ * @param {Object} resultData
+ * @returns {{ segments: Array<{start: number, duration: number, text: string}>, wordTimings: Array<{text: string, start: number, end: number}> | undefined }}
+ */
+export function extractGladiaResult(resultData) {
+    const words = extractGladiaWordTimings(resultData);
+    if (words.length > 0) {
+        return buildSegmentsFromWords(words);
+    }
+    return {
+        segments: extractGladiaSegments(resultData),
+        wordTimings: undefined
+    };
+}
+
 /**
  * Robustly extract segments from Gladia v2 response schemas.
  * Gladia V2 returns `item.sentence` for semantic sentences (not `item.text`),

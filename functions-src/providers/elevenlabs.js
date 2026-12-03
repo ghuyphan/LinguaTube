@@ -1,4 +1,5 @@
 import { readBoundedBody, requestSignal } from '../utils/response-body.js';
+import { buildSegmentsFromWords } from '../utils/transcript-utils.js';
 
 const API = 'https://api.elevenlabs.io/v1/speech-to-text';
 export const ELEVENLABS_MAX_RESULT_BYTES = 12 * 1024 * 1024;
@@ -73,30 +74,18 @@ export class ElevenLabsProvider {
 }
 
 export function toElevenLabsResult(transcription) {
-    const segments = [];
-    const wordTimings = [];
-    let cue = null;
-    let spacing = '';
-    const flush = () => {
-        if (cue) segments.push({ start: cue.start, duration: Math.max(0.1, cue.end - cue.start), text: cue.text });
-        cue = null;
-    };
+    const words = [];
+    let spaced = false;
     for (const word of transcription.words) {
         if (word?.type === 'spacing') {
-            spacing = ' ';
+            spaced = true;
             continue;
         }
-        if (word?.type !== 'word' || typeof word.text !== 'string' ||
-            !Number.isFinite(word.start) || !Number.isFinite(word.end) || word.start < 0 || word.end < word.start) continue;
-        if (word.text.trim()) wordTimings.push({ text: word.text, start: word.start, end: word.end });
-        if (cue && (word.start - cue.end >= 0.8 || word.end - cue.start > 6 || cue.text.length + word.text.length > 72)) flush();
-        if (!cue) cue = { start: word.start, end: word.end, text: '' };
-        cue.text += (cue.text ? spacing : '') + word.text;
-        cue.end = Math.max(cue.end, word.end);
-        spacing = '';
-        if (/[。！？.!?][」』”"]?$/.test(word.text)) flush();
+        if (word?.type !== 'word') continue;
+        words.push({ text: word.text, start: word.start, end: word.end, spaced });
+        spaced = false;
     }
-    flush();
+    const { segments, wordTimings } = buildSegmentsFromWords(words);
     return { status: 'done', segments, wordTimings, language: transcription.language_code };
 }
 

@@ -542,6 +542,79 @@ test('inferSpokenLanguage prioritizes official audio language over translated ti
     }), 'vi');
 });
 
+test('spoken language uses speech evidence and native captions independently of translations', () => {
+    assert.equal(inferSpokenLanguage({
+        primaryLanguage: 'vi',
+        defaultAudioLanguage: 'vi',
+        title: '[Pinyin + Vietsub] Khách Mời 嘉宾',
+        aiLanguages: ['zh-CN'],
+        subLanguages: ['zh', 'vi', 'en']
+    }), 'zh');
+    assert.equal(inferSpokenLanguage({
+        primaryLanguage: 'vi',
+        title: 'Doraemon The Short Movie 2001 - Cố Lên! Jaian!!',
+        availableLanguages: ['ja'],
+        subLanguages: ['ja', 'vi', 'en']
+    }), 'ja');
+    assert.equal(inferSpokenLanguage({
+        defaultAudioLanguage: 'vi',
+        title: 'Doraemon [S4] - Bản Lồng Tiếng',
+        availableLanguages: ['vi']
+    }), 'vi');
+    assert.equal(inferSpokenLanguage({
+        title: 'Bài hát tiếng Việt | Vietsub',
+        subLanguages: ['vi', 'en']
+    }), null);
+    assert.equal(inferSpokenLanguage({
+        primaryLanguage: 'vi',
+        aiLanguages: ['ja', 'vi']
+    }), null);
+    assert.equal(inferSpokenLanguage({
+        defaultAudioLanguage: 'vi',
+        availableLanguages: ['vi'],
+        aiLanguages: ['ja']
+    }), null);
+    assert.equal(inferSpokenLanguage({
+        primaryLanguage: 'vi',
+        availableLanguages: ['vi'],
+        aiLanguages: ['ja']
+    }), null);
+});
+
+test('Home and More Videos use the spoken language and retain translated subtitle options', options, async t => {
+    const rows = catalog(4);
+    rows[0].title = '[Pinyin + Vietsub] Khách Mời 嘉宾';
+    rows[0].available_languages = '[]';
+    rows[0].sub_languages = '["zh","vi","en"]';
+    rows[1].title = 'Doraemon - Cố Lên! Jaian!!';
+    rows[1].sub_languages = '["ja","vi","en"]';
+    rows[2].title = 'Doraemon - Bản Lồng Tiếng';
+    rows[2].available_languages = '["vi"]';
+    rows[2].sub_languages = '["vi"]';
+    rows[3].title = 'Bài hát | Vietsub';
+    rows[3].available_languages = '[]';
+    rows[3].sub_languages = '["vi"]';
+    const db = database(t, rows);
+    db.sqlite.exec(`
+        ALTER TABLE video_languages ADD COLUMN primary_language TEXT;
+        ALTER TABLE video_languages ADD COLUMN ai_languages TEXT;
+        UPDATE video_languages SET primary_language = 'vi' WHERE video_id IN ('video_0000', 'video_0001', 'video_0002');
+        UPDATE video_languages SET ai_languages = '["zh"]' WHERE video_id = 'video_0000';
+    `);
+
+    for (const load of [
+        lang => getRecommendedVideosFromCloudflare(db, null, lang),
+        async lang => (await getRelatedVideosFromCloudflare(db, null, lang)).videos
+    ]) {
+        const vi = await load('vi');
+        assert.deepEqual(vi.map(v => v.videoId), ['video_0002']);
+        const zh = await load('zh');
+        assert.deepEqual(zh.map(v => v.videoId), ['video_0000']);
+        assert.ok(zh[0].languages.includes('vi'));
+        assert.deepEqual((await load('ja')).map(v => v.videoId), ['video_0001']);
+    }
+});
+
 test('small numeric seeds and distinct string seeds disperse rankings instead of colliding', options, async () => {
     const candidates = Array.from({ length: 12 }, (_, i) => ({
         videoId: `vid_${i}`,
@@ -855,11 +928,12 @@ test('inferSpokenLanguage recovers non-English lessons from YouTube Studio en de
     // Heavy Hanzi Chinese title with stray Japanese tag or decorative の stays zh; Kanji+的 Japanese stays ja
     assert.equal(inferSpokenLanguage({
         title: '我們一起去吃飯吧！超好吃的夜市美食推薦',
-        tags: ['の']
+        tags: ['の'],
+        availableLanguages: ['zh', 'ja']
     }), 'zh');
     assert.equal(inferSpokenLanguage({
         title: '圧倒的感謝',
-        subLanguages: ['ja']
+        availableLanguages: ['ja']
     }), 'ja');
 });
 
@@ -942,13 +1016,13 @@ test('inferSpokenLanguage recovers non-English learner podcasts from stored en p
         primaryLanguage: 'en',
         title: 'Japanese Podcast for beginners / Ep1 Self-introduction (Genki 1 level)',
         channel: 'Japanese with Shun',
-        subLanguages: ['ja', 'vi', 'en']
+        availableLanguages: ['ja']
     }), 'ja');
     assert.equal(inferSpokenLanguage({
         primaryLanguage: 'en',
         title: 'Learn Chinese Through Vlogs | Navigating China’s Food Streets',
         channel: 'Lala Chinese 啦啦的中文课',
-        subLanguages: ['zh', 'vi', 'en']
+        availableLanguages: ['zh']
     }), 'zh');
     assert.equal(inferSpokenLanguage({
         primaryLanguage: 'en',

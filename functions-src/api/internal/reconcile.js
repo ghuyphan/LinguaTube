@@ -26,9 +26,12 @@ export async function onRequestPost({ request, env }) {
         for (const job of results || []) await atomicFailAndRefundAiJob(db, job.id, 'TIMEOUT_EXPIRED', 'Transcription timed out');
         const refunds = await recoverRefundBatch(env, 25, started + 14000);
         let subscriptions = 0;
-        while (subscriptions < 5 && Date.now() < started + 20000) {
-            if (!(await recoverRevenueCatEvent(env, null, started + 20000))) break;
-            subscriptions++;
+        let subscriptionsDeferred = 0;
+        for (let attempt = 0; attempt < 5 && Date.now() < started + 20000; attempt++) {
+            const outcome = await recoverRevenueCatEvent(env, null, started + 20000);
+            if (outcome === 'empty' || outcome === 'unavailable') break;
+            if (outcome === 'confirmed') subscriptions++;
+            else subscriptionsDeferred++;
         }
         let indexedVideos = 0;
         try {
@@ -48,8 +51,8 @@ export async function onRequestPost({ request, env }) {
         } catch (error) {
             console.warn('[Recovery] Video asset cleanup deferred', { error: error.name });
         }
-        console.log(JSON.stringify({ event: 'backend_recovery', callbacks, refunds, subscriptions, indexedVideos, checkedVideoAvailability, videoAssetCleanup, elapsedMs: Date.now()-started }));
-        return jsonResponse({ success: true, callbacks, refunds, subscriptions }, 200, { 'Cache-Control': 'no-store' });
+        console.log(JSON.stringify({ event: 'backend_recovery', callbacks, refunds, subscriptions, subscriptionsDeferred, indexedVideos, checkedVideoAvailability, videoAssetCleanup, elapsedMs: Date.now()-started }));
+        return jsonResponse({ success: true, callbacks, refunds, subscriptions, subscriptionsDeferred }, 200, { 'Cache-Control': 'no-store' });
     } catch (error) {
         console.error('[Recovery] Batch unavailable', { message: error.message });
         return jsonResponse({ error: 'Recovery unavailable' }, 503);

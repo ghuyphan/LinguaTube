@@ -69,18 +69,42 @@ export async function verifyWebhookSignature(webhookBody, checksumKey) {
     return constantTimeEqual(expectedSignature, signature);
 }
 
+const PAYMENT_REQUESTS = 'https://api-merchant.payos.vn/v2/payment-requests';
+
+function providerHeaders(env) {
+    if (!env.PAYOS_CLIENT_ID || !env.PAYOS_API_KEY) throw new Error('payOS credentials are not configured');
+    return { 'x-client-id': env.PAYOS_CLIENT_ID, 'x-api-key': env.PAYOS_API_KEY };
+}
+
+/** Recover the hosted link when the create response was lost. */
+export async function getPayOsPaymentLink(env, orderCode, amount) {
+    const response = await fetch(`${PAYMENT_REQUESTS}/${orderCode}`, {
+        headers: providerHeaders(env),
+        signal: AbortSignal.timeout(3500),
+        redirect: 'manual'
+    });
+    if (!response.ok) throw new Error(`payOS lookup HTTP ${response.status}`);
+    const result = await response.json();
+    const info = result?.data;
+    if (result?.code !== '00' || info?.orderCode !== orderCode || info.amount !== amount ||
+        typeof info.id !== 'string' || !/^[a-f0-9]{32}$/i.test(info.id) || typeof info.status !== 'string') {
+        throw new Error('Invalid payOS lookup result');
+    }
+    const checkoutUrl = `https://pay.payos.vn/web/${info.id}`;
+    return { checkoutUrl, status: info.status };
+}
+
 /**
  * Create a payment request via payOS API
  * @param {Object} env - Cloudflare environment bindings
  * @param {Object} params - { orderCode, amount, description, returnUrl, cancelUrl }
  */
 export async function createPayOsPaymentLink(env, params) {
-    const { orderCode, amount, description, returnUrl, cancelUrl } = params;
-    const clientId = env.PAYOS_CLIENT_ID;
-    const apiKey = env.PAYOS_API_KEY;
+    const { orderCode, amount, description, returnUrl, cancelUrl, expiredAt } = params;
+    const headers = providerHeaders(env);
     const checksumKey = env.PAYOS_CHECKSUM_KEY;
 
-    if (!clientId || !apiKey || !checksumKey) {
+    if (!checksumKey) {
         throw new Error('payOS credentials are not configured');
     }
 
@@ -98,15 +122,15 @@ export async function createPayOsPaymentLink(env, params) {
 
     const payload = {
         ...requestData,
+        ...(expiredAt === undefined ? {} : { expiredAt }),
         signature
     };
 
-    const response = await fetch('https://api-merchant.payos.vn/v2/payment-requests', {
+    const response = await fetch(PAYMENT_REQUESTS, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'x-client-id': clientId,
-            'x-api-key': apiKey
+            ...headers
         },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(10000),
@@ -137,8 +161,6 @@ export async function createPayOsPaymentLink(env, params) {
         qrImageUrl = rawQr;
     } else if (rawQr) {
         qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(rawQr)}`;
-    } else if (checkoutUrl) {
-        qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(checkoutUrl)}`;
     }
 
     return {

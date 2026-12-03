@@ -26,7 +26,7 @@ export async function onRequestGet(context) {
         const existingRow = await db.prepare(`
             SELECT available_languages, sub_languages, ai_languages, has_auto_captions, duration_seconds, duration_source,
                    title, channel, channel_avatar, levels, category, category_source, metadata_source, metadata_observed_at,
-                   tags, primary_language, embed_blocked, embed_blocked_reason, region_restriction, region_checked_at
+                   tags, primary_language, view_count, embed_blocked, embed_blocked_reason, region_restriction, region_checked_at
                    ${strict ? ', asset_generation' : ''}
             FROM video_languages WHERE video_id = ?
         `).bind(videoId).first();
@@ -37,14 +37,14 @@ export async function onRequestGet(context) {
             title: metadata.title,
             channel: metadata.channel,
             tags: metadata.tags,
-            subLanguages: parseJsonArray(existingRow?.sub_languages),
+            availableLanguages: parseJsonArray(existingRow?.available_languages),
             aiLanguages: parseJsonArray(existingRow?.ai_languages),
         });
         const needsUpsert = !existingRow
             || official.observedAt > (existingRow.metadata_observed_at ?? 0)
             || (official.observedAt === existingRow.metadata_observed_at
-                && existingRow.category_source === 'official_mapping'
-                && existingRow.category !== inferredCategory);
+                && ((existingRow.category_source === 'official_mapping' && existingRow.category !== inferredCategory)
+                    || (inferredPrimaryLanguage && existingRow.primary_language !== inferredPrimaryLanguage)));
         let row = existingRow;
         if (needsUpsert) {
             // Preserve verified caption discovery and explicit/legacy category edits.
@@ -63,10 +63,11 @@ export async function onRequestGet(context) {
                     metadata_source=excluded.metadata_source,metadata_observed_at=excluded.metadata_observed_at
                 WHERE excluded.metadata_observed_at > COALESCE(video_languages.metadata_observed_at,0)
                     OR (excluded.metadata_observed_at = video_languages.metadata_observed_at
-                        AND video_languages.category_source='official_mapping' AND video_languages.category IS NOT excluded.category)`)
+                        AND ((video_languages.category_source='official_mapping' AND video_languages.category IS NOT excluded.category)
+                             OR (excluded.primary_language IS NOT NULL AND video_languages.primary_language IS NOT excluded.primary_language)))`)
                 .bind(videoId, official.duration, metadata.title, metadata.channel, inferredCategory, JSON.stringify(metadata.tags), inferredPrimaryLanguage, official.observedAt, ...(strict ? [videoId, official.assets.generation] : []));
             const selectStmt = db.prepare(`
-                SELECT available_languages, sub_languages, has_auto_captions, duration_seconds, duration_source, title, channel, channel_avatar, levels, category, category_source, metadata_source, tags, primary_language
+                SELECT available_languages, sub_languages, has_auto_captions, duration_seconds, duration_source, title, channel, channel_avatar, levels, category, category_source, metadata_source, tags, primary_language, view_count
                 ${strict ? ', embed_blocked, asset_generation' : ''}
                 FROM video_languages WHERE video_id = ?
             `).bind(videoId);
@@ -100,6 +101,7 @@ export async function onRequestGet(context) {
             availableLanguages: saved.availableLanguages, subLanguages: saved.subLanguages, hasAutoCaptions: saved.hasAutoCaptions,
             channelAvatar: saved.channelAvatar, levels: saved.levels, category: ['manual','legacy'].includes(saved.categorySource) ? saved.category : inferredCategory, categorySource: saved.categorySource,
             primaryLanguage: saved?.primaryLanguage ?? inferredPrimaryLanguage,
+            viewCount: saved?.viewCount ?? 0,
             tags: metadata.tags, source: 'youtube_data_api', metadataSource: 'youtube_data_api', metadataVerifiedAt: official.verifiedAt,
             broadcastState: official.broadcastState }, 200, { 'Cache-Control': 'private, no-store' });
     } catch (error) {

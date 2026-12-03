@@ -45,37 +45,37 @@ export class ProUpgradeDialogComponent implements OnInit, OnDestroy {
             id: 'pro_1m',
             tier: 'pro',
             nameKey: 'pro.planMonthly',
-            priceFormatted: '49.000 đ',
+            priceFormatted: '47.000 đ',
             periodKey: 'pro.perMonth',
-            amount: 49000
+            amount: 47000
         },
         {
             id: 'pro_1y',
             tier: 'pro',
             nameKey: 'pro.planAnnual',
-            priceFormatted: '450.000 đ',
+            priceFormatted: '429.000 đ',
             periodKey: 'pro.perYear',
             monthlyEquivKey: 'pro.annualMonthlyEquiv',
             badgeKey: 'pro.save23',
-            amount: 450000
+            amount: 429000
         },
         {
             id: 'premium_1m',
             tier: 'premium',
             nameKey: 'pro.planPremiumMonthly',
-            priceFormatted: '119.000 đ',
+            priceFormatted: '114.000 đ',
             periodKey: 'pro.perMonth',
-            amount: 119000
+            amount: 114000
         },
         {
             id: 'premium_1y',
             tier: 'premium',
             nameKey: 'pro.planPremiumAnnual',
-            priceFormatted: '990.000 đ',
+            priceFormatted: '949.000 đ',
             periodKey: 'pro.perYear',
             monthlyEquivKey: 'pro.premiumAnnualMonthlyEquiv',
             badgeKey: 'pro.save30',
-            amount: 990000
+            amount: 949000
         }
     ];
 

@@ -165,3 +165,38 @@ test('accessState cached mode reuses tier state across calls while live mode alw
     assert.equal(live.user.diamonds, 3);
     assert.equal(accessCalls, 2);
 });
+
+test('JWKS is refreshed after one minute and emergency mode uses fresh Supabase Auth', async (t) => {
+    clearJwksCache();
+    t.after(clearJwksCache);
+    const issuer = 'https://jwks-refresh.fixture.invalid';
+    const id = '11111111-1111-4111-8111-111111111111';
+    const { privateKey, jwk } = await generateEs256KeyPair('refresh-fixture');
+    const now = Date.now();
+    const token = await signEs256Jwt(privateKey, { alg: 'ES256', kid: jwk.kid }, {
+        sub: id, aud: 'authenticated', role: 'authenticated', iss: issuer + '/auth/v1',
+        exp: Math.floor(now / 1000) + 3600
+    });
+    let clock = now;
+    const requests = [];
+    t.mock.method(Date, 'now', () => clock);
+    t.mock.method(globalThis, 'fetch', async url => {
+        requests.push(new URL(url).pathname);
+        if (String(url).endsWith('/.well-known/jwks.json')) return Response.json({ keys: [jwk] });
+        if (String(url).endsWith('/auth/v1/user')) return Response.json({ id });
+        throw new Error('Unexpected fetch');
+    });
+    const env = { SUPABASE_URL: issuer, SUPABASE_ANON_KEY: 'fixture' };
+    const request = new Request('https://fixture.invalid', { headers: { Authorization: 'Bearer ' + token } });
+    assert.equal((await authenticateIdentity(request, env)).valid, true);
+    clock += 59_000;
+    assert.equal((await authenticateIdentity(request, env)).valid, true);
+    assert.equal(requests.length, 1);
+    clock += 2_000;
+    assert.equal((await authenticateIdentity(request, env)).valid, true);
+    assert.equal(requests.length, 2);
+    const emergency = { ...env, AUTH_FORCE_REMOTE_VERIFICATION: 'true' };
+    assert.equal((await authenticateIdentity(request, emergency)).valid, true);
+    assert.equal((await authenticateIdentity(request, emergency)).valid, true);
+    assert.deepEqual(requests.slice(2), ['/auth/v1/user', '/auth/v1/user']);
+});

@@ -63,24 +63,16 @@
                 </div>
             </div>
 
-            <!-- VietQR Container -->
-            <div class="qr-box">
-                @if (order.qrCode) {
+            @if (order.qrCode) {
+                <div class="qr-box">
                     <img [src]="order.qrCode" [alt]="i18n.t('pro.qrAlt') || 'VietQR Payment Code'" class="qr-image" />
-                } @else {
-                    <div class="qr-loading">
-                        <span class="spinner-dot"></span>
-                        <span>{{ i18n.t('pro.loadingQR') || 'Generating QR...' }}</span>
-                    </div>
-                }
-            </div>
+                </div>
+                <p class="qr-hint">
+                    <app-icon name="info" [size]="14" />
+                    <span>{{ i18n.t('pro.scanPrompt') || 'Scan VietQR with any mobile banking or e-wallet app' }}</span>
+                </p>
+            }
 
-            <p class="qr-hint">
-                <app-icon name="info" [size]="14" />
-                <span>{{ i18n.t('pro.scanPrompt') || 'Scan VietQR with any mobile banking or e-wallet app' }}</span>
-            </p>
-
-            <!-- Direct mobile link fallback -->
             @if (order.checkoutUrl) {
                 <button class="btn-checkout-link" type="button" (click)="openCheckoutUrl(order.checkoutUrl)">
                     <app-icon name="external-link" [size]="14" />
@@ -88,14 +80,15 @@
                 </button>
             }
 
-            <!-- Bank Transfer Details Breakdown -->
-            <div class="bank-details-table">
-                <div class="bank-row">
-                    <span class="bank-label">{{ i18n.t('pro.bank') || 'Bank' }}</span>
-                    <span class="bank-val">{{ order.bankName || 'MBBank (970422)' }}</span>
-                </div>
+            @if (order.accountNumber) {
+                <div class="bank-details-table">
+                    @if (order.bankName || order.bin) {
+                        <div class="bank-row">
+                            <span class="bank-label">{{ i18n.t('pro.bank') || 'Bank' }}</span>
+                            <span class="bank-val">{{ order.bankName || order.bin }}</span>
+                        </div>
+                    }
 
-                @if (order.accountNumber) {
                     <div class="bank-row">
                         <span class="bank-label">{{ i18n.t('pro.accountNo') || 'Account No.' }}</span>
                         <div class="bank-val-with-copy">
@@ -105,37 +98,37 @@
                             </button>
                         </div>
                     </div>
-                }
 
-                @if (order.accountName) {
+                    @if (order.accountName) {
+                        <div class="bank-row">
+                            <span class="bank-label">{{ i18n.t('pro.accountName') || 'Recipient' }}</span>
+                            <span class="bank-val font-bold">{{ order.accountName }}</span>
+                        </div>
+                    }
+
                     <div class="bank-row">
-                        <span class="bank-label">{{ i18n.t('pro.accountName') || 'Recipient' }}</span>
-                        <span class="bank-val font-bold">{{ order.accountName }}</span>
-                    </div>
-                }
-
-                <div class="bank-row">
-                    <span class="bank-label">{{ i18n.t('pro.amount') || 'Amount' }}</span>
-                    <div class="bank-val-with-copy">
-                        <span class="bank-val font-bold text-accent">{{ order.amount | number }} đ</span>
-                        <button class="btn-copy" type="button" (click)="copyText(order.amount.toString(), 'amount')" [attr.title]="i18n.t('pro.copy')">
-                            <app-icon [name]="copiedField() === 'amount' ? 'check' : 'copy'" [size]="14" />
-                        </button>
-                    </div>
-                </div>
-
-                @if (order.description) {
-                    <div class="bank-row highlight-memo">
-                        <span class="bank-label">{{ i18n.t('pro.transferMemo') || 'Memo/Content' }}</span>
+                        <span class="bank-label">{{ i18n.t('pro.amount') || 'Amount' }}</span>
                         <div class="bank-val-with-copy">
-                            <span class="bank-val font-mono font-bold">{{ order.description }}</span>
-                            <button class="btn-copy" type="button" (click)="copyText(order.description, 'memo')" [attr.title]="i18n.t('pro.copy')">
-                                <app-icon [name]="copiedField() === 'memo' ? 'check' : 'copy'" [size]="14" />
+                            <span class="bank-val font-bold text-accent">{{ order.amount | number }} đ</span>
+                            <button class="btn-copy" type="button" (click)="copyText(order.amount.toString(), 'amount')" [attr.title]="i18n.t('pro.copy')">
+                                <app-icon [name]="copiedField() === 'amount' ? 'check' : 'copy'" [size]="14" />
                             </button>
                         </div>
                     </div>
-                }
-            </div>
+
+                    @if (order.description) {
+                        <div class="bank-row highlight-memo">
+                            <span class="bank-label">{{ i18n.t('pro.transferMemo') || 'Memo/Content' }}</span>
+                            <div class="bank-val-with-copy">
+                                <span class="bank-val font-mono font-bold">{{ order.description }}</span>
+                                <button class="btn-copy" type="button" (click)="copyText(order.description, 'memo')" [attr.title]="i18n.t('pro.copy')">
+                                    <app-icon [name]="copiedField() === 'memo' ? 'check' : 'copy'" [size]="14" />
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
 
             <!-- Status Indicator -->
             <div class="status-indicator">

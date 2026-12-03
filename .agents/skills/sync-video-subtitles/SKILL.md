@@ -1,20 +1,22 @@
 ---
 name: sync-video-subtitles
-description: "Use when creating, synchronizing, or fixing transcripts and dual subtitles for any YouTube video (podcasts, educational lectures, vlogs, anime/drama episodes, interviews, news, or music/songs) across JA, EN, ZH, KO, and VI. Routes JA/EN/ZH/KO to Qwen3-ASR + Qwen3-ForcedAligner-Ultra and VI (Vietnamese) to VinAI PhoWhisper ASR + wav2vec2-base-vietnamese-250h CTC forced aligner, with phonetic authenticity gating, morphological tokenization, Flutter subtitleWordRanges & matchesSubtitleSource verification, canonical Cloudflare R2 upload, and D1 sync."
+description: "Use when creating, synchronizing, or fixing transcripts and dual subtitles for any YouTube video (podcasts, educational lectures, vlogs, anime/drama episodes, interviews, news, or music/songs) across JA, EN, ZH, KO, and VI. Routes JA/EN/ZH/KO to Qwen3-ASR + Qwen3-ForcedAligner-Ultra and VI (Vietnamese) to VinAI PhoWhisper ASR + wav2vec2-base-vietnamese-250h CTC forced aligner, with ASR vocabulary biasing (--context), source proofreading, LLM-curated dual translations & proper-noun glossary checks (--glossary), morphological tokenization, Flutter subtitleWordRanges & matchesSubtitleSource verification, canonical Cloudflare R2 upload, and D1 sync."
 metadata:
   author: voca
-  version: "3.4.0"
+  version: "3.5.0"
 ---
 
-# Sync Video Subtitles & Acoustic Alignment Skill (v3.4)
+# Sync Video Subtitles & Acoustic Alignment Skill (v3.5)
 
-Produces **millisecond-accurate, synchronized subtitles** with Furigana/Romaji/Pinyin/Hangul/VI-compound morphological tokens, real-time word-level `wordTimings`, dual-language translations, and automated proficiency level grading (JLPT / CEFR / HSK / TOPIK) across **any YouTube video** (spoken content, anime/drama, or music) using a **single canonical two-command pipeline**:
+Produces **millisecond-accurate, synchronized subtitles** with Furigana/Romaji/Pinyin/Hangul/VI-compound morphological tokens, real-time word-level `wordTimings`, natural context-aware dual-language translations, proper-noun consistency, and automated proficiency level grading (JLPT / CEFR / HSK / TOPIK) across **any YouTube video** (spoken content, anime/drama, or music) using a **single canonical pipeline**:
 
-1. **Transcribe & Align**: `scripts/ultra_align.py`
+1. **Pre-Flight Context & Glossary Prep**: Extract title/description/franchise proper names & terminology (`--context` for ASR + `--glossary` for verification).
+2. **Transcribe & Align**: `scripts/ultra_align.py`
    - **JA (Japanese)**: `Qwen/Qwen3-ASR-1.7B` + **`NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn`** (with `nagisa` + pronunciation romaji for singing/music via `--music` or `lyrics`/`lrc`) or **`17slever17/Qwen3-ForcedAligner-Ultra`** (`LocalBoundaryAligner` for spoken speech/dialogue)
    - **EN / ZH / KO**: `Qwen/Qwen3-ASR-1.7B` + `17slever17/Qwen3-ForcedAligner-Ultra` (`LocalBoundaryAligner`)
    - **VI (Vietnamese)**: `vinai/PhoWhisper-medium` ASR + `nguyenvulebinh/wav2vec2-base-vietnamese-250h` CTC Viterbi aligner + Vietnamese phonetic matcher (`đ->d`, digraph normalization)
-2. **Verify & Publish**: `scripts/verify_and_publish.js` (exact Flutter & backend contract verifier + canonical R2/D1 publisher)
+3. **Source Proofreading & Curated Dual Translations**: Proofread ASR source cues for misheard names/homophones (re-running `--mode=refine-only` if any source text changes), then author natural contextual dual translations.
+4. **Verify & Publish**: `scripts/verify_and_publish.js` (proper-noun glossary, translation hygiene, exact Flutter & backend contract verifier + canonical R2/D1 publisher)
 
 > [!CAUTION]
 > **DO NOT** write ad-hoc per-video alignment or upload scripts, and **DO NOT** use legacy `scripts/align_audio.py`, `scripts/qwen_process_video.py`, or `scripts/enrich_and_upload.js` (they do per-line slicing, truncate cues at 5s, or overwrite native `{lang}.json` with `source: "ai"`). Always use `scripts/ultra_align.py` + `scripts/verify_and_publish.js`.
@@ -37,26 +39,57 @@ Produces **millisecond-accurate, synchronized subtitles** with Furigana/Romaji/P
 ## 2. Standard Workflows by Video Category
 
 ### A. General Spoken Videos (Podcasts, Education, Vlogs, Interviews, Anime/Drama)
-When transcribing a spoken video from scratch and generating dual subtitles automatically (or with curated translations):
+When transcribing a spoken video from scratch:
 
 ```bash
-# Step 1: Transcribe, chunk into natural clauses, and align wordTimings on Metal GPU
+# Step 1: Extract domain/character names from video title/description and bias Qwen3-ASR via --context
 /tmp/voca_whisper/bin/python3 scripts/ultra_align.py \
   --video-id="VIDEO_ID" \
   --lang="ja" \
-  --mode="asr"
+  --mode="asr" \
+  --context="ドラえもん のび太 しずか ジャイアン スネ夫 タケコプター どこでもドア"
 
-# Step 2: Tokenize, auto-translate (or pass --trans), verify Flutter/backend contracts, grade level & publish
+# Step 2: Proofread generated cues (fix any ASR homophones, mangled proper names, or mid-word splits).
+# If source cue text changed, re-align wordTimings 100% faithfully with zero ASR mutation:
+/tmp/voca_whisper/bin/python3 scripts/ultra_align.py \
+  --video-id="VIDEO_ID" \
+  --lang="ja" \
+  --mode="refine-only" \
+  --source-cues="server/transcripts_cache/VIDEO_ID_ja.ai.json"
+
+# Step 3: Contextual Dual Translation (sliding dialogue window + glossary)
+# Option A (Recommended — Agent / Subagent LLM Pass): prepare overlapping windows, translate each batch in context, then assemble:
+node scripts/contextual_translate.mjs \
+  --prepare \
+  --video-id="VIDEO_ID" \
+  --lang="ja" \
+  --targets="vi,en" \
+  --glossary="scripts/glossaries/frieren.json"
+
+# (Translate /tmp/voca_trans_VIDEO_ID/{vi,en}_input_*.json -> _output_*.json with full dialogue & pronoun continuity)
+node scripts/contextual_translate.mjs \
+  --assemble \
+  --video-id="VIDEO_ID" \
+  --lang="ja" \
+  --targets="vi,en" \
+  --glossary="scripts/glossaries/frieren.json"
+
+# Option B (Headless Contextual LLM API when GEMINI_API_KEY or OPENAI_API_KEY is exported):
+# node scripts/contextual_translate.mjs --auto-llm --video-id="VIDEO_ID" --lang="ja" --targets="vi,en" --glossary="scripts/glossaries/frieren.json"
+
+# Step 4: Verify glossary, source-script hygiene & Flutter/R2/D1 contracts, then publish
 node scripts/verify_and_publish.js \
   --video-id="VIDEO_ID" \
   --lang="ja" \
   --ai="server/transcripts_cache/VIDEO_ID_ja.ai.json" \
-  --auto-translate \
-  --category="education" \
+  --trans="vi:/tmp/VIDEO_ID_vi.json" \
+  --trans="en:/tmp/VIDEO_ID_en.json" \
+  --glossary="scripts/glossaries/frieren.json" \
+  --category="anime_drama" \
   --sync-native --publish
 ```
+- **NEVER ship uncontextual Lingva/Google MT in production**: Raw `--auto-translate` flattens pronouns/register, loses dialogue continuity across clause-split cues, and mistranslates kanji/katakana names. Always use `scripts/contextual_translate.mjs` (`--prepare` + agent/subagent LLM batches -> `--assemble`, or `--auto-llm` with `GEMINI_API_KEY`/`OPENAI_API_KEY`) paired with a franchise glossary (`scripts/glossaries/*.json`).
 - Valid `--category` values (`functions-src/services/category.service.js`): `education`, `conversation`, `anime_drama`, `music`, `news`, `vlog`, `general`. Always specify `--category` explicitly when known (`category_source='manual'`), or omit it to let `verify_and_publish.js` classify automatically via `detectVideoCategory()` using YouTube genre, tags, title, and channel.
-- `--auto-translate` automatically translates into the canonical dual-subtitle target pair for `--lang` (see Section 3) and validates script + completeness before uploading. For flagship content or songs, pass curated translation files via `--trans="vi:/path/to/vi.json" --trans="en:/path/to/en.json"`.
 
 ### B. Upgrading Existing Official / Refined Subtitles (Zero-ASR Mode)
 When a video already has clean, human-verified cues in R2 (`transcripts/{videoId}/{lang}.json`) or locally and you only want to add `wordTimings` and/or upgrade dual translations without altering the source text:
@@ -116,6 +149,32 @@ Always publish dual translations for both standard target languages correspondin
 
 ---
 
+## 3.5. Source Proofreading, Name-Checking & Translation Quality Standard
+
+Before publishing any transcript, enforce these three quality passes:
+
+1. **Proper-Noun & Glossary Prep (`--context` + `--glossary`)**:
+   - Inspect the video title, channel, description, and franchise/series before ASR. Reuse an existing franchise glossary in `scripts/glossaries/` (e.g., `frieren.json`, `mushoku_tensei.json`) or create a new one with recurring character/place names, `ja_aliases`, `forbidden` mistranslations, and `_meta.context_notes` on character voice/pronouns:
+     ```json
+     {
+       "_meta": { "series": "Doraemon", "context_notes": "Friends use tớ/cậu..." },
+       "terms": [
+         { "source": "のび太", "ja_aliases": [], "vi": ["Nobita"], "en": ["Nobita"], "forbidden": ["Nobi Futoshi"] },
+         { "source": "タケコプター", "vi": ["chong chóng tre", "Take-copter"], "en": ["Take-copter", "bamboo-copter"] }
+       ]
+     }
+     ```
+   - Pass space-separated source terms via `--context` to `scripts/ultra_align.py` (when running `--mode=asr`), and pass `--glossary=<path>` to both `scripts/contextual_translate.mjs` and `scripts/verify_and_publish.js`.
+2. **Continuous Source ASR Proofreading**:
+   - Read the entire source cue list sequentially (never isolated single cues). Fix ASR homophones (e.g., `医師` vs `意志`, misheard song/series titles), wrong katakana transcriptions of recurring names (`ja_aliases`), mid-word splits across adjacent cues, and hallucinated outro loops (`わー` / repeated vocalizations / `--context` prompt echoes).
+   - Whenever you edit any cue's `text`, re-run `scripts/ultra_align.py --mode=refine-only --source-cues=...` so `wordTimings` and `subtitleWordRanges` match the corrected text byte-for-byte.
+3. **High-Craft Contextual Dual Translations (`scripts/contextual_translate.mjs`)**:
+   - **Sliding-window context**: Use `node scripts/contextual_translate.mjs --prepare ...` (40 cues + 5-cue prev/next overlap + glossary + speaker notes) so every batch sees surrounding dialogue and resolves pronouns, ellipses, and speaker register accurately.
+   - **Register & voice fidelity**: Match conversational register to the speakers (`tớ / cậu` among friends, `con / mẹ`, `anh / em`, polite vs rough speech, poetic cadence for lyrics). Never produce stiff textbook or word-for-word machine translations (`lingva.js` / raw `--auto-translate`).
+   - **Zero name/term drift & clean text**: Assemble with `scripts/contextual_translate.mjs --assemble ...`, which normalizes `forbidden` variants from the glossary and rejects empty cues, untranslated source-script characters (`[\u3040-\u30FF]`, Hangul, Hanzi), leaked `<t id="...">` markup, and bracketed stage-noise (`[Music]`, `♪`). `scripts/verify_and_publish.js` enforces the same per-cue source-script leak and `--glossary` checks automatically.
+
+---
+
 ## 4. Acoustic Tuning & Batch Orchestration Guidelines
 
 - **YouTube Embeddability Gate (For New Catalog Videos)**:
@@ -168,9 +227,10 @@ When `--publish` runs, `scripts/verify_and_publish.js` automatically handles **b
 ## 6. Verification Checklist (Automated in `verify_and_publish.js`)
 
 - [ ] **Embeddability & Authenticity**: Video passed YouTube oEmbed HTTP `200` (`embed_blocked = 0`), and external text (if used) passed the phonetic authenticity gate ($\ge 0.40$).
+- [ ] **Source Proofreading & Names**: ASR homophones, katakana proper nouns, and series/character names verified; if source cues were edited, `--mode=refine-only` re-aligned `wordTimings` cleanly.
 - [ ] **Continuous Sections**: Aligned in adaptive 10s–22s sections with zero per-line slicing overlaps.
 - [ ] **Flutter `subtitleWordRanges`**: **0 dropped cues** across 100% of segments.
 - [ ] **Word Timing Health**: 0 collapsed words ($<0.10\text{s}$), 0 out-of-bounds words, 0 cue collisions.
 - [ ] **Morphological Enrichment**: 100% of segments have language-appropriate `tokens` (Kuromoji Furigana `<rt>` ruby parts for `ja`, Pinyin for `zh`, romanization for `ko`, POS/lemmas for `en`, compounds for `vi`).
-- [ ] **Dual Translations Verified**: Both target languages pass `translationsMatchLanguage()` script check, 0 empty/mirrored cues, numeric `quality: 100`, fresh `timestamp`, and **100% Flutter `matchesSubtitleSource`** on both native and AI tracks.
+- [ ] **Dual Translations & Glossary Verified**: Curated contextual translations (accurate register/pronouns, natural phrasing), zero leaked `<t id>`/markup/placeholder strings, `--glossary` proper-noun consistency checked (when provided), `translationsMatchLanguage()` script check passed, 0 empty/mirrored cues, numeric `quality: 100`, fresh `timestamp`, and **100% Flutter `matchesSubtitleSource`** on both native and AI tracks.
 - [ ] **Complete D1 Catalog Metadata & R2 Sync**: Canonical R2 keys uploaded, `video_languages` updated with `category`, `category_source`, `primary_language`, `tags`, `levels`, `available_languages`, `ai_languages`, `sub_languages`, plus `translation_meta` (and `doc/subtitles-catalog.md` updated if tracking catalog upgrades).

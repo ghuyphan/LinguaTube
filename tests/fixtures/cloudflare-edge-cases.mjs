@@ -6,7 +6,7 @@ export const routes = [
  ['payment/create-order','POST'], ['payment/revenuecat-webhook','POST'], ['payment/webhook','POST'],
  ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'],
  ['transcript','POST'], ['translate/[[path]]','GET'], ['translate/batch','POST'],
- ['tts','GET'], ['version','GET'], ['video-category','GET'], ['video-info','GET'], ['video-level','POST'], ['video-unplayable','POST']
+ ['tts','GET'], ['version','GET'], ['video-category','GET'], ['video-info','GET'], ['video-level','POST'], ['video-unplayable','POST'], ['video-view','POST']
 ];
 export const cases = [];
 const add = (name, route, options = {}) => cases.push({ name, route, method: routes.find(r=>r[0]===route)[1], ...options });
@@ -43,6 +43,8 @@ for (const resultUrl of ['http://api.gladia.io/v2/pre-recorded/a','https://api.g
 for (const duration of [-1,0,'60',14401,{},null]) add('invalid metadata duration '+JSON.stringify(duration),'video-info',{method:'POST',body:{videoId:'abcdefghijk',duration},status:400,noUpstream:true});
 add('invalid unplayable video ID','video-unplayable',{body:{videoId:'short',errorCode:150},status:400,noUpstream:true});
 add('non-permanent player error ignored','video-unplayable',{body:{videoId:'abcdefghijk',errorCode:5},status:200,noUpstream:true,expect:{delisted:false}});
+add('invalid view video ID','video-view',{body:{videoId:'short'},status:400,noUpstream:true});
+add('unknown view video ignored','video-view',{body:{videoId:'abcdefghijk'},status:200,noUpstream:true,expect:{counted:false}});
 for (const route of ['tokenize/[lang]','tokenize-batch/[lang]']) {
  add('unsupported tokenizer language',route,{params:{lang:'xx'},body:{text:'hello',texts:['hello'],videoId:'abcdefghijk'},status:400,noUpstream:true});
  add('unsupported tokenizer method',route,{method:'GET',params:{lang:'en'},status:405,noUpstream:true});

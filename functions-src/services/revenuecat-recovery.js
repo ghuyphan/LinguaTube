@@ -29,10 +29,10 @@ export function subscriberGrants(subscriber, now = Date.now()) {
 }
 
 export async function recoverRevenueCatEvent(env, eventId = null, deadline = Date.now() + 20000) {
-    if (!env.REVENUECAT_SECRET_API_KEY || Date.now() >= deadline) return false;
+    if (!env.REVENUECAT_SECRET_API_KEY || Date.now() >= deadline) return 'unavailable';
     const rpc = (path, body) => serviceRoleRequest(env, path, { method: 'POST', body, timeoutMs: Math.max(1, Math.min(4000, deadline - Date.now())) });
     const job = await rpc('rpc/claim_revenuecat_event', { p_event_id: eventId });
-    if (!job) return false;
+    if (!job) return 'empty';
     let success = false;
     let retryAfter = 0;
     try {
@@ -57,8 +57,13 @@ export async function recoverRevenueCatEvent(env, eventId = null, deadline = Dat
         }
         success = true;
     } catch (error) { console.warn('[RevenueCat] Deferred subscriber reconciliation', { eventId: job.event_id, message: error.message }); }
-    await rpc('rpc/finish_revenuecat_event', {
-        p_event_id: job.event_id, p_lease: job.lease_token, p_success: success, p_retry_after: retryAfter
-    });
-    return success;
+    try {
+        const finished = await rpc('rpc/finish_revenuecat_event', {
+            p_event_id: job.event_id, p_lease: job.lease_token, p_success: success, p_retry_after: retryAfter
+        });
+        if (finished === true) return success ? 'confirmed' : 'deferred';
+    } catch (error) {
+        console.warn('[RevenueCat] Inbox acknowledgement unavailable', { eventId: job.event_id, message: error.message });
+    }
+    return 'unconfirmed';
 }

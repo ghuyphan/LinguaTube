@@ -37,7 +37,7 @@ import {
     saveTranscriptToR2
 } from '../data/transcript-r2.js';
 
-import { cleanTranscriptSegments, normalizeLanguageCode, extractGladiaSegments, extractGladiaDetectedLanguage, resolveIngestedLanguage, adjustAvailableLanguages } from '../utils/transcript-utils.js';
+import { cleanTranscriptSegments, normalizeLanguageCode, extractGladiaResult, extractGladiaDetectedLanguage, resolveIngestedLanguage, adjustAvailableLanguages } from '../utils/transcript-utils.js';
 import { resolveSupadataApiKeys } from '../providers/supadata.js';
 import { resolveVideoChannelAvatar } from '../middlewares/video-validator.js';
 import { getTierDiamondConfig, transcriptionDiamondCost } from './diamond.service.js';
@@ -590,8 +590,10 @@ export class TranscriptService {
             if (tracked) return this.pollAiJobStatus(context, { ...params, jobId: tracked.id });
             const resultData = await this.gladiaProvider.checkJobStatus(resultUrl);
             if (resultData.status === 'done') {
-                const rawSegments = extractGladiaSegments(resultData);
-                const cleanedSegments = cleanTranscriptSegments(rawSegments);
+                const extracted = extractGladiaResult(resultData);
+                const cleanedSegments = extracted.wordTimings?.length
+                    ? extracted.segments
+                    : cleanTranscriptSegments(extracted.segments);
                 const detectedLang = resolveIngestedLanguage(
                     cleanedSegments,
                     extractGladiaDetectedLanguage(resultData, lang),
@@ -607,6 +609,7 @@ export class TranscriptService {
                             language: detectedLang,
                             requestedLanguage: lang,
                             segments: enrichedSegments,
+                            wordTimings: extracted.wordTimings,
                             source: 'ai',
                             sourceDetail: 'gladia',
                             availableLanguages: adjustAvailableLanguages(availableLanguages, detectedLang || lang, 'ai'),

@@ -120,10 +120,10 @@ graph TB
     API_RecommendedVideos --> D1
 
     API_PayOrder --> PayOS
-    API_PayOrder --> KV
-    API_PayStatus --> KV
-    API_PayStatus --> PayOS
-    API_PayWebhook --> KV
+    API_PayOrder --> Supabase
+    API_PayStatus --> Supabase
+    API_PayStatus -.->|Legacy orders| KV
+    API_PayWebhook -.->|Legacy orders| KV
     API_PayWebhook --> Supabase
     PayOS -.->|Webhook Notification| API_PayWebhook
 ```
@@ -357,29 +357,30 @@ sequenceDiagram
     participant PayOS as payOS Open Banking Gateway
     participant StatusAPI as /api/payment/check-status
     participant WebhookAPI as /api/payment/webhook
-    participant KV as Cloudflare KV
-    participant SB as Supabase Database (profiles)
+    participant SB as Supabase Database
 
     User->>Dialog: Select Supporter Tier (Pro or Premium Patron Backing) & Click "Back Voca"
     Dialog->>PayService: createOrder(planId: 'pro_1m' | 'premium_1m' | ...)
     PayService->>CreateAPI: POST /api/payment/create-order (Bearer Token via authInterceptor)
-    CreateAPI->>PayOS: Generate Payment Link with HMAC-SHA256
-    PayOS-->>CreateAPI: Return orderCode & qrCode URL
-    CreateAPI->>KV: Cache order details & plan tier (TTL 15 min)
+    CreateAPI->>SB: Reserve or reuse order for account and plan
+    alt New checkout
+        CreateAPI->>PayOS: Create payment link using leased order code
+    else Checkout retry
+        CreateAPI->>PayOS: Look up existing link by order code
+    end
+    PayOS-->>CreateAPI: Return hosted payment link
     CreateAPI-->>PayService: Return PaymentOrderInfo
-    PayService-->>Dialog: Display VietQR Card & Start 3s Polling
+    PayService-->>Dialog: Show hosted checkout and any available VietQR details
     
     par Banking App Payment & Webhook
         User->>PayOS: Scan VietQR & Transfer via Banking App
         PayOS->>WebhookAPI: POST /api/payment/webhook (HMAC Signature)
         WebhookAPI->>WebhookAPI: Verify HMAC-SHA256 Signature
-        WebhookAPI->>KV: Check Idempotency (order_processed:orderCode)
-        WebhookAPI->>SB: Upgrade User profiles (subscription_tier=tier, diamonds=10 or 25)
-        WebhookAPI->>KV: Mark order_processed & update order status to PAID
+        WebhookAPI->>SB: Apply payment and mark order PAID in one transaction
     and Client Polling
         loop Every 3s (up to 5 min)
             PayService->>StatusAPI: GET /api/payment/check-status?orderCode=...
-            StatusAPI->>KV: Read Order Status
+            StatusAPI->>SB: Read status for authenticated owner
             StatusAPI-->>PayService: Return status
         end
     end

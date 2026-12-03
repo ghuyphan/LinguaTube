@@ -98,6 +98,96 @@ function normalizeAlign(input) {
     return out;
 }
 
+const LEAKED_MARKUP_RE = /<\/?t(?:\s+[^>]*)?>|&lt;\/?t(?:\s+[^&]*)?&gt;/i;
+const PLACEHOLDER_RE = /(?:__?(?:TODO|TRANSLATE|UNTRANSLATED|PLACEHOLDER)__?|\[(?:Music|Applause|Laughter|inaudible)\]|\bundefined\b|\[object Object\])/i;
+
+function toStringList(value) {
+    if (Array.isArray(value)) return value.map(v => String(v || '').trim()).filter(Boolean);
+    if (typeof value === 'string' && value.trim()) return [value.trim()];
+    return [];
+}
+
+/**
+ * Loads an optional proper-noun / terminology glossary JSON file into normalized entries.
+ * Supports `{ "sourceTerm": { "vi": "...", "en": "...", "forbidden": [...] } }` or `{ "terms": [...] }`.
+ */
+function loadGlossary(glossaryPath) {
+    if (!glossaryPath) return [];
+    if (!fs.existsSync(glossaryPath)) {
+        throw new Error(`Glossary file not found: ${glossaryPath}`);
+    }
+    const raw = JSON.parse(fs.readFileSync(glossaryPath, 'utf8'));
+    const entries = [];
+    if (Array.isArray(raw?.terms || raw)) {
+        for (const item of raw?.terms || raw) {
+            const source = String(item?.source || '').trim();
+            if (!source) continue;
+            entries.push({ source, item });
+        }
+    } else if (raw && typeof raw === 'object') {
+        for (const [source, item] of Object.entries(raw)) {
+            if (!source.trim() || ['_meta', 'context_notes', 'series'].includes(source) || !item || typeof item !== 'object') continue;
+            entries.push({ source: source.trim(), item });
+        }
+    }
+    return entries.map(({ source, item }) => {
+        const expected = {};
+        for (const [key, val] of Object.entries(item)) {
+            if (['source', 'forbidden', 'aliases', 'ja_aliases'].includes(key)) continue;
+            const list = toStringList(val);
+            if (list.length > 0) expected[key.toLowerCase()] = list;
+        }
+        return { source, expected, forbidden: toStringList(item.forbidden) };
+    });
+}
+
+const CJK_SCRIPT_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const PURE_KATAKANA_RE = /^[\p{Script=Katakana}ー]+$/u;
+
+function termMatches(haystack, needle) {
+    if (!haystack || !needle) return false;
+    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (PURE_KATAKANA_RE.test(needle)) {
+        return new RegExp(`(?<![\\p{Script=Katakana}ー])${escaped}(?![\\p{Script=Katakana}ー])`, 'u').test(haystack);
+    }
+    if (CJK_SCRIPT_RE.test(needle)) {
+        return haystack.toLowerCase().includes(needle.toLowerCase());
+    }
+    return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'ui').test(haystack);
+}
+
+/**
+ * Verifies proper-noun spelling consistency and catches forbidden mistranslations across cues.
+ * Uses a ±1 adjacent-cue window for expected names so clause splits across cues do not false-fail.
+ */
+function auditGlossary(sourceSegments, tgtLang, builtSegments, glossaryEntries) {
+    if (!glossaryEntries?.length) return [];
+    const issues = [];
+    for (let i = 0; i < sourceSegments.length; i++) {
+        const srcText = sourceSegments[i]?.text || '';
+        const curTr = builtSegments[i]?.translation || '';
+        const windowTr = [
+            builtSegments[i - 1]?.translation,
+            curTr,
+            builtSegments[i + 1]?.translation
+        ].filter(Boolean).join(' ');
+
+        for (const term of glossaryEntries) {
+            if (!termMatches(srcText, term.source)) continue;
+            for (const bad of term.forbidden) {
+                if (termMatches(curTr, bad)) {
+                    issues.push(`Glossary (${tgtLang}) Cue ${i + 1} has forbidden term '${bad}' for '${term.source}'`);
+                }
+            }
+            const allowed = term.expected[tgtLang];
+            if (allowed?.length && !allowed.some(exp => termMatches(windowTr, exp))) {
+                issues.push(`Glossary (${tgtLang}) Cue ${i + 1} missing expected '${allowed.join('/')}' for '${term.source}'`);
+            }
+        }
+    }
+    return issues;
+}
+
 /** Exact port of Flutter `matchesSubtitleSource` in voca_flutter/lib/utils/subtitle_track_identity.dart */
 function normSourceText(text) {
     return (text || '').trim().replace(/\s+/g, ' ');
@@ -264,8 +354,12 @@ async function main() {
     }
 
     if (!videoId || !fs.existsSync(aiFile)) {
-        console.error(`Usage: node scripts/verify_and_publish.js --video-id=<ID> --lang=<LANG> [--ai=<path>] [--trans=<tgt>:<path>|--auto-translate] [--category=<cat>] [--level=<lvl>] [--primary-lang=<lang>] [--sync-native] [--publish]`);
+        console.error(`Usage: node scripts/verify_and_publish.js --video-id=<ID> --lang=<LANG> [--ai=<path>] [--trans=<tgt>:<path>|--auto-translate] [--glossary=<path>] [--category=<cat>] [--level=<lvl>] [--primary-lang=<lang>] [--sync-native] [--publish]`);
         process.exit(1);
+    }
+    const glossaryEntries = typeof args.glossary === 'string' ? loadGlossary(args.glossary) : [];
+    if (autoTranslate) {
+        console.warn(`[${videoId}] WARN: --auto-translate uses Lingva MT; proofread proper nouns, pronouns, and phrasing carefully before shipping.`);
     }
 
     const aiData = JSON.parse(fs.readFileSync(aiFile, 'utf8'));
@@ -325,6 +419,9 @@ async function main() {
         }
         if (lang === 'ja' && (!Array.isArray(c.tokens) || c.tokens.length === 0)) {
             emptyTokens++;
+        }
+        if (lang === 'ja' && /(?:[^\d\s],[^\d\s]){2,}/.test(c.text || '')) {
+            errors.push(`Cue ${i + 1} ('${c.text}') appears to be a leaked --context prompt chain`);
         }
         const cw = c.wordTimings || [];
         if (cw.length === 0) {
@@ -412,12 +509,25 @@ async function main() {
         }
 
         const isVocalization = (str) => /^(?:(?:na|la|oh|ah|ooh|uh|mm|hm|yeah|hey|ay|da|do|ba|sha|whoa|ha)[\s,\-!?.~'"]*)+$/i.test((str || '').trim());
+        const sourceScriptLeakRe = (() => {
+            if (tgtLang === lang) return null;
+            if (lang === 'ja' && (tgtLang === 'en' || tgtLang === 'vi')) return /[\u3040-\u30FF]/;
+            if (lang === 'ko' && (tgtLang === 'en' || tgtLang === 'vi' || tgtLang === 'ja')) return /[\uAC00-\uD7AF\u1100-\u11FF]/;
+            if (lang === 'zh' && (tgtLang === 'en' || tgtLang === 'vi')) return /[\u4E00-\u9FFF]/;
+            return null;
+        })();
         let missing = 0;
         let mirrored = 0;
+        let dirtyArtifacts = 0;
+        let scriptLeaks = 0;
         const builtSegments = segments.map((s, idx) => {
             const tr = typeof list[idx] === 'string' ? list[idx].trim() : '';
             if (!tr) missing++;
-            else if (tgtLang !== lang && tr === s.text.trim() && !isVocalization(s.text)) mirrored++;
+            else {
+                if (tgtLang !== lang && tr === s.text.trim() && !isVocalization(s.text)) mirrored++;
+                if (LEAKED_MARKUP_RE.test(tr) || PLACEHOLDER_RE.test(tr)) dirtyArtifacts++;
+                if (sourceScriptLeakRe && sourceScriptLeakRe.test(tr)) scriptLeaks++;
+            }
             return {
                 start: s.start,
                 duration: s.duration,
@@ -428,6 +538,15 @@ async function main() {
 
         if (missing > 0) errors.push(`Translation (${tgtLang}) has ${missing} empty cues`);
         if (mirrored > 0) errors.push(`Translation (${tgtLang}) has ${mirrored} untranslated mirrored cues`);
+        if (dirtyArtifacts > 0) errors.push(`Translation (${tgtLang}) has ${dirtyArtifacts} cues with leaked <t> markup or placeholder/noise artifacts`);
+        if (scriptLeaks > 0) errors.push(`Translation (${tgtLang}) has ${scriptLeaks} cues containing untranslated ${lang} script characters`);
+        let glossaryIssueCount = 0;
+        if (glossaryEntries.length > 0) {
+            const gIssues = auditGlossary(segments, tgtLang, builtSegments, glossaryEntries);
+            glossaryIssueCount = gIssues.length;
+            errors.push(...gIssues);
+        }
+        const scriptOk = translationsMatchLanguage(builtSegments, tgtLang) && scriptLeaks === 0;
         if (!translationsMatchLanguage(builtSegments, tgtLang)) {
             errors.push(`Translation (${tgtLang}) FAILED backend translationsMatchLanguage() script check`);
         }
@@ -441,6 +560,8 @@ async function main() {
 
         validatedTranslations.push({
             tgtLang,
+            scriptOk,
+            glossaryIssueCount,
             payload: {
                 videoId,
                 sourceLang: lang,
@@ -461,7 +582,11 @@ async function main() {
     console.log(`  Flutter subtitleWordRanges dropped: ${flutterDropped.length}/${segments.length}`);
     console.log(`  Missing JA tokens: ${emptyTokens}`);
     for (const vt of validatedTranslations) {
-        console.log(`  Dual Sub (${lang}->${vt.tgtLang}): ${vt.payload.segments.length}/${segments.length} verified (quality=100, matchesSubtitleSource=100%, script=OK)`);
+        const glossaryNote = glossaryEntries.length > 0
+            ? `, glossary=${glossaryEntries.length} terms (${vt.glossaryIssueCount === 0 ? 'OK' : `${vt.glossaryIssueCount} issues`})`
+            : '';
+        const scriptNote = vt.scriptOk ? 'OK' : 'FAIL';
+        console.log(`  Dual Sub (${lang}->${vt.tgtLang}): ${vt.payload.segments.length}/${segments.length} verified (quality=100, matchesSubtitleSource=100%, script=${scriptNote}${glossaryNote})`);
     }
 
     if (errors.length > 0) {

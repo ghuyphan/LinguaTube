@@ -5,7 +5,8 @@ import { fixture } from './fixtures/transcription-db.mjs';
 import { onRequestPost } from '../functions-src/api/elevenlabs-webhook.js';
 import { onRequestPost as transcriptRequest } from '../functions-src/api/transcript.js';
 import { getTranscriptFromR2, saveTranscriptToR2 } from '../functions-src/data/transcript-r2.js';
-import { recoverGladiaBatch } from '../functions-src/services/gladia-recovery.js';
+import { ingestGladiaJob, recoverGladiaBatch } from '../functions-src/services/gladia-recovery.js';
+import { extractGladiaResult } from '../functions-src/utils/transcript-utils.js';
 import { TranscriptService } from '../functions-src/services/transcript.service.js';
 import { expireStalledScribeJobs, reserveAiJob, scribeBudgetAllows, scribeBudgetCycle } from '../functions-src/data/transcript-db.js';
 
@@ -353,4 +354,128 @@ test('ElevenLabs webhook_error logs error_message and falls back to Gladia when 
     assert.equal((await recoverGladiaBatch(envNoGladia)).confirmed, 1);
     const failed = sqlite2.prepare('SELECT status, error_code, error_message FROM ai_transcription_jobs WHERE id=?').get(job2.id);
     assert.deepEqual({ ...failed }, { status: 'failed', error_code: 'AI_JOB_FAILED', error_message: 'Upstream 400' });
+});
+
+test('extractGladiaResult groups word timings into aligned cues without double-counting and falls back when words are absent', () => {
+    const withWords = {
+        result: {
+            transcription: {
+                utterances: [
+                    {
+                        text: '日本語です。続きです。',
+                        start: 0.2,
+                        end: 4.5,
+                        words: [
+                            { word: ' 日本語', start: 0.2, end: 1.0, confidence: 0.98 },
+                            { word: 'です。', start: 1.0, end: 2.0, confidence: 0.99 },
+                            { word: '続きです。', start: 3.1, end: 4.2, confidence: 0.97 },
+                            { word: 'invalid', start: -1, end: 0.5 },
+                            { word: 'bad-range', start: 5.0, end: 4.0 }
+                        ]
+                    }
+                ],
+                // Also populated in sentences — must NOT be double-counted
+                sentences: [
+                    {
+                        sentence: '日本語です。続きです。',
+                        start: 0.2,
+                        end: 4.5,
+                        words: [
+                            { word: '日本語', start: 0.2, end: 1.0 },
+                            { word: 'です。', start: 1.0, end: 2.0 },
+                            { word: '続きです。', start: 3.1, end: 4.2 }
+                        ]
+                    }
+                ],
+                languages: ['jpn']
+            }
+        }
+    };
+    const extracted = extractGladiaResult(withWords);
+    assert.deepEqual(extracted.wordTimings, [
+        { text: '日本語', start: 0.2, end: 1.0 },
+        { text: 'です。', start: 1.0, end: 2.0 },
+        { text: '続きです。', start: 3.1, end: 4.2 }
+    ]);
+    assert.equal(extracted.segments.length, 2);
+    assert.deepEqual(extracted.segments.map(s => s.text), ['日本語です。', '続きです。']);
+    for (const seg of extracted.segments) {
+        const segEnd = seg.start + seg.duration;
+        const contained = extracted.wordTimings.filter(w => w.start >= seg.start && w.end <= segEnd);
+        assert.ok(contained.length > 0, `Segment "${seg.text}" must contain its word timings`);
+        assert.equal(contained.map(w => w.text).join(''), seg.text);
+    }
+
+    // Long run-on Gladia utterance (no punctuation, 14s span) splits by word timestamps
+    const longWords = Array.from({ length: 14 }, (_, i) => ({
+        word: ` word${i}`,
+        start: i,
+        end: i + 0.8
+    }));
+    const longExtracted = extractGladiaResult({
+        result: { transcription: { utterances: [{ text: longWords.map(w => w.word).join(''), start: 0, end: 14, words: longWords }] } }
+    });
+    assert.ok(longExtracted.segments.length >= 2);
+    assert.equal(longExtracted.wordTimings.length, 14);
+    for (const seg of longExtracted.segments) {
+        const segEnd = seg.start + seg.duration;
+        const wordsInSeg = longExtracted.wordTimings.filter(w => w.start >= seg.start && w.end <= segEnd);
+        assert.equal(wordsInSeg.map(w => w.text).join(' '), seg.text);
+    }
+
+    // Legacy Gladia payload without words preserves cue extraction and leaves wordTimings undefined
+    const withoutWords = {
+        result: {
+            transcription: {
+                sentences: [{ sentence: 'Hello world.', start: 0.5, end: 2.5 }],
+                languages: ['en']
+            }
+        }
+    };
+    const legacy = extractGladiaResult(withoutWords);
+    assert.equal(legacy.wordTimings, undefined);
+    assert.equal(legacy.segments.length, 1);
+    assert.equal(legacy.segments[0].text, 'Hello world.');
+    assert.equal(legacy.segments[0].start, 0.5);
+    assert.equal(legacy.segments[0].duration, 2.0);
+});
+
+test('ingestGladiaJob persists Gladia wordTimings to R2 and returns them in completion outcome', async t => {
+    const { db, sqlite, reserve } = await fixture(t);
+    const job = await reserve(videoId, 'user-g');
+    sqlite.exec(`UPDATE ai_transcription_jobs SET asr_provider='gladia', charge_status='confirmed',
+        submission_state='accepted', status='processing', gladia_job_id='gladia-words-1', next_provider_check_at=0`);
+    const r2 = bucket();
+    const env = { VOCAB_DB: db, TRANSCRIPT_STORAGE: r2, GLADIA_API_KEY: 'gladia-key' };
+    const gladiaPayload = {
+        status: 'done',
+        result: {
+            transcription: {
+                languages: ['en'],
+                sentences: [
+                    {
+                        sentence: 'Night dancer.',
+                        start: 1.0,
+                        end: 2.4,
+                        words: [
+                            { word: 'Night', start: 1.0, end: 1.6 },
+                            { word: ' dancer.', start: 1.6, end: 2.4 }
+                        ]
+                    }
+                ]
+            }
+        }
+    };
+    const provider = { async checkJobStatusById() { return gladiaPayload; } };
+    const outcome = await ingestGladiaJob(env, job.id, provider, Date.now() + 10000, { force: true });
+    assert.equal(outcome.status, 'done');
+    assert.equal(outcome.language, 'en');
+    assert.deepEqual(outcome.segments, [{ start: 1.0, duration: 1.4, text: 'Night dancer.' }]);
+    assert.deepEqual(outcome.wordTimings, [
+        { text: 'Night', start: 1.0, end: 1.6 },
+        { text: 'dancer.', start: 1.6, end: 2.4 }
+    ]);
+    const cached = await getTranscriptFromR2(r2, videoId, 'en', { preferAI: true });
+    assert.deepEqual(cached.segments, outcome.segments);
+    assert.deepEqual(cached.wordTimings, outcome.wordTimings);
 });

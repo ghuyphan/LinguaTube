@@ -137,7 +137,7 @@ test('authenticated community payloads cannot spoof provenance, confidence or ad
 test('feed, cached transcript and submission agree after a catalog update', async t => {
   const { db } = await fixture(t);
   const videoId = 'dQw4w9WgXcQ';
-  await saveVideoLanguages(db, videoId, ['ja', 'en'], 60, 'Listening practice', 'Fixture creator',
+  await saveVideoLanguages(db, videoId, ['ja'], 60, 'Listening practice', 'Fixture creator',
     false, { ja: 'JLPT N3', en: 'CEFR B2' }, 'avatar', ['ja', 'en']);
 
   const env = {

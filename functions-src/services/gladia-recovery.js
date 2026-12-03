@@ -4,7 +4,7 @@ import { enqueueVideoGrade, serverGradingEnabled } from './video-grading-jobs.js
 import { GladiaProvider } from '../providers/gladia.js';
 import { ASR_SUBMISSION_TIMEOUT, atomicFailAndRefundAiJob, completeAiJob, activateAiJob } from '../data/transcript-db.js';
 import { saveTranscriptToR2 } from '../data/transcript-r2.js';
-import { cleanTranscriptSegments, extractGladiaSegments, extractGladiaDetectedLanguage, normalizeLanguageCode, resolveIngestedLanguage } from '../utils/transcript-utils.js';
+import { cleanTranscriptSegments, extractGladiaResult, extractGladiaDetectedLanguage, normalizeLanguageCode, resolveIngestedLanguage } from '../utils/transcript-utils.js';
 import { generateDerivedWebhookToken } from '../utils/svix-verifier.js';
 import { addAiLanguage, saveVideoLanguages } from '../data/video-info-db.js';
 import { estimateTranscriptLevel } from '../utils/level-estimator.js';
@@ -51,7 +51,19 @@ export async function ingestGladiaJob(env, jobId, provider = new GladiaProvider(
             await db.prepare("UPDATE ai_transcription_jobs SET next_provider_check_at=strftime('%s','now')+10 WHERE id=? AND ingestion_lease=?").bind(job.id, lease).run();
             return null;
         }
-        const segments = result.status === 'done' ? cleanTranscriptSegments(isElevenLabs ? result.segments : extractGladiaSegments(result)) : [];
+        let segments = [];
+        let wordTimings;
+        if (result.status === 'done') {
+            const extracted = isElevenLabs
+                ? { segments: result.segments || [], wordTimings: result.wordTimings }
+                : extractGladiaResult(result);
+            if (extracted.wordTimings?.length) {
+                segments = extracted.segments;
+                wordTimings = extracted.wordTimings;
+            } else {
+                segments = cleanTranscriptSegments(extracted.segments);
+            }
+        }
         if (!segments.length) {
             if (job.error_code === ASR_SUBMISSION_TIMEOUT) return { status: 'no_speech' };
             if (isElevenLabs && result.status === 'error' && env.GLADIA_API_KEY && job.status !== 'failed') {
@@ -92,7 +104,6 @@ export async function ingestGladiaJob(env, jobId, provider = new GladiaProvider(
             job.language,
         );
         const enriched = segments;
-        const wordTimings = isElevenLabs ? result.wordTimings : undefined;
         if (Date.now() >= deadline) throw new Error('Ingestion budget exhausted');
         // Expiration/refund paths respect this lease. Recheck before publishing.
         const owns = await db.prepare(`SELECT id FROM ai_transcription_jobs WHERE id=? AND ingestion_lease=?

@@ -15,9 +15,9 @@ const VIETNAMESE_SPECIFIC_REGEX = SCRIPT_REGEX.vietnameseSpecific;
 const OTHER_NON_TARGET_SCRIPT_REGEX = SCRIPT_REGEX.otherNonTarget;
 
 /**
- * Normalize a BCP-47 or shorthand language code into 'ja' | 'zh' | 'ko' | 'en' | 'other' | null.
+ * Normalize a BCP-47 or shorthand language code into a supported language, 'other', or null.
  * @param {string|null|undefined} raw
- * @returns {'ja' | 'zh' | 'ko' | 'en' | 'other' | null}
+ * @returns {'ja' | 'zh' | 'ko' | 'en' | 'vi' | 'other' | null}
  */
 export function normalizePrimaryLanguage(raw) {
     if (typeof raw !== 'string') return null;
@@ -74,22 +74,22 @@ function hasStrongScriptCue(text, lang) {
 
 const LEARNER_CONTENT_CUE_REGEX = /(?<![a-z])(?:learn|hsk|jlpt|topik|tocfl|genki|podcast|listening|vlog|beginner)(?![a-z])/i;
 
-function recoverStudioDefaultEnglish(combined, titleChannel, verifiedLangs, defaultDocLang = null) {
+function recoverStudioDefaultEnglish(combined, titleChannel, nativeLangs, defaultDocLang = null) {
     const explicitCue = detectExplicitSpokenCue(combined);
     if (explicitCue === 'en') return null;
-    if (explicitCue && verifiedLangs.has(explicitCue)) return explicitCue;
+    if (explicitCue && nativeLangs.has(explicitCue)) return explicitCue;
     if (defaultDocLang && defaultDocLang !== 'en' && defaultDocLang !== 'other'
         && hasStrongScriptCue(titleChannel, defaultDocLang)) {
         return defaultDocLang;
     }
     const topicCue = detectTopicLanguageCue(combined);
-    if (topicCue && topicCue !== 'en' && verifiedLangs.has(topicCue)
+    if (topicCue && topicCue !== 'en' && nativeLangs.has(topicCue)
         && !/(?<![a-z])english(?![a-z])/i.test(titleChannel)
         && (hasStrongScriptCue(titleChannel, topicCue) || LEARNER_CONTENT_CUE_REGEX.test(combined))) {
         return topicCue;
     }
-    const nonEnTracks = [...verifiedLangs].filter(l => l !== 'en' && l !== 'other');
-    if (!verifiedLangs.has('en') && nonEnTracks.length === 1) {
+    const nonEnTracks = [...nativeLangs].filter(l => l !== 'en' && l !== 'other');
+    if (!nativeLangs.has('en') && nonEnTracks.length === 1) {
         const trackLang = nonEnTracks[0];
         if (hasStrongScriptCue(titleChannel, trackLang) || topicCue === trackLang) {
             return trackLang;
@@ -99,51 +99,45 @@ function recoverStudioDefaultEnglish(combined, titleChannel, verifiedLangs, defa
 }
 
 /**
- * Infer a video's primary spoken/sung language from official audio metadata, scripts, and AI tracks.
- * Returns null only when evidence is genuinely absent/ambiguous.
+ * Infer spoken/sung language from speech recognition, upload metadata and native captions.
+ * Translated subtitles do not establish the spoken language.
  * @param {object} meta
  * @returns {'ja' | 'zh' | 'ko' | 'en' | 'vi' | 'other' | null}
  */
 export function inferSpokenLanguage(meta = {}) {
-    const storedPrimary = normalizePrimaryLanguage(meta.primaryLanguage);
-    if (storedPrimary && storedPrimary !== 'en') return storedPrimary;
+    const asr = new Set((Array.isArray(meta.aiLanguages) ? meta.aiLanguages : []).map(normalizePrimaryLanguage).filter(Boolean));
+    const native = new Set((Array.isArray(meta.availableLanguages) ? meta.availableLanguages : []).map(normalizePrimaryLanguage).filter(Boolean));
+    const audio = normalizePrimaryLanguage(meta.defaultAudioLanguage);
+    const stored = normalizePrimaryLanguage(meta.primaryLanguage);
+
+    if (asr.size === 1) {
+        const [detected] = asr;
+        // Disagreeing speech and upload evidence can indicate alternate audio tracks.
+        if (!native.has(detected) && (native.has(audio) || (!audio && native.size === 1))) return null;
+        return detected;
+    }
+    if (asr.size > 1) return asr.has(audio) ? audio : null;
+    if (audio && audio !== 'en') return audio;
+    if (!audio && native.size === 1) return native.values().next().value;
+    if (!audio && stored !== 'en') {
+        if (stored && (!native.size || native.has(stored))) return stored;
+        if (native.size === 0) return null;
+    }
 
     const title = typeof meta.title === 'string' ? meta.title.trim() : '';
     const channel = typeof meta.channel === 'string' ? meta.channel.trim() : '';
     const tags = Array.isArray(meta.tags) ? meta.tags.filter(t => typeof t === 'string').join(' ') : '';
-    const combined = `${title} ${channel} ${tags}`.trim();
     const titleChannel = `${title} ${channel}`.trim();
+    const combined = `${titleChannel} ${tags}`.trim();
 
-    const aiLanguages = Array.isArray(meta.aiLanguages) ? meta.aiLanguages : [];
-    const availableLanguages = Array.isArray(meta.availableLanguages) ? meta.availableLanguages : [];
-    const subLanguages = Array.isArray(meta.subLanguages) ? meta.subLanguages : [];
-    const verifiedTrackLangs = new Set([...aiLanguages, ...subLanguages].map(normalizePrimaryLanguage).filter(Boolean));
-    // Prefer verified/ingested caption tracks over noisy YouTube community-translated availableLanguages.
-    const primaryTrackSource = (aiLanguages.length || subLanguages.length)
-        ? [...aiLanguages, ...subLanguages]
-        : availableLanguages;
-    const knownLangs = new Set(primaryTrackSource.map(normalizePrimaryLanguage).filter(Boolean));
-
-    if (storedPrimary === 'en') {
-        return recoverStudioDefaultEnglish(combined, titleChannel, verifiedTrackLangs) || 'en';
+    if (audio === 'en' || stored === 'en') {
+        return recoverStudioDefaultEnglish(combined, titleChannel, native, normalizePrimaryLanguage(meta.defaultLanguage)) || 'en';
     }
+    const cue = inferFromNativeTrackMetadata(title, combined, native);
+    return native.has(cue) ? cue : null;
+}
 
-    const audioLang = normalizePrimaryLanguage(meta.defaultAudioLanguage);
-    if (audioLang) {
-        const defaultDocLang = normalizePrimaryLanguage(meta.defaultLanguage);
-        // YouTube creators frequently leave defaultAudioLanguage at the Studio 'en' default
-        // even when defaultLanguage, verified tracks, or title/channel indicate another language.
-        if (audioLang === 'en') {
-            return recoverStudioDefaultEnglish(combined, titleChannel, verifiedTrackLangs, defaultDocLang) || 'en';
-        }
-        return audioLang;
-    }
-
-    if (!combined) {
-        if (aiLanguages.length === 1) return normalizePrimaryLanguage(aiLanguages[0]);
-        return null;
-    }
-
+function inferFromNativeTrackMetadata(title, combined, knownLangs) {
     const explicitCue = detectExplicitSpokenCue(combined);
     if (explicitCue) return explicitCue;
 
@@ -166,22 +160,14 @@ export function inferSpokenLanguage(meta = {}) {
         const englishDominatedClip = titleLatin >= titleHanzi * 3
             && knownLangs.has('en')
             && !knownLangs.has('zh')
-            && !knownLangs.has('ja')
-            && !aiLanguages.includes('zh');
+            && !knownLangs.has('ja');
         if (englishDominatedClip) return 'en';
-        if (knownLangs.has('ja') && !knownLangs.has('zh') && (aiLanguages.includes('ja') || !CHINESE_MARKER_REGEX.test(combined))) {
+        if (knownLangs.has('ja') && !knownLangs.has('zh') && !CHINESE_MARKER_REGEX.test(combined)) {
             return 'ja';
         }
         // Kanji-only titles (e.g. 米津玄師 - Lemon) with both ja & zh subs are ambiguous without Chinese markers or audio metadata.
-        if (knownLangs.has('ja') && knownLangs.has('zh') && !CHINESE_MARKER_REGEX.test(combined) && !aiLanguages.includes('zh')) {
-            return aiLanguages.includes('ja') ? 'ja' : null;
-        }
+        if (knownLangs.has('ja') && knownLangs.has('zh') && !CHINESE_MARKER_REGEX.test(combined)) return null;
         return 'zh';
-    }
-
-    if (aiLanguages.length === 1) {
-        const aiLang = normalizePrimaryLanguage(aiLanguages[0]);
-        if (aiLang) return aiLang;
     }
 
     const topicCue = detectTopicLanguageCue(combined);

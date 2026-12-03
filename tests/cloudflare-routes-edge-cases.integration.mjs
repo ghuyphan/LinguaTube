@@ -64,14 +64,60 @@ test('all Pages routes: input, authentication, resource limits and failure contr
  const worker=join(folder,'worker.mjs');
  await build({stdin:{contents:entry,resolveDir:root,sourcefile:'all-routes-fixture.js'},bundle:true,format:'esm',platform:'browser',target:'es2022',outfile:worker,conditions:['worker','browser','import','default'],mainFields:['browser','module','main'],logLevel:'silent'});
  let outbound=[];let activeCase;
+ let checkoutOrder, checkoutLookups = 0;
+ const checkoutPosts = [];
+ let revenueCatClaims = 0;
  const mf=new Miniflare({rootPath:folder,modulesRoot:folder,scriptPath:worker,modules:true,compatibilityDate:'2024-12-20',compatibilityFlags:['nodejs_compat'],cf:false,
   d1Databases:['VOCAB_DB'],r2Buckets:['TRANSCRIPT_STORAGE'],kvNamespaces:['TRANSCRIPT_CACHE'],
-  bindings:{YOUTUBE_DATA_API_KEY:'fixture-key',SUPABASE_URL:'https://auth.fixture.test',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',PAYOS_CHECKSUM_KEY:'fixture-checksum',REVENUECAT_WEBHOOK_SECRET:'fixture-callback',ELEVENLABS_WEBHOOK_SECRET:'fixture-elevenlabs',BACKEND_MAINTENANCE_SECRET:'fixture-maintenance',HEAL_ADMIN_SECRET:'fixture-admin'},
+  bindings:{YOUTUBE_DATA_API_KEY:'fixture-key',SUPABASE_URL:'https://auth.fixture.test',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',PAYOS_CHECKSUM_KEY:'fixture-checksum',PAYOS_CLIENT_ID:'fixture-client',PAYOS_API_KEY:'fixture-api',REVENUECAT_WEBHOOK_SECRET:'fixture-callback',REVENUECAT_SECRET_API_KEY:'fixture-revenuecat',ELEVENLABS_WEBHOOK_SECRET:'fixture-elevenlabs',BACKEND_MAINTENANCE_SECRET:'fixture-maintenance',HEAL_ADMIN_SECRET:'fixture-admin'},
   outboundService:async request=>{
    const url=new URL(request.url);outbound.push({host:url.host,path:url.pathname,query:url.search,method:request.method});
    const fixture=activeCase?.fixture||'';
    const http=/^http-(\d+)$/.exec(fixture);
    if(http)return new Response('Fixture status',{status:Number(http[1]),headers:{Location:'https://redirect.fixture.test/secret','Retry-After':'120'}});
+   if (fixture === 'parallel-translation' && url.hostname === 'translate.googleapis.com') {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    return Response.json([[['<t id="0">Hello in English</t>', null]]]);
+   }
+   if (fixture === 'checkout-recovery' && url.pathname.endsWith('/rpc/reserve_payos_checkout')) {
+    const { p_order_code, p_amount } = await request.json();
+    const isNew = !checkoutOrder;
+    checkoutOrder ??= { orderCode: p_order_code, amount: p_amount, expiresAt: Math.floor(Date.now() / 1000) + 1800 };
+    return Response.json({ ...checkoutOrder, isNew, canSubmit: isNew });
+   }
+   if (fixture === 'checkout-recovery' && url.hostname === 'api-merchant.payos.vn') {
+    if (request.method === 'POST') {
+     checkoutPosts.push(await request.json());
+     return new Response(null, { status: 503 });
+    }
+    assert.equal(url.pathname, '/v2/payment-requests/' + checkoutOrder.orderCode);
+    checkoutLookups++;
+    if (checkoutLookups === 1) return new Response(null, { status: 503 });
+    return Response.json({ code: '00', data: {
+     id: '124c33293c934a85be5b7f8761a27a07', status: 'PENDING',
+     orderCode: checkoutOrder.orderCode, amount: checkoutOrder.amount
+    } });
+   }
+   if (fixture === 'revenuecat-queue') {
+    if (url.pathname.endsWith('/rpc/claim_revenuecat_event')) {
+     revenueCatClaims++;
+     if (revenueCatClaims > 2) return Response.json(null);
+     return Response.json({
+      event_id: 'event-' + revenueCatClaims, lease_token: 'fixture-lease',
+      user_ids: ['user-' + revenueCatClaims]
+     });
+    }
+    if (url.hostname === 'api.revenuecat.com') {
+     if (url.pathname.endsWith('/user-1')) return new Response(null, { status: 503 });
+     return Response.json({ request_date_ms: Date.now(), subscriber: { entitlements: {} } });
+    }
+    if (url.pathname.endsWith('/rpc/apply_revenuecat_snapshot')) return Response.json(true);
+    if (url.pathname.endsWith('/rpc/finish_revenuecat_event')) {
+     const { p_event_id, p_success } = await request.json();
+     assert.equal(p_success, p_event_id === 'event-2');
+     return Response.json(p_success);
+    }
+   }
    if(fixture==='tts-audio'&&url.hostname==='translate.google.com')return new Response(new Uint8Array(128));
    if(fixture==='tts-short'&&url.hostname==='translate.google.com')return new Response(new Uint8Array(99));
    if(fixture==='malformed')return new Response('{');
@@ -96,6 +142,27 @@ test('all Pages routes: input, authentication, resource limits and failure contr
  t.after(()=>mf.dispose());
  const db=await mf.getD1Database('VOCAB_DB');
  await applyD1Schema(db, await loadD1Schema(root));
+ await t.test('concurrent translation callers get independent responses and rate-limit headers', async () => {
+  activeCase = { fixture: 'parallel-translation' };
+  outbound = [];
+  const request = (ip, text = 'こんにちは、もう一度') => mf.dispatchFetch('https://voca.study/api/translate/batch', {
+   method: 'POST', headers: {
+    'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json',
+    'CF-Connecting-IP': ip, 'x-test-route': 'translate/batch'
+   }, body: JSON.stringify({ texts: [text], source: 'ja', target: 'en' })
+  });
+  const primed = await request('198.51.100.1', 'もうひとつ');
+  assert.equal(primed.status, 200);
+  await primed.json();
+  outbound = [];
+  const replies = await Promise.all([request('198.51.100.1'), request('198.51.100.2')]);
+  assert.deepEqual(replies.map(reply => reply.status), [200, 200]);
+  assert.deepEqual(replies.map(reply => reply.headers.get('X-RateLimit-Remaining')), ['2998', '2999']);
+  assert.ok(replies.some(reply => reply.headers.get('X-Cache') === 'HIT-INFLIGHT'));
+  for (const reply of replies) assert.deepEqual((await reply.json()).translations, ['Hello in English']);
+  assert.equal(outbound.filter(call => call.host === 'translate.googleapis.com').length, 1);
+ });
+
  const evidence=[];
  const preflights=routes.filter(([route])=>route!=='internal/reconcile').map(([route])=>({name:'preflight',route,method:'OPTIONS',status:200,noUpstream:true}));
  for(const [index,c] of [...preflights,...cases,...providerCases].entries()){
@@ -137,11 +204,59 @@ test('all Pages routes: input, authentication, resource limits and failure contr
    }
    if(c.name==='batch tokenizer accepts 800 items for authenticated quota')assert.equal(JSON.parse(raw).tokens.length,800);
    if(c.name==='translation accepts exact 80-item boundary without provider work')assert.equal(JSON.parse(raw).translations.length,80);
+   if(c.fixture==='payos-success')assert.equal(JSON.parse(raw).result.qrCode,'');
    if(c.operation==='gladia-submit')assert.equal(outbound.length,1,'Creation sends exactly one upstream request');
    assert.ok(outbound.every(o=>o.host!=='redirect.fixture.test'),'Redirects never receive credentials');
    evidence.push({route:c.route,name:c.name,status:response.status,outbound:[...outbound]});
   });
  }
+ await t.test('checkout retry recovers the original hosted link without a second creation', async () => {
+  activeCase = { fixture: 'checkout-recovery' };
+  outbound = [];
+  const uid = '11111111-1111-4111-8111-111111111111';
+  const payload = Buffer.from(JSON.stringify({ sub: uid, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url');
+  const request = () => mf.dispatchFetch('https://voca.study/api/payment/create-order', {
+   method: 'POST', headers: {
+    'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', 'x-test-route': 'payment/create-order',
+    Authorization: 'Bearer e30.' + payload + '.checkout-fixture'
+   }, body: JSON.stringify({ planId: 'pro_1m' })
+  });
+  const first = await request();
+  assert.equal(first.status, 503);
+  assert.equal(first.headers.get('Retry-After'), '2');
+  const second = await request();
+  assert.equal(second.status, 200);
+  assert.equal(second.headers.get('Cache-Control'), 'no-store');
+  const order = await second.json();
+  assert.equal(order.orderCode, checkoutOrder.orderCode);
+  assert.equal(order.description, `V${order.orderCode}`);
+  assert.equal(order.qrCode, '');
+  assert.equal(order.accountNumber, '');
+  assert.equal(order.checkoutUrl, 'https://pay.payos.vn/web/124c33293c934a85be5b7f8761a27a07');
+  assert.equal(checkoutPosts.length, 1);
+  assert.equal(checkoutPosts[0].orderCode, checkoutOrder.orderCode);
+  assert.equal(checkoutPosts[0].expiredAt, checkoutOrder.expiresAt);
+  assert.match(checkoutPosts[0].description, /^V\d{8}$/);
+  assert.equal(checkoutPosts[0].description, order.description);
+  assert.equal(checkoutLookups, 2);
+ });
+
+ await t.test('maintenance continues after an unconfirmed RevenueCat event', async () => {
+  activeCase = { fixture: 'revenuecat-queue' };
+  outbound = [];
+  const reply = await mf.dispatchFetch('https://voca.study/api/internal/reconcile', {
+   method: 'POST', headers: {
+    'User-Agent': 'Mozilla/5.0', Authorization: 'Bearer fixture-maintenance',
+    'x-test-route': 'internal/reconcile'
+   }
+  });
+  assert.equal(reply.status, 200);
+  const { subscriptions, subscriptionsDeferred } = await reply.json();
+  assert.equal(subscriptions, 1);
+  assert.equal(subscriptionsDeferred, 1);
+  assert.equal(revenueCatClaims, 3);
+ });
+
  await t.test('real HTTP ingress safely handles GET/HEAD empty and nonempty body streams', async()=>{
   const address=new URL('/api/version',await mf.ready);
   for(const method of ['GET','HEAD'])for(const body of [null,'','{}']){

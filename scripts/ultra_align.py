@@ -402,12 +402,14 @@ def run_coarse_asr(audio_wav, lang, model_name="auto", context=""):
 
     import mlx_qwen3_asr
     asr_lang = LANG_NAME_MAP.get(lang, lang) if lang == "vi" else lang
+    ctx_terms = [t.strip() for t in re.split(r"[\s,、]+", (context or "").strip()) if t.strip()]
+    clean_context = " ".join(ctx_terms)
     print(f"[Coarse ASR] Running {resolved_model} (lang={asr_lang}) on Apple Silicon MLX...")
     res = mlx_qwen3_asr.transcribe(
         audio_wav,
         model=resolved_model,
         language=asr_lang,
-        context=context or "",
+        context=clean_context,
         return_timestamps=True,
         return_chunks=True,
     )
@@ -439,6 +441,22 @@ def run_coarse_asr(audio_wav, lang, model_name="auto", context=""):
                     "end": seg_end,
                 })
     words = [w for w in words if w["phon"]]
+    if len(ctx_terms) >= 3 and len(words) >= 3:
+        ctx_phons = {normalize_phonetics(t, lang) for t in ctx_terms if normalize_phonetics(t, lang)}
+        keep_mask = [True] * len(words)
+        i = 0
+        while i < len(words):
+            j = i
+            while j < len(words) and words[j]["phon"] in ctx_phons:
+                j += 1
+            if j - i >= 3:
+                for k in range(i, j):
+                    keep_mask[k] = False
+            i = j if j > i else i + 1
+        stripped_cnt = len(words) - sum(keep_mask)
+        if stripped_cnt:
+            print(f"[Coarse ASR] Stripped {stripped_cnt} leaked --context prompt echo words.")
+            words = [w for w, keep in zip(words, keep_mask) if keep]
     _project_punctuation_onto_words(words, full_text)
     gc.collect()
     return words
@@ -621,6 +639,8 @@ def chunk_asr_clauses(coarse_words, lang, total_sec):
         if not txt or not normalize_align(txt):
             return
         s = max(0.0, float(w_list[0]["start"]))
+        if s >= total_sec - 0.1:
+            s = max(0.0, total_sec - 0.6)
         e = min(total_sec, max(s + 0.6, float(w_list[-1]["end"])))
         windows.append({"start": round(s, 3), "end": round(e, 3), "text": txt})
 
@@ -675,14 +695,14 @@ def cluster_continuous_sections(cue_windows, total_sec, max_sec_dur=None, split_
         gap = nxt_start - cur_end
         span = cur_end - cue_windows[sec_start_idx]["start"]
         if (gap >= split_gap and span >= 5.0) or (span >= max_sec_dur and i > sec_start_idx):
-            t_s = max(0.0, cue_windows[sec_start_idx]["start"] - 0.5)
             pad_end = min(1.5, max(0.35, gap * 0.45)) if gap > 0 else 0.35
             t_e = min(total_sec, cur_end + pad_end)
+            t_s = min(max(0.0, t_e - 0.5), max(0.0, cue_windows[sec_start_idx]["start"] - 0.5))
             sections.append((sec_start_idx, i + 1, t_s, t_e))
             sec_start_idx = i + 1
 
-    t_s = max(0.0, cue_windows[sec_start_idx]["start"] - 0.5)
     t_e = min(total_sec, cue_windows[-1]["end"] + 3.5)
+    t_s = min(max(0.0, t_e - 0.5), max(0.0, cue_windows[sec_start_idx]["start"] - 0.5))
     sections.append((sec_start_idx, len(cue_windows), t_s, t_e))
     return sections
 

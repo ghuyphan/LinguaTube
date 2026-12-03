@@ -13,7 +13,15 @@ const WEIGHTS = { completed: -70, searchCompleted: -30, resume: 10, started: 5, 
     shortLesson: 10, longLesson: 6, extremeDuration: -10,
     currentTier: 20, nextTier: 12, prevTier: 6, tooEasy: -10, tooHard: -20,
     freshRecent: 18, freshWeek: 12, freshFortnight: 6,
+    popularityScale: 2, popularityMax: 12,
+    relatedPopularityScale: 1, relatedPopularityMax: 6,
     ungraded: -8, jitter: 12 };
+
+function popularityBoost(viewCount, scale, max) {
+    const views = Number(viewCount);
+    if (!Number.isFinite(views) || views <= 0) return 0;
+    return Math.min(Math.round(Math.log2(1 + views) * scale * 10) / 10, max);
+}
 
 const TIERS_ORDER = ['beginner', 'elementary', 'intermediate', 'upper_intermediate', 'advanced'];
 const VALID_TIERS = new Set(TIERS_ORDER);
@@ -525,6 +533,13 @@ export function rankVideos(videos, options = {}) {
             else if (ageDays <= 14) score += WEIGHTS.freshFortnight;
         }
 
+        // Factor P: Log-scaled, capped community popularity boost (unfinished only)
+        if (!isCompleted) {
+            score += isSearchMode
+                ? popularityBoost(v.viewCount, WEIGHTS.relatedPopularityScale, WEIGHTS.relatedPopularityMax)
+                : popularityBoost(v.viewCount, WEIGHTS.popularityScale, WEIGHTS.popularityMax);
+        }
+
         // Factor F: Deterministic Serendipity Jitter (disabled in search mode)
         if (!isSearchMode && sessionSeed !== null && sessionSeed !== undefined) {
             score += getDeterministicJitter(vid || '', sessionSeed, WEIGHTS.jitter);
@@ -619,6 +634,7 @@ export function rankRelatedVideos(videos, options = {}) {
             if (Number.isFinite(v.createdAt) && v.createdAt > 0 && nowDay - Math.floor(v.createdAt / 86400) <= 7) {
                 score += 6;
             }
+            score += popularityBoost(v.viewCount, WEIGHTS.relatedPopularityScale, WEIGHTS.relatedPopularityMax);
         }
 
         // Content similarity: channel/artist, category, tags, title keywords, soft tier proximity.

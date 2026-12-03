@@ -39,7 +39,9 @@ export async function onRequestPost(context) {
                 event_at: new Date(event.event_timestamp_ms).toISOString()
             } });
         // A successful acknowledgement means the work is durable, not that an upstream call happened to finish.
-        if (context.waitUntil) context.waitUntil(recoverRevenueCatEvent(env, event.id).catch(error => {
+        if (context.waitUntil) context.waitUntil(recoverRevenueCatEvent(env, event.id).then(outcome => {
+            if (outcome === 'unconfirmed') console.warn('[RevenueCat] Inbox acknowledgement unconfirmed');
+        }).catch(error => {
             console.warn('[RevenueCat] Background recovery deferred', { message: error.message });
         }));
         return jsonResponse({ success: true, eventType, status: 'queued' });
