@@ -109,7 +109,7 @@ export class SubscriptionPageComponent implements OnDestroy {
     }
     support(order: Order): string {
         return (
-            'mailto:support@voca.study?subject=' +
+            'mailto:giahuyphan0110@gmail.com?subject=' +
             encodeURIComponent('Voca order ' + order.order_code)
         );
     }

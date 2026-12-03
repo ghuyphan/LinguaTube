@@ -3,22 +3,28 @@ import { Router, RouterLink } from '@angular/router';
 import { APP_DOWNLOAD_TARGETS, AppDownloadTarget } from '../../core/config/app-download.config';
 import { I18nService, type UILanguage } from '../../core/services';
 import { LearningLanguageService } from '../../services';
-import { IconComponent } from '../../shared/components/icon/icon.component';
+import { IconComponent, type IconName } from '../../shared/components/icon/icon.component';
 import { getLanguageFlagUrl, type SupportedLearningLanguage } from '../../models';
 import { LANDING_COPY, type LandingCopyKey } from './landing.i18n';
 
 interface LandingFeatureItem {
   id: 'subtitles' | 'dict' | 'ai' | 'srs';
+  icon: IconName;
   titleKey: LandingCopyKey;
   descKey: LandingCopyKey;
+  screenshot: string;
+  note: string;
+  tint: 'sky' | 'lavender' | 'butter' | 'mint';
 }
 
 interface LandingLanguageMeta {
   code: SupportedLearningLanguage;
   flag: string;
+  stampIcon: string;
   nativeName: string;
   levelLabel: string;
   labelKey: string;
+  tint: 'sky' | 'blush' | 'lavender' | 'butter' | 'mint';
 }
 
 export type DemoWordStatus = 'new' | 'learning' | 'known';
@@ -38,6 +44,8 @@ export interface DemoToken {
 export interface DemoScene {
   id: 'ja' | 'zh' | 'ko';
   tabLabel: string;
+  flag: string;
+  watermark: string;
   levelBadge: string;
   channelTitle: string;
   timestamp: string;
@@ -68,6 +76,8 @@ const DEMO_SCENES: readonly DemoScene[] = [
   {
     id: 'ja',
     tabLabel: '日本語',
+    flag: getLanguageFlagUrl('ja'),
+    watermark: 'あ',
     levelBadge: 'JLPT N4',
     channelTitle: 'Tokyo Daily Vlog · #14',
     timestamp: '02:18 / 09:40',
@@ -163,6 +173,8 @@ const DEMO_SCENES: readonly DemoScene[] = [
   {
     id: 'zh',
     tabLabel: '中文',
+    flag: getLanguageFlagUrl('zh'),
+    watermark: '文',
     levelBadge: 'HSK 3',
     channelTitle: 'Taipei Street Food Walk',
     timestamp: '04:05 / 12:15',
@@ -256,6 +268,8 @@ const DEMO_SCENES: readonly DemoScene[] = [
   {
     id: 'ko',
     tabLabel: '한국어',
+    flag: getLanguageFlagUrl('ko'),
+    watermark: '한',
     levelBadge: 'TOPIK 2',
     channelTitle: 'Seoul Cafe Routine Vlog',
     timestamp: '01:52 / 07:30',
@@ -348,7 +362,9 @@ export class LandingPageComponent {
   private readonly learningLanguage = inject(LearningLanguageService);
 
   readonly copy = computed(() => LANDING_COPY[this.i18n.currentLanguage()] ?? LANDING_COPY.en);
-  readonly downloadTargets: readonly AppDownloadTarget[] = APP_DOWNLOAD_TARGETS;
+  readonly downloadTargets: readonly AppDownloadTarget[] = [...APP_DOWNLOAD_TARGETS].sort(
+    (a, b) => Number(Boolean(b.url)) - Number(Boolean(a.url))
+  );
 
   readonly youtubeInput = signal('');
   readonly youtubeError = signal(false);
@@ -380,19 +396,41 @@ export class LandingPageComponent {
 
   readonly isSelectedSaved = computed(() => this.savedTokenIds().has(this.selectedToken().id));
 
+  readonly selectedTokenStatus = computed(() => this.tokenEffectiveStatus(this.selectedToken()));
+
+  readonly selectedTokenStatusLabel = computed(() => {
+    const c = this.copy();
+    switch (this.selectedTokenStatus()) {
+      case 'new':
+        return c.legendNew;
+      case 'learning':
+        return c.legendLearning;
+      case 'known':
+        return c.legendKnown;
+    }
+  });
+
   readonly languages: readonly LandingLanguageMeta[] = [
-    { code: 'ja', flag: getLanguageFlagUrl('ja'), nativeName: '日本語', levelLabel: 'JLPT N5–N1', labelKey: 'settings.japanese' },
-    { code: 'zh', flag: getLanguageFlagUrl('zh'), nativeName: '中文', levelLabel: 'HSK 1–6', labelKey: 'settings.chinese' },
-    { code: 'ko', flag: getLanguageFlagUrl('ko'), nativeName: '한국어', levelLabel: 'TOPIK 1–6', labelKey: 'settings.korean' },
-    { code: 'en', flag: getLanguageFlagUrl('en'), nativeName: 'English', levelLabel: 'CEFR A1–C1', labelKey: 'settings.english' },
-    { code: 'vi', flag: getLanguageFlagUrl('vi'), nativeName: 'Tiếng Việt', levelLabel: 'CEFR A1–C1', labelKey: 'settings.vietnamese' },
+    { code: 'ja', flag: getLanguageFlagUrl('ja'), stampIcon: '/landing/sakura.webp', nativeName: '日本語', levelLabel: 'JLPT N5–N1', labelKey: 'settings.japanese', tint: 'sky' },
+    { code: 'zh', flag: getLanguageFlagUrl('zh'), stampIcon: '/landing/taipei.webp', nativeName: '中文', levelLabel: 'HSK 1–6', labelKey: 'settings.chinese', tint: 'blush' },
+    { code: 'ko', flag: getLanguageFlagUrl('ko'), stampIcon: '/landing/hanok.webp', nativeName: '한국어', levelLabel: 'TOPIK 1–6', labelKey: 'settings.korean', tint: 'lavender' },
+    { code: 'en', flag: getLanguageFlagUrl('en'), stampIcon: '/landing/london.webp', nativeName: 'English', levelLabel: 'CEFR A1–C1', labelKey: 'settings.english', tint: 'butter' },
+    { code: 'vi', flag: getLanguageFlagUrl('vi'), stampIcon: '/landing/saigon.webp', nativeName: 'Tiếng Việt', levelLabel: 'CEFR A1–C1', labelKey: 'settings.vietnamese', tint: 'mint' },
   ];
 
   readonly features: readonly LandingFeatureItem[] = [
-    { id: 'subtitles', titleKey: 'featureSubtitlesTitle', descKey: 'featureSubtitlesDesc' },
-    { id: 'dict', titleKey: 'featureDictTitle', descKey: 'featureDictDesc' },
-    { id: 'ai', titleKey: 'featureAiTitle', descKey: 'featureAiDesc' },
-    { id: 'srs', titleKey: 'featureSrsTitle', descKey: 'featureSrsDesc' },
+    { id: 'subtitles', icon: 'captions', titleKey: 'featureSubtitlesTitle', descKey: 'featureSubtitlesDesc', screenshot: '/landing/screen-subtitles.png', note: 'tap any word', tint: 'sky' },
+    { id: 'dict', icon: 'book-open', titleKey: 'featureDictTitle', descKey: 'featureDictDesc', screenshot: '/landing/screen-dictionary.png', note: 'instant lookup', tint: 'lavender' },
+    { id: 'ai', icon: 'sparkles', titleKey: 'featureAiTitle', descKey: 'featureAiDesc', screenshot: '/landing/screen-feed.png', note: 'any video', tint: 'butter' },
+    { id: 'srs', icon: 'cards', titleKey: 'featureSrsTitle', descKey: 'featureSrsDesc', screenshot: '/landing/screen-flashcards.png', note: 'review in context', tint: 'mint' },
+  ];
+
+  readonly collectibleFoxIcons: readonly { src: string; alt: string }[] = [
+    { src: '/landing/sleepy.webp', alt: 'Sleepy Fox' },
+    { src: '/landing/pixel.webp', alt: 'Pixel Fox' },
+    { src: '/landing/space.webp', alt: 'Space Fox' },
+    { src: '/landing/spirit.webp', alt: 'Spirit Fox' },
+    { src: '/landing/sakura.webp', alt: 'Sakura Fox' },
   ];
 
   onYoutubeInputChange(event: Event): void {

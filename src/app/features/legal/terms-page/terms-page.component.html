@@ -1,210 +1,117 @@
-<div class="page-layout legal-page">
-  <div class="page-layout__main">
-    <app-panel [panelTitle]="i18n.t('legal.termsTitle')" panelIcon="file-text" [headingLevel]="1" class="legal-panel">
-      <a panelActions class="action-icon-btn mobile-only" routerLink="/video" [attr.aria-label]="i18n.t('legal.backToApp')" [title]="i18n.t('legal.backToApp')"><app-icon name="arrow-left" [size]="16" /></a>
-      <nav class="panel-toolbar" [attr.aria-label]="i18n.t('legal.documents')">
-        <div class="panel-toolbar__top">
-          <div class="segmented-control" [style.--active-index]="0">
-            <a routerLink="/terms" [attr.aria-label]="i18n.t('legal.tabTerms')" class="segmented-control__item active" aria-current="page"><app-icon name="file-text" [size]="14" />{{ i18n.t('legal.termsTabShort') }}</a>
-            <a routerLink="/privacy" [attr.aria-label]="i18n.t('legal.tabPrivacy')" class="segmented-control__item"><app-icon name="lock" [size]="14" />{{ i18n.t('legal.privacyTabShort') }}</a>
-          </div>
-          <a class="action-icon-btn desktop-only" routerLink="/video" [attr.aria-label]="i18n.t('legal.backToApp')" [title]="i18n.t('legal.backToApp')"><app-icon name="arrow-left" [size]="16" /></a>
-        </div>
+<div class="legal-page">
+  <header class="legal-hero">
+    <div class="legal-hero__bar">
+      <nav class="legal-tabs" [attr.aria-label]="i18n.t('legal.documents')">
+        <a routerLink="/terms" [attr.aria-label]="i18n.t('legal.tabTerms')" class="legal-tab is-active" aria-current="page">
+          <app-icon name="file-text" [size]="14" />
+          <span>{{ i18n.t('legal.termsTabShort') }}</span>
+        </a>
+        <a routerLink="/privacy" [attr.aria-label]="i18n.t('legal.tabPrivacy')" class="legal-tab">
+          <app-icon name="lock" [size]="14" />
+          <span>{{ i18n.t('legal.privacyTabShort') }}</span>
+        </a>
       </nav>
-      <div class="legal-intro">
-        <p>{{ i18n.t('legal.termsSubtitle') }}</p>
-        <div class="legal-meta"><span>{{ i18n.t('legal.lastUpdated') }}</span><span>{{ i18n.t('legal.englishDocument') }}</span></div>
-      </div>
-    <div class="legal-content" lang="en">
-        <!-- 1. Acceptance of Terms -->
-        <section class="legal-section" id="terms-section-1">
-            <h2 class="section-title">1. Agreement to Terms</h2>
-            <div class="section-body">
-                <p>
-                    By accessing or using Voca (available at <strong>voca.study</strong> and corresponding client applications), you agree to these Terms of Service. If you do not agree to these terms, you should not access or use the application.
-                </p>
-                <p>
-                    These terms apply to all visitors, registered users, and subscribers who access Voca.
-                </p>
-            </div>
-        </section>
-
-        <!-- 2. The Service -->
-        <section class="legal-section" id="terms-section-2">
-            <h2 class="section-title">2. What Voca Provides</h2>
-            <div class="section-body">
-                <p>
-                    Voca is an immersion language study workspace designed for learners of Japanese, Chinese, Korean, English, and Vietnamese. The platform provides:
-                </p>
-                <ul>
-                    <li>Interactive dual subtitles with pronunciation guides (furigana, pinyin, and romanization).</li>
-                    <li>Morphological tokenization and instant dictionary definitions from open community lexicons.</li>
-                    <li>Spaced repetition system (SM-2 SRS) flashcards for vocabulary memorization.</li>
-                    <li>Automated speech-to-text audio transcription for videos lacking human subtitles.</li>
-                    <li>Offline-first local storage and optional cloud synchronization via Supabase.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 3. YouTube Integration & Video Rights -->
-        <section class="legal-section" id="terms-section-3">
-            <h2 class="section-title">3. YouTube Content & Embedded Playback</h2>
-            <div class="section-body">
-                <p>
-                    Voca uses YouTube's official embedded player and YouTube API Services to stream video and audio directly from YouTube servers.
-                </p>
-                <div class="legal-callout">
-                    <p>
-                        By using Voca to watch YouTube content, you also agree to be bound by the
-                        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>
-                        and acknowledge the
-                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-                    </p>
-                </div>
-                <p>
-                    <strong>No hosting of video media:</strong> Voca does not download, store, host, convert, or distribute copyrighted video or audio streams. All video rights and royalties remain with the respective YouTube creators and copyright holders.
-                </p>
-                <p>
-                    <strong>Availability:</strong> Video playback depends on creator settings and YouTube availability. If a video is deleted, marked private, geo-blocked, or restricted by its owner on YouTube, it will immediately become unavailable on Voca.
-                </p>
-            </div>
-        </section>
-
-        <!-- 4. User Accounts -->
-        <section class="legal-section" id="terms-section-4">
-            <h2 class="section-title">4. Accounts & Authentication</h2>
-            <div class="section-body">
-                <p>
-                    You can use Voca as a guest without creating an account. In guest mode, your saved words, history, and study progress are stored solely in your local browser storage.
-                </p>
-                <p>
-                    If you choose to sign in with Google, authentication is handled through Supabase Auth. We receive your basic profile (Google user ID, display name, email, and avatar) to sync your vocabulary, study streak, and playlists across your devices.
-                </p>
-                <p>
-                    You are responsible for safeguarding your account credentials. You must be at least 13 years old (or the legal age of digital consent in your jurisdiction) to register an account.
-                </p>
-            </div>
-        </section>
-
-        <!-- 5. User Content & Ownership -->
-        <section class="legal-section" id="terms-section-5">
-            <h2 class="section-title">5. Your Data & Ownership</h2>
-            <div class="section-body">
-                <p>
-                    You retain full ownership of the personal study content you create, including saved words, custom definitions, study tags, notes, and playlists.
-                </p>
-                <p>
-                    You grant Voca only the technical permissions necessary to store, back up, and synchronize this data back to your authorized sessions. You can export your vocabulary or delete your stored records at any time.
-                </p>
-            </div>
-        </section>
-
-        <!-- 6. AI Transcription & Diamond Credits -->
-        <section class="legal-section" id="terms-section-6">
-            <h2 class="section-title">6. AI Audio Transcription & Credits</h2>
-            <div class="section-body">
-                <p>
-                    When authentic human captions are unavailable for a video, Voca offers automated speech-to-text audio transcription powered by Gladia.
-                </p>
-                <p>
-                    Transcription consumes digital Diamond credits based on video length. Free accounts receive a monthly allotment. Extended allowances and support for longer videos are included with Supporter and Founder memberships.
-                </p>
-                <p>
-                    Diamond credits are consumable utility tokens used exclusively to fund edge transcription processing. Credits have no cash value, cannot be redeemed for legal currency, and cannot be transferred between accounts.
-                </p>
-            </div>
-        </section>
-
-        <!-- 7. Memberships & Billing -->
-        <section class="legal-section" id="terms-section-7">
-            <h2 class="section-title">7. Paid Memberships & Billing</h2>
-            <div class="section-body">
-                <p>
-                    Optional paid tiers (Supporter and Founder) provide additional Diamond credits and higher transcription caps.
-                </p>
-                <p>
-                    Payments are handled through verified payment gateways (such as PayOS). Voca does not store or process your credit card numbers or banking passwords.
-                </p>
-                <p>
-                    Subscriptions or one-time supporter packages are billed as displayed at the time of purchase. If you experience payment discrepancies or need refund assistance, contact support.
-                </p>
-            </div>
-        </section>
-
-        <!-- 8. Acceptable Use -->
-        <section class="legal-section" id="terms-section-8">
-            <h2 class="section-title">8. Acceptable Use Rules</h2>
-            <div class="section-body">
-                <p>When using Voca, you agree not to:</p>
-                <ul>
-                    <li>Scrape, crawl, or harvest transcripts, dictionary lexicons, or user lists using automated tools without prior written permission.</li>
-                    <li>Bypass or tamper with Cloudflare Turnstile bot challenges, rate limiters, or server authentication.</li>
-                    <li>Abuse upstream dictionary or transcription APIs with high-concurrency requests designed to cause denial of service.</li>
-                    <li>Reverse engineer, decompile, or attempt to extract source algorithms from the backend infrastructure.</li>
-                    <li>Use the platform for any illegal purpose or in violation of local and international laws.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 9. Termination -->
-        <section class="legal-section" id="terms-section-9">
-            <h2 class="section-title">9. Account Suspension & Termination</h2>
-            <div class="section-body">
-                <p>
-                    We reserve the right to suspend or terminate access for accounts that violate these terms, engage in malicious scraping, or disrupt service for other users.
-                </p>
-                <p>
-                    You can stop using Voca at any time. You can also delete your cloud account and associated study data through settings or by contacting our team.
-                </p>
-            </div>
-        </section>
-
-        <!-- 10. Disclaimer & Liability -->
-        <section class="legal-section" id="terms-section-10">
-            <h2 class="section-title">10. Disclaimer of Warranties & Limitation of Liability</h2>
-            <div class="section-body">
-                <p>
-                    Voca is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. While we strive for accuracy, we do not warrant that dictionary definitions, morphological segmentations, or machine-generated translations will be error-free.
-                </p>
-                <p>
-                    To the maximum extent permitted by applicable law, Voca, its creators, and contributors will not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the platform.
-                </p>
-            </div>
-        </section>
-
-        <!-- 11. Contact -->
-        <section class="legal-section" id="terms-section-11">
-            <h2 class="section-title">11. Inquiries & Contact</h2>
-            <div class="section-body">
-                <p>
-                    {{ i18n.t('legal.contactDesc') || 'Have questions about these terms or your personal data? Reach us at' }}
-                    <a href="mailto:support@voca.study" class="contact-email">support&#64;voca.study</a>.
-                </p>
-            </div>
-        </section>
+      <a class="legal-back" routerLink="/video">
+        <app-icon name="arrow-left" [size]="15" />
+        <span>{{ i18n.t('legal.backToApp') }}</span>
+      </a>
     </div>
-    </app-panel>
-  </div>
-  <aside class="page-layout__sidebar">
-    <app-panel panelTitle="Terms Summary" panelIcon="clipboard-check" [panelIconSize]="18" class="sidebar-card" lang="en">
+
+    <h1 class="legal-hero__title">
+      <span class="legal-hero__title-wrap">{{ i18n.t('legal.termsTitle') }}<svg class="legal-squiggle" viewBox="0 0 180 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C42 2 84 11 124 5C148 2 166 7 178 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>
+    </h1>
+    <p class="legal-hero__subtitle">{{ i18n.t('legal.termsSubtitle') }}</p>
+    <div class="legal-meta">
+      <span>{{ i18n.t('legal.lastUpdated') }}</span>
+    </div>
+  </header>
+
+  <div class="legal-grid">
+    <article class="legal-article">
+      <div class="legal-content">
+        @for (section of sections(); track section.id) {
+          <section class="legal-section" [id]="section.id">
+            <h2 class="section-title">{{ section.title }}</h2>
+            <div class="section-body">
+              @for (p of section.paragraphs ?? []; track $index) {
+                <p>{{ p }}</p>
+              }
+
+              @if (section.youtubeNotice; as yt) {
+                <div class="legal-callout">
+                  <p>
+                    {{ yt.before }}<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">{{ yt.youtubeTermsLabel }}</a>{{ yt.middle }}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{{ yt.googlePrivacyLabel }}</a>{{ yt.after }}
+                  </p>
+                </div>
+              }
+
+              @if (section.bullets?.length) {
+                <ul>
+                  @for (bullet of section.bullets; track $index) {
+                    <li>
+                      @if (bullet.lead) {
+                        <strong>{{ bullet.lead }}</strong> {{ bullet.text }}
+                      } @else {
+                        {{ bullet.text }}
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+
+              @if (section.callout) {
+                <div class="legal-callout">
+                  <p>{{ section.callout }}</p>
+                </div>
+              }
+
+              @for (p of section.afterParagraphs ?? []; track $index) {
+                <p>{{ p }}</p>
+              }
+
+              @if (section.contactPrefix) {
+                <p>
+                  {{ section.contactPrefix }}<a href="mailto:giahuyphan0110@gmail.com" class="contact-email">giahuyphan0110&#64;gmail.com</a>.
+                </p>
+              }
+            </div>
+          </section>
+        }
+      </div>
+    </article>
+
+    <aside class="legal-sidebar">
+      <div class="summary-note">
+        <span class="summary-note__tape" aria-hidden="true"></span>
+        <h2 class="summary-note__title">
+          <app-icon name="clipboard-check" [size]="17" />
+          <span>{{ i18n.t('legal.termsSummaryTitle') }}</span>
+        </h2>
         <ul class="summary-list">
-            <li class="summary-item">
-                <app-icon name="check" [size]="16" class="summary-check" />
-                <span><strong>Video Playback:</strong> Videos play via YouTube's official player and remain subject to YouTube's Terms of Service. Voca does not store or distribute video files.</span>
-            </li>
-            <li class="summary-item">
-                <app-icon name="check" [size]="16" class="summary-check" />
-                <span><strong>Your Study Data:</strong> You own your saved vocabulary lists, custom definitions, and study decks. We only store them to sync across your devices.</span>
-            </li>
-            <li class="summary-item">
-                <app-icon name="check" [size]="16" class="summary-check" />
-                <span><strong>No Ad Trackers:</strong> We do not sell your personal data or run third-party advertising tracking scripts.</span>
-            </li>
-            <li class="summary-item">
-                <app-icon name="check" [size]="16" class="summary-check" />
-                <span><strong>Guest or Synced:</strong> Study completely offline as a guest without creating an account, or sign in with Google to sync across devices.</span>
-            </li>
+          <li class="summary-item">
+            <app-icon name="check" [size]="15" class="summary-check" />
+            <span><strong>{{ i18n.t('legal.termsSummaryVideoTitle') }}:</strong> {{ i18n.t('legal.termsSummaryVideoDesc') }}</span>
+          </li>
+          <li class="summary-item">
+            <app-icon name="check" [size]="15" class="summary-check" />
+            <span><strong>{{ i18n.t('legal.termsSummaryDataTitle') }}:</strong> {{ i18n.t('legal.termsSummaryDataDesc') }}</span>
+          </li>
+          <li class="summary-item">
+            <app-icon name="check" [size]="15" class="summary-check" />
+            <span><strong>{{ i18n.t('legal.termsSummaryNoAdsTitle') }}:</strong> {{ i18n.t('legal.termsSummaryNoAdsDesc') }}</span>
+          </li>
+          <li class="summary-item">
+            <app-icon name="check" [size]="15" class="summary-check" />
+            <span><strong>{{ i18n.t('legal.termsSummaryGuestTitle') }}:</strong> {{ i18n.t('legal.termsSummaryGuestDesc') }}</span>
+          </li>
         </ul>
-    </app-panel>
-  </aside>
+      </div>
+
+      <div class="legal-contact-card">
+        <strong>{{ i18n.t('legal.termsContactTitle') }}</strong>
+        <p>{{ i18n.t('legal.termsContactBody') }}</p>
+        <a href="mailto:giahuyphan0110@gmail.com">giahuyphan0110&#64;gmail.com</a>
+      </div>
+    </aside>
+  </div>
 </div>

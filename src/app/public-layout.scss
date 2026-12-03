@@ -1,9 +1,84 @@
+/* ============================================
+   PUBLIC SHELL — Voca Flutter Material Design 3 (Rose Default Palette)
+   Mirrors lib/config/voca_palettes.dart & lib/config/voca_theme.dart
+   ============================================ */
 .public-layout {
-  .app__content { width: 100%; min-width: 0; }
-  .main { padding: var(--space-md) 0 var(--space-xl); }
+  /* M3 Surface Hierarchy (Exact VocaPaletteCatalog.rose.lightColors) */
+  --bg-primary: #FAF4F6;
+  --bg-secondary: #F7EEF1;
+  --bg-tertiary: #F4E8EC;
+  --bg-card: #FFFFFF;
+  --bg-surface: #F4E8EC;
+  --bg-hover: #ECE0E4;
+
+  /* M3 Outlines & Dividers */
+  --border-color: #E9DCE1;
+  --border-color-light: #F0E6EA;
+  --border-color-hover: #C5B4BC;
+
+  /* M3 Typography Roles */
+  --text-primary: #291A20;
+  --text-secondary: #69545C;
+  --text-muted: #69545C;
+  --text-tertiary: #69545C;
+  --text-inverse: #FFFFFF;
+
+  /* M3 Primary / Secondary / Tertiary (Rose Default) */
+  --accent-primary: #BD4262;
+  --accent-primary-rgb: 189, 66, 98;
+  --on-accent-primary: #FFFFFF;
+  --accent-primary-text: #BD4262;
+  --accent-primary-hover: #A83352;
+  --accent-primary-soft: #FFE1E8;
+  --on-accent-primary-soft: #5C162B;
+
+  --accent-secondary: #9B5146;
+  --accent-secondary-soft: #FAE4DC;
+  --on-accent-secondary-soft: #4E221B;
+
+  --accent-tertiary: #D97706;
+  --accent-tertiary-soft: #FEF3C7;
+
+  /* Semantic Status & Grammar (Flutter M3 Parity) */
+  --color-grammar: #6D28D9;
+  --color-grammar-soft: #EDE9FE;
+  --success: #15803D;
+  --success-container: #DCFCE7;
+  --on-success-container: #14532D;
+  --warning: #6D7100;
+  --warning-container: #F4F1D5;
+  --on-warning-container: #514A0B;
+  --error: #DC2626;
+  --error-text: #881337;
+  --error-container: #FFEEF1;
+  --on-error-container: #881337;
+
+  /* Button Overrides for Public Shell */
+  --btn-primary-bg: var(--accent-primary);
+  --btn-primary-hover: var(--accent-primary-hover);
+  --btn-primary-text: var(--on-accent-primary);
+  --focus-ring: 0 0 0 3px rgba(189, 66, 98, 0.28);
+
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  color-scheme: light;
+  min-height: 100dvh;
+
+  .app__content {
+    width: 100%;
+    min-width: 0;
+    background: var(--bg-primary);
+  }
+
+  .main {
+    padding: var(--space-sm) 0 var(--space-xl);
+  }
 }
-.public-header, .public-footer, .public-update {
-  width: min(100%, 1600px);
+
+.public-header,
+.public-footer,
+.public-update {
+  width: min(100%, 1200px);
   margin-inline: auto;
   padding: var(--space-md) var(--space-lg);
   box-sizing: border-box;
@@ -13,37 +88,141 @@
   gap: var(--space-md);
   flex-wrap: wrap;
 }
-.public-header { padding-top: max(var(--space-md), env(safe-area-inset-top)); }
+
+.public-header {
+  padding-top: max(var(--space-md), env(safe-area-inset-top));
+
+  .btn {
+    min-height: 38px;
+    border-radius: 10px;
+    padding-inline: 14px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    background: var(--accent-primary-soft);
+    color: var(--on-accent-primary-soft);
+    border-color: transparent;
+
+    &:hover:not(:disabled) {
+      background: var(--accent-primary);
+      color: var(--on-accent-primary);
+      box-shadow: none;
+      transform: none;
+    }
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+    box-shadow: none;
+    padding-inline: 10px;
+
+    &:hover:not(:disabled) {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: transparent;
+      transform: none;
+    }
+  }
+}
+
 .public-brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  font-size: var(--text-xl);
+  gap: 10px;
+  font-size: 1.2rem;
   font-weight: 800;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   text-decoration: none;
+  min-height: 44px;
+
+  img {
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
 }
-.public-header__actions { display: flex; align-items: center; gap: var(--space-xs); }
-.public-language img { flex-shrink: 0; border-radius: 2px; object-fit: cover; }
+
+.public-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.public-language img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: contain;
+}
 
 .public-footer {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
   border-top: 1px solid var(--border-color);
   padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
-  nav { display: flex; flex-wrap: wrap; gap: var(--space-md); }
-  a { color: var(--text-secondary); padding-block: var(--space-sm); text-decoration: none; }
-  a:hover { color: var(--accent-primary-text); }
+
+  span {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  a {
+    color: var(--text-secondary);
+    padding-block: var(--space-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+
+    &:hover {
+      color: var(--accent-primary-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+  }
 }
+
 .public-update {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--border-radius-xl);
   span { flex: 1 1 16rem; }
 }
 
-
 @media (max-width: 768px) {
-  .public-header, .public-footer, .public-update { padding-inline: var(--space-md); }
+  .public-header,
+  .public-footer,
+  .public-update {
+    padding-inline: var(--space-md);
+  }
 }
-@media (max-width: 480px) { .public-header, .public-footer, .public-update { padding-inline: var(--space-sm); } }
+
+@media (max-width: 480px) {
+  .public-header,
+  .public-footer,
+  .public-update {
+    padding-inline: var(--space-sm);
+  }
+}

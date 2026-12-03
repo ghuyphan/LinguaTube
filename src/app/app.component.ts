@@ -69,15 +69,11 @@ import { IdlePreloadStrategy } from './core/strategies/idle-preload.strategy';
         <div class="app__content">
           @if (experience.publicLayout()) {
             <header class="public-header">
-              <a class="public-brand" routerLink="/"><img src="/favicon.png" alt="" width="32" height="32" />Voca</a>
+              <a class="public-brand" routerLink="/"><img src="/icons/icon-192x192.png" alt="" width="34" height="34" /><span>Voca</span></a>
               <div class="public-header__actions">
-                <a class="btn btn-primary" routerLink="/video">
-                  <app-icon name="play-circle" [size]="16" />
-                  <span>{{ i18n.t('landing.launchWebApp') }}</span>
-                </a>
                 <button type="button" class="btn btn-secondary public-language" (click)="showPublicLanguagePicker.set(true)"
                   [attr.aria-label]="i18n.t('settings.interfaceLanguage') + ': ' + currentPublicLanguage().nativeName" aria-haspopup="dialog" [attr.aria-expanded]="showPublicLanguagePicker()">
-                  <img [src]="currentPublicLanguage().flag" width="20" height="15" alt="" />
+                  <img [src]="currentPublicLanguage().flag" width="18" height="18" alt="" />
                   <span>{{ currentPublicLanguage().nativeName }}</span>
                   <app-icon name="chevron-down" [size]="14" />
                 </button>
@@ -89,6 +85,10 @@ import { IdlePreloadStrategy } from './core/strategies/idle-preload.strategy';
                   }
                 }
                 <a class="btn btn-secondary" routerLink="/account">{{ i18n.t('accountExperience.account') }}</a>
+                <a class="btn btn-primary" routerLink="/video">
+                  <app-icon name="play-circle" [size]="16" />
+                  <span>{{ i18n.t('landing.launchWebApp') }}</span>
+                </a>
               </div>
             </header>
             @if (appUpdate.forceUpdateRequired()) {

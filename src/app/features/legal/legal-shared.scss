@@ -1,20 +1,406 @@
-/* Use the same card, panel header, toolbar and desktop sidebar as Dictionary/History. */
-.legal-intro { padding-bottom: var(--space-md); margin-bottom: var(--space-md); border-bottom: 1px solid var(--border-color); }
-.legal-intro p { margin: 0 0 var(--space-xs); font-size: var(--text-base); color: var(--text-secondary); line-height: 1.65; }
-.legal-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-xs); color: var(--text-muted); line-height: 1.6; }
-.legal-content { display: grid; gap: var(--space-lg-sm); }
-.legal-section { padding-bottom: var(--space-lg-sm); border-bottom: 1px solid var(--border-color-light); scroll-margin-top: 80px; }
-.legal-section:last-child { padding-bottom: 0; border-bottom: 0; }
-.section-title { font-size: var(--text-md); font-weight: 700; margin: 0 0 var(--space-xs); color: var(--text-primary); line-height: 1.5; }
-.section-body { font-size: var(--text-base); line-height: 1.8; color: var(--text-secondary); overflow-wrap: anywhere; }
-.section-body p, .section-body ul, .section-body ol { margin: 0 0 var(--space-sm); }
-.section-body p:last-child, .section-body ul:last-child, .section-body ol:last-child { margin-bottom: 0; }
-.section-body ul, .section-body ol { padding-left: var(--space-md); }
-.section-body li { margin-bottom: var(--space-xs); }
-.section-body strong { color: var(--text-primary); font-weight: 650; }
-.section-body a { color: var(--accent-primary-text); text-underline-offset: 3px; }
-.legal-callout { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: var(--space-md); margin-block: var(--space-md); }
-.legal-callout p { margin: 0; }
-.summary-list { display: grid; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
-.summary-item { display: flex; align-items: flex-start; gap: var(--space-xs); font-size: var(--text-base); color: var(--text-secondary); line-height: 1.6; }
-.summary-check { color: var(--success-text); flex-shrink: 0; margin-top: 2px; }
+/* ============================================
+   LEGAL PAGES (Terms & Privacy) — Voca Flutter M3 Rose Light Parity
+   Matches landing-page.component.scss & public-layout.scss
+   ============================================ */
+:host {
+  display: block;
+  color-scheme: light;
+
+  --v-surface: #FAF4F6;
+  --v-surface-low: #F7EEF1;
+  --v-surface-card: #FFFFFF;
+  --v-surface-high: #F4E8EC;
+
+  --v-outline: #C5B4BC;
+  --v-outline-variant: #E9DCE1;
+
+  --v-on-surface: #291A20;
+  --v-on-surface-variant: #69545C;
+
+  --v-primary: #BD4262;
+  --v-on-primary: #FFFFFF;
+  --v-primary-container: #FFE1E8;
+  --v-on-primary-container: #5C162B;
+}
+
+.legal-page {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: clamp(1rem, 2.2vw, 1.85rem) var(--space-lg) var(--space-2xl);
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--v-on-surface);
+  font-family: var(--font-sans);
+}
+
+/* ============================================
+   TOP MASTHEAD — Pill Switcher + Display Title
+   ============================================ */
+.legal-hero {
+  display: grid;
+  gap: 14px;
+}
+
+.legal-hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legal-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--v-surface-high);
+}
+
+.legal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--v-on-surface-variant);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover:not(.is-active) {
+    color: var(--v-on-surface);
+  }
+
+  &.is-active {
+    background: var(--v-primary-container);
+    color: var(--v-on-primary-container);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v-primary);
+    outline-offset: 2px;
+  }
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--v-on-surface-variant);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    background: var(--v-surface-high);
+    color: var(--v-on-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v-primary);
+    outline-offset: 2px;
+  }
+}
+
+.legal-hero__title {
+  margin: 4px 0 0;
+  font-size: clamp(2rem, 4.2vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: var(--v-on-surface);
+}
+
+.legal-hero__title-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.legal-squiggle {
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 9px;
+  color: var(--v-primary);
+  opacity: 0.82;
+}
+
+.legal-hero__subtitle {
+  margin: 4px 0 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  line-height: 1.58;
+  color: var(--v-on-surface-variant);
+  max-width: 62ch;
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+
+  span {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--v-surface-low);
+    border: 1px solid var(--v-outline-variant);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--v-on-surface-variant);
+  }
+}
+
+/* ============================================
+   TWO-COLUMN READING LAYOUT
+   ============================================ */
+.legal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.72fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.legal-article {
+  background: var(--v-surface-card);
+  border: 1px solid var(--v-outline-variant);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.legal-content {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.legal-section {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--v-outline-variant);
+  scroll-margin-top: 84px;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.section-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+  color: var(--v-on-surface);
+  line-height: 1.35;
+}
+
+.section-body {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--v-on-surface-variant);
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+
+  p,
+  ul,
+  ol {
+    margin: 0 0 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  strong {
+    color: var(--v-on-surface);
+    font-weight: 700;
+  }
+
+  code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--v-surface-low);
+    color: var(--v-on-surface);
+    font-size: 0.86em;
+  }
+
+  a {
+    color: var(--v-primary);
+    font-weight: 700;
+    text-underline-offset: 3px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--v-primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.legal-callout {
+  background: var(--v-surface-low);
+  border: 1px solid var(--v-outline-variant);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-block: 14px;
+
+  p {
+    margin: 0;
+    color: var(--v-on-surface);
+    font-weight: 600;
+  }
+}
+
+/* ============================================
+   SIDEBAR — Taped Buttercream Summary Note (Echoes Landing Hero)
+   ============================================ */
+.legal-sidebar {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.summary-note {
+  position: relative;
+  padding: 22px 20px 20px;
+  border-radius: 12px;
+  background: #FEF3C7;
+  color: #5C3D0E;
+  border: 1px solid #FDE68A;
+  box-shadow: 0 8px 20px rgba(41, 26, 32, 0.06);
+}
+
+.summary-note__tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 225, 232, 0.78);
+  border: 1px solid rgba(189, 66, 98, 0.16);
+  pointer-events: none;
+}
+
+.summary-note__title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #291A20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  app-icon {
+    color: var(--v-primary);
+  }
+}
+
+.summary-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.88rem;
+  color: #5C3D0E;
+  line-height: 1.55;
+
+  strong {
+    color: #291A20;
+    font-weight: 800;
+  }
+}
+
+.summary-check {
+  color: var(--v-primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.legal-contact-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--v-surface-card);
+  border: 1px solid var(--v-outline-variant);
+  display: grid;
+  gap: 8px;
+
+  strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--v-on-surface);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--v-on-surface-variant);
+  }
+
+  a {
+    color: var(--v-primary);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+@media (max-width: 960px) {
+  .legal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .legal-page {
+    padding: var(--space-sm) var(--space-md) var(--space-xl);
+  }
+}
+
+@media (max-width: 520px) {
+  .legal-page {
+    padding-inline: var(--space-sm);
+  }
+
+  .legal-article {
+    padding: 1.25rem;
+  }
+}

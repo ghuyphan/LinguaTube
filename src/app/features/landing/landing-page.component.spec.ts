@@ -79,9 +79,16 @@ describe('LandingPageComponent', () => {
     expect(el.querySelector('.demo-lookup__grammar')?.textContent).toContain('〜て (N5)');
 
     const saveBtn = el.querySelector<HTMLButtonElement>('.demo-save-btn')!;
+    expect(el.querySelector('.inspector__status')?.textContent?.trim()).toBe(LANDING_COPY.en.legendLearning);
+
+    // Select a 'new' token (動画) and verify saving updates both aria-pressed and status badge
+    tokens[1].click();
+    fixture.detectChanges();
+    expect(el.querySelector('.inspector__status')?.textContent?.trim()).toBe(LANDING_COPY.en.legendNew);
     saveBtn.click();
     fixture.detectChanges();
     expect(saveBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(el.querySelector('.inspector__status')?.textContent?.trim()).toBe(LANDING_COPY.en.legendLearning);
 
     const langTabs = el.querySelectorAll<HTMLButtonElement>('.workbench__tab');
     langTabs[1].click();
