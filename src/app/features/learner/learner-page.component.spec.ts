@@ -91,23 +91,27 @@ describe('Shared learner route', () => {
         ).not.toBeNull();
         fixture.destroy();
     });
-    it('updates public learner metadata with the UI locale and falls back after an avatar fails', async () => {
+    it('updates public learner metadata from camelCase RPC payload and falls back after an avatar fails', async () => {
         rpc.and.resolveTo({ data: {
-            user_id: id, is_public: true, name: 'Haruka', avatar_url: 'https://images.example/avatar.png',
-            country: 'JP', target_lang: 'ja', bio: '', level: 12, current_streak: 18,
-            total_videos_watched: 1234, pinned_stamps: [],
+            id, name: 'Haruka', avatarUrl: 'https://images.example/avatar.png',
+            country: 'JP', targetLang: 'ja', bio: '', level: 12, currentStreak: 18,
+            totalVideosWatched: 1234, pinnedStamps: [],
         }, error: null });
         const fixture = TestBed.createComponent(LearnerPageComponent);
         await fixture.whenStable();
         const page = fixture.componentInstance;
         expect(page.learner()?.details).toBe('Japan · Japanese');
+        expect(page.learner()?.currentStreak).toBe(18);
+        expect(page.learner()?.totalVideosWatched).toBe(1234);
         TestBed.inject(I18nService).currentLanguage.set('ja');
         expect(page.learner()?.details).toBe('日本 · 日本語');
         page.avatarImgFailed.set(true);
         fixture.detectChanges();
         expect(page.learner()?.avatar).toBeNull();
         expect(fixture.nativeElement.querySelector('.profile-avatar--fallback')).not.toBeNull();
-        expect(page.appUrl()).toBe('voca://learner/' + id);
+        expect(page.appUrl()).toBe(
+            `intent://learner/${id}#Intent;scheme=voca;package=com.voca.voca_flutter;S.browser_fallback_url=${encodeURIComponent('https://app.voca.study/learner/' + id)};end`,
+        );
         fixture.destroy();
     });
 

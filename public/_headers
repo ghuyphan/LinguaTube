@@ -25,6 +25,12 @@
 /og-image.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/og-referral.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og-profile.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /favicon.png
   Cache-Control: public, max-age=604800
 

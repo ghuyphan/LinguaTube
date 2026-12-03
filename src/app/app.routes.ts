@@ -5,6 +5,19 @@ const learningPage = { layout: 'app', onboarding: true } as const;
 const accountPage = { layout: 'app', onboarding: false } as const;
 const publicPage = { layout: 'public', onboarding: false } as const;
 
+const REFERRAL_CODE_RE = /^(?:VOCA-)?[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4,8}$/;
+
+const referralAppRedirect: CanActivateFn = (route) => {
+    const raw = (route.paramMap.get('code') ?? '').replace(/\s+/g, '').toUpperCase();
+    const target = REFERRAL_CODE_RE.test(raw)
+        ? `https://app.voca.study/invite/${raw.startsWith('VOCA-') ? raw : `VOCA-${raw}`}`
+        : 'https://app.voca.study/';
+    if (typeof window !== 'undefined') {
+        window.location.replace(target);
+    }
+    return false;
+};
+
 const landingVideoParamRedirect: CanActivateFn = (route) => {
     const params = route.queryParamMap;
     if (params.has('v') || params.has('id') || params.has('playlist')) {
@@ -27,6 +40,36 @@ export const routes: Routes = [
             description: 'Learn Japanese, Chinese, Korean, English, and Vietnamese by watching YouTube videos with interactive dual subtitles, dictionary lookups, AI transcription, and SM-2 flashcards on Web and Mobile.',
             keywords: 'youtube language learning, voca app, flutter language app, dual subtitles, furigana, pinyin, srs flashcards, japanese, chinese, korean, english, vietnamese'
         },
+        loadComponent: () => import('./features/landing/landing-page.component')
+            .then(m => m.LandingPageComponent)
+    },
+    {
+        path: 'r/:code',
+        canActivate: [referralAppRedirect],
+        data: publicPage,
+        loadComponent: () => import('./features/landing/landing-page.component')
+            .then(m => m.LandingPageComponent)
+    },
+    {
+        path: 'r',
+        pathMatch: 'full',
+        canActivate: [referralAppRedirect],
+        data: publicPage,
+        loadComponent: () => import('./features/landing/landing-page.component')
+            .then(m => m.LandingPageComponent)
+    },
+    {
+        path: 'invite/:code',
+        canActivate: [referralAppRedirect],
+        data: publicPage,
+        loadComponent: () => import('./features/landing/landing-page.component')
+            .then(m => m.LandingPageComponent)
+    },
+    {
+        path: 'invite',
+        pathMatch: 'full',
+        canActivate: [referralAppRedirect],
+        data: publicPage,
         loadComponent: () => import('./features/landing/landing-page.component')
             .then(m => m.LandingPageComponent)
     },

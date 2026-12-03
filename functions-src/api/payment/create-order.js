@@ -50,11 +50,17 @@ export function isValidRedirectUrl(urlStr) {
     if (!urlStr || typeof urlStr !== 'string') return false;
     try {
         const u = new URL(urlStr);
-        return (
-            u.protocol === 'voca:' ||
-            (u.protocol === 'https:' && (u.hostname === 'voca.study' || u.hostname.endsWith('.voca.study'))) ||
-            (u.hostname === 'localhost' || u.hostname === '127.0.0.1')
-        );
+        if (u.username || u.password) return false;
+        if (u.protocol === 'voca:') {
+            return !u.port && /^[a-z0-9-]+$/i.test(u.hostname);
+        }
+        if (u.protocol === 'https:' && !u.port && (u.hostname === 'voca.study' || u.hostname.endsWith('.voca.study'))) {
+            return true;
+        }
+        if ((u.protocol === 'http:' || u.protocol === 'https:') && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) {
+            return true;
+        }
+        return false;
     } catch {
         return false;
     }

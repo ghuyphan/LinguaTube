@@ -14,19 +14,66 @@ import { PanelComponent } from '../../shared/components/panel/panel.component';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 import { LocaleNumberPipe } from '../../shared/pipes/locale-format.pipe';
-import { Title, Meta } from '@angular/platform-browser';
+import { Title, Meta, DomSanitizer, SafeUrl } from '@angular/platform-browser';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface Learner {
-    user_id: string;
+    id: string;
     name: string;
-    avatar_url: string;
+    avatarUrl: string;
     country: string;
-    target_lang: string;
+    targetLang: string;
     bio: string;
     level: number;
-    current_streak: number;
-    total_videos_watched: number;
-    pinned_stamps: { id: string; imagePath: string }[];
+    currentStreak: number;
+    totalVideosWatched: number;
+    pinnedStamps: { id: string; imagePath: string }[];
+}
+
+function normalizeSharedLearner(raw: unknown): Learner | null {
+    if (!raw || typeof raw !== 'object') return null;
+    const record = raw as Record<string, unknown>;
+    if (record['is_public'] === false) return null;
+    const id = typeof record['id'] === 'string'
+        ? record['id']
+        : typeof record['user_id'] === 'string'
+            ? record['user_id']
+            : '';
+    if (!UUID_RE.test(id)) return null;
+    const rawStamps = Array.isArray(record['pinnedStamps'])
+        ? record['pinnedStamps']
+        : Array.isArray(record['pinned_stamps'])
+            ? record['pinned_stamps']
+            : [];
+    const pinnedStamps = rawStamps
+        .filter((s): s is { id: string; imagePath: string } =>
+            !!s && typeof s === 'object' && typeof (s as Record<string, unknown>)['id'] === 'string' && typeof (s as Record<string, unknown>)['imagePath'] === 'string',
+        );
+    return {
+        id,
+        name: typeof record['name'] === 'string' ? record['name'] : '',
+        avatarUrl: typeof record['avatarUrl'] === 'string'
+            ? record['avatarUrl']
+            : typeof record['avatar_url'] === 'string'
+                ? record['avatar_url']
+                : '',
+        country: typeof record['country'] === 'string' ? record['country'] : '',
+        targetLang: typeof record['targetLang'] === 'string'
+            ? record['targetLang']
+            : typeof record['target_lang'] === 'string'
+                ? record['target_lang']
+                : '',
+        bio: typeof record['bio'] === 'string' ? record['bio'] : '',
+        level: Number.isFinite(Number(record['level'])) ? Number(record['level']) : 1,
+        currentStreak: Number.isFinite(Number(record['currentStreak'] ?? record['current_streak']))
+            ? Number(record['currentStreak'] ?? record['current_streak'])
+            : 0,
+        totalVideosWatched: Number.isFinite(Number(record['totalVideosWatched'] ?? record['total_videos_watched']))
+            ? Number(record['totalVideosWatched'] ?? record['total_videos_watched'])
+            : 0,
+        pinnedStamps,
+    };
 }
 @Component({
     selector: 'app-learner-page',
@@ -39,6 +86,7 @@ interface Learner {
 export class LearnerPageComponent implements OnDestroy {
     private readonly route = inject(ActivatedRoute);
     private readonly supabase = inject(SupabaseService);
+    private readonly sanitizer = inject(DomSanitizer);
     readonly i18n = inject(I18nService);
     private readonly title = inject(Title);
     private readonly meta = inject(Meta);
@@ -52,7 +100,14 @@ export class LearnerPageComponent implements OnDestroy {
         /Android/i.test(navigator.userAgent);
     readonly appUrl = computed(() => {
         const profile = this.profile();
-        return profile ? 'voca://learner/' + encodeURIComponent(profile.user_id) : '';
+        if (!profile || !UUID_RE.test(profile.id)) return '';
+        const encodedId = encodeURIComponent(profile.id);
+        const fallback = encodeURIComponent('https://app.voca.study/learner/' + encodedId);
+        return `intent://learner/${encodedId}#Intent;scheme=voca;package=com.voca.voca_flutter;S.browser_fallback_url=${fallback};end`;
+    });
+    readonly safeAppUrl = computed<SafeUrl | null>(() => {
+        const url = this.appUrl();
+        return url ? this.sanitizer.bypassSecurityTrustUrl(url) : null;
     });
     readonly learner = computed(() => {
         const profile = this.profile();
@@ -60,13 +115,13 @@ export class LearnerPageComponent implements OnDestroy {
         const locale = this.i18n.currentLanguage();
         const country = /^[a-z]{2}$/i.test(profile.country || '')
             ? new Intl.DisplayNames([locale], { type: 'region' }).of(profile.country.toUpperCase()) : '';
-        const language = isSupportedLearningLanguage(profile.target_lang)
-            ? new Intl.DisplayNames([locale], { type: 'language' }).of(profile.target_lang) : '';
+        const language = isSupportedLearningLanguage(profile.targetLang)
+            ? new Intl.DisplayNames([locale], { type: 'language' }).of(profile.targetLang) : '';
         return {
             ...profile,
-            avatar: this.avatarImgFailed() ? null : this.safeImage(profile.avatar_url),
+            avatar: this.avatarImgFailed() ? null : this.safeImage(profile.avatarUrl),
             details: [country, language].filter(Boolean).join(' · '),
-            stamps: profile.pinned_stamps.map(stamp => ({ ...stamp, image: this.safeImage(stamp.imagePath) })).filter(stamp => stamp.image),
+            stamps: profile.pinnedStamps.map(stamp => ({ ...stamp, image: this.safeImage(stamp.imagePath) })).filter(stamp => stamp.image),
         };
     });
     private readonly titleEffect = effect(() => {
@@ -101,11 +156,7 @@ export class LearnerPageComponent implements OnDestroy {
         this.avatarImgFailed.set(false);
         this.meta.updateTag({ name: 'robots', content: 'noindex' });
         const id = this.route.snapshot.paramMap.get('userId') || '';
-        if (
-            !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-                id,
-            )
-        ) {
+        if (!UUID_RE.test(id)) {
             this.loading.set(false);
             return;
         }
@@ -116,13 +167,8 @@ export class LearnerPageComponent implements OnDestroy {
             );
             if (generation !== this.generation) return;
             if (error) throw error;
-            if (data?.is_public === true)
-                this.profile.set({
-                    ...data,
-                    pinned_stamps: Array.isArray(data.pinned_stamps)
-                        ? data.pinned_stamps
-                        : [],
-                } as Learner);
+            const normalized = normalizeSharedLearner(data);
+            if (normalized) this.profile.set(normalized);
         } catch {
             if (generation === this.generation) this.failed.set(true);
         } finally {
@@ -134,7 +180,7 @@ export class LearnerPageComponent implements OnDestroy {
         if (!profile) return;
         try {
             await navigator.clipboard.writeText(
-                'https://voca.study/learner/' + profile.user_id,
+                'https://voca.study/learner/' + profile.id,
             );
             if (generation === this.generation) this.message.set(this.label('copied'));
         } catch {
@@ -151,7 +197,7 @@ export class LearnerPageComponent implements OnDestroy {
         try {
             await navigator.share({
                 title: profile.name,
-                url: 'https://voca.study/learner/' + profile.user_id,
+                url: 'https://voca.study/learner/' + profile.id,
             });
         } catch (error) {
             if (generation === this.generation && !(error instanceof DOMException && error.name === 'AbortError'))

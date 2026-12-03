@@ -35,10 +35,14 @@ async function build() {
     fs.mkdirSync(outDir);
 
     // In Cloudflare Pages Functions, every file in functions/ is treated as a public HTTP route.
-    // Therefore, only route handlers (in api/) must be bundled as entry points.
+    // Bundle route handlers (in api/) plus the root _middleware.js for dynamic OG link previews.
     // Internal modules (data, middlewares, providers, services, utils) are bundled into entry points by esbuild.
     const routeDirs = ['api'];
-    const entryPoints = routeDirs.flatMap(dir => findJsFiles(path.join(srcDir, dir)));
+    const rootMiddleware = path.join(srcDir, '_middleware.js');
+    const entryPoints = [
+        ...(fs.existsSync(rootMiddleware) ? [rootMiddleware] : []),
+        ...routeDirs.flatMap(dir => findJsFiles(path.join(srcDir, dir))),
+    ];
     console.log(`Bundling ${entryPoints.length} route functions (skipping internal modules)...\n`);
 
     const results = await Promise.all(

@@ -305,6 +305,8 @@ test('payOS: isValidRedirectUrl allows voca custom app scheme and voca.study dom
 
   // Malicious / external domains rejected
   assert.equal(isValidRedirectUrl('https://attacker.com/steal'), false);
+  assert.equal(isValidRedirectUrl('ftp://localhost/evil'), false);
+  assert.equal(isValidRedirectUrl('https://evil@voca.study/video'), false);
   assert.equal(isValidRedirectUrl('javascript:alert(1)'), false);
   assert.equal(isValidRedirectUrl(''), false);
   assert.equal(isValidRedirectUrl(null), false);
