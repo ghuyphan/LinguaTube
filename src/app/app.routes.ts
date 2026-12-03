@@ -43,36 +43,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/landing/landing-page.component')
             .then(m => m.LandingPageComponent)
     },
-    {
-        path: 'r/:code',
-        canActivate: [referralAppRedirect],
-        data: publicPage,
-        loadComponent: () => import('./features/landing/landing-page.component')
-            .then(m => m.LandingPageComponent)
-    },
-    {
-        path: 'r',
-        pathMatch: 'full',
-        canActivate: [referralAppRedirect],
-        data: publicPage,
-        loadComponent: () => import('./features/landing/landing-page.component')
-            .then(m => m.LandingPageComponent)
-    },
-    {
-        path: 'invite/:code',
-        canActivate: [referralAppRedirect],
-        data: publicPage,
-        loadComponent: () => import('./features/landing/landing-page.component')
-            .then(m => m.LandingPageComponent)
-    },
-    {
-        path: 'invite',
-        pathMatch: 'full',
-        canActivate: [referralAppRedirect],
-        data: publicPage,
-        loadComponent: () => import('./features/landing/landing-page.component')
-            .then(m => m.LandingPageComponent)
-    },
+    { path: 'r/:code', canActivate: [referralAppRedirect], data: publicPage, children: [] },
+    { path: 'r', pathMatch: 'full', canActivate: [referralAppRedirect], data: publicPage, children: [] },
+    { path: 'invite/:code', canActivate: [referralAppRedirect], data: publicPage, children: [] },
+    { path: 'invite', pathMatch: 'full', canActivate: [referralAppRedirect], data: publicPage, children: [] },
     { path: 'learner/:userId', data: publicPage, title: 'Learner Profile | Voca', loadComponent: () => import('./features/learner/learner-page.component').then(m => m.LearnerPageComponent) },
     { path: 'account/subscription', data: accountPage, title: 'Subscription | Voca', loadComponent: () => import('./features/account/subscription-page.component').then(m => m.SubscriptionPageComponent) },
     { path: 'auth/mobile-recovery', title: 'Password Recovery | Voca', data: {...publicPage, recovery: true}, loadComponent: () => import('./features/account/account-page.component').then(m => m.AccountPageComponent) },
