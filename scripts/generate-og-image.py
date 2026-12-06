@@ -2,6 +2,8 @@
 """Generate Voca's Warm Rose Scrapbook social cards and browser icons."""
 
 import math
+import subprocess
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -9,6 +11,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 SIZE = (1200, 630)
+NUNITO_FONT = (
+    Path(__file__).resolve().parents[2]
+    / "voca_flutter"
+    / "store-studio"
+    / "scrapbook"
+    / "assets"
+    / "Nunito.ttf"
+)
 ROUNDED_FONT = "/System/Library/Fonts/SFNSRounded.ttf"
 AVENIR_FONT = "/System/Library/Fonts/Avenir Next.ttc"
 
@@ -29,7 +39,24 @@ TEAL_BORDER = "#B6E6E1"
 TEAL_INK = "#00504B"
 
 
-def font_display(size):
+def _load_nunito(size, weight):
+    if NUNITO_FONT.exists():
+        try:
+            f = ImageFont.truetype(str(NUNITO_FONT), size)
+            try:
+                f.set_variation_by_axes([weight])
+            except Exception:
+                pass
+            return f
+        except OSError:
+            pass
+    return None
+
+
+def font_display(size, weight=900):
+    nunito = _load_nunito(size, weight)
+    if nunito is not None:
+        return nunito
     try:
         f = ImageFont.truetype(ROUNDED_FONT, size)
         try:
@@ -42,6 +69,9 @@ def font_display(size):
 
 
 def font_body(size, bold=False):
+    nunito = _load_nunito(size, 800 if bold else 600)
+    if nunito is not None:
+        return nunito
     # Avenir Next.ttc: index 0=Bold, 5=Medium, 7=Regular
     return ImageFont.truetype(AVENIR_FONT, size, index=0 if bold else 5)
 
@@ -237,59 +267,102 @@ def make_base_postcard():
     return img
 
 
-def draw_footer(draw):
+def draw_footer(canvas, draw):
     draw.line((92, 502, 1108, 502), fill=OUTLINE, width=2)
-    draw.text(
-        (92, 540),
-        "Japanese  ·  Chinese  ·  Korean  ·  English  ·  Vietnamese",
-        font=font_body(22),
-        fill=INK_MUTED,
-        anchor="lm",
-    )
+    flag_codes = ("jp", "cn", "kr", "us", "vn")
+    cx = 92
+    flag_sz = 30
+    overlap = 6
+    cy = 540 - (flag_sz + 4) // 2
+    for code in flag_codes:
+        flag = rasterize_flag(code, size=flag_sz)
+        if flag is None:
+            continue
+        canvas.alpha_composite(flag, (cx, cy))
+        cx += flag.width - overlap
+
     draw.text(
         (1108, 540),
-        "voca.study",
-        font=font_display(26),
-        fill=ROSE,
+        "Web & Mobile",
+        font=font_body(21, bold=True),
+        fill=INK_MUTED,
         anchor="rm",
     )
 
 
-def draw_pill(draw, x, y, text, bg, border, fg, icon="diamond"):
-    f = font_body(22, bold=True)
-    bbox = draw.textbbox((0, 0), text, font=f)
-    tw = bbox[2] - bbox[0]
-    pad_l = 52 if icon else 22
-    pad_r = 24
-    pw = pad_l + tw + pad_r
-    ph = 50
-    draw.rounded_rectangle((x, y, x + pw, y + ph), radius=25, fill=bg, outline=border, width=2)
-    cy = y + ph // 2
-    if icon == "diamond":
-        draw.polygon(
-            [(x + 22, cy - 9), (x + 34, cy - 9), (x + 39, cy - 2), (x + 28, cy + 11), (x + 17, cy - 2)],
-            fill=fg,
+def rasterize_flag(code, size=34):
+    """Rasterize a circular flag SVG from public/flags/ using sharp (or qlmanage)."""
+    svg_path = PUBLIC / "flags" / f"{code}.svg"
+    if not svg_path.exists():
+        return None
+    sharp_dir = Path(__file__).resolve().parents[2] / "voca_flutter" / "store-studio" / "node_modules"
+    render_px = size * 2
+    node_script = (
+        "const sharp = require('sharp');"
+        f"sharp({str(svg_path)!r}).resize({render_px}, {render_px}, {{fit:'cover'}}).png().toBuffer()"
+        ".then(b => process.stdout.write(b));"
+    )
+    try:
+        res = subprocess.run(
+            ["node", "-e", node_script],
+            env={"NODE_PATH": str(sharp_dir), "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"},
+            capture_output=True,
+            check=True,
         )
-    elif icon == "person":
-        draw.ellipse((x + 22, cy - 11, x + 34, cy + 1), fill=fg)
-        draw.pieslice((x + 15, cy + 2, x + 41, cy + 22), start=180, end=360, fill=fg)
-    elif icon == "play":
-        draw.polygon([(x + 23, cy - 9), (x + 38, cy), (x + 23, cy + 9)], fill=fg)
-    draw.text((x + pad_l, cy), text, font=f, fill=fg, anchor="lm")
+        raw = Image.open(BytesIO(res.stdout)).convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
+    except Exception:
+        return None
+
+    # Circular crop + crisp 2px white ring matching voca.study hero-flag-row
+    pad = 2
+    out_sz = size + pad * 2
+    out = Image.new("RGBA", (out_sz, out_sz), (0, 0, 0, 0))
+    od = ImageDraw.Draw(out)
+    od.ellipse((0, 0, out_sz - 1, out_sz - 1), fill="#FFFFFF")
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+    out.paste(raw, (pad, pad), mask)
+    return out
+
+
+def draw_eyebrow(canvas, draw, x, y, *, brand_mark, label=None, label_color=ROSE):
+    """Draw a single clean Voca brand lockup with an optional context label."""
+    icon_sz = 36
+    badge = brand_mark.resize((icon_sz, icon_sz), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (icon_sz, icon_sz), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, icon_sz - 1, icon_sz - 1), radius=10, fill=255)
+    canvas.paste(badge, (x, y), mask)
+
+    mid_y = y + icon_sz // 2
+    wm_font = font_display(30, weight=900)
+    wm_x = x + icon_sz + 12
+    draw.text((wm_x, mid_y), "Voca", font=wm_font, fill=INK, anchor="lm")
+
+    if label:
+        wm_bbox = draw.textbbox((wm_x, mid_y), "Voca", font=wm_font, anchor="lm")
+        dot_x = int(round(wm_bbox[2] + 16))
+        draw.ellipse((dot_x - 2, mid_y - 2, dot_x + 2, mid_y + 2), fill=OUTLINE)
+        draw.text(
+            (dot_x + 14, mid_y),
+            label,
+            font=font_body(22, bold=True),
+            fill=label_color,
+            anchor="lm",
+        )
 
 
 def compose_card(
     art_img,
     *,
-    pill_text,
-    pill_style,
-    pill_icon,
+    brand_mark,
+    eyebrow_label=None,
+    eyebrow_color=ROSE,
     headline_top,
     headline_accent,
     subtitle_lines,
     stamp_left,
     stamp_right,
-    postmark_top="VOCA",
+    postmark_top="AIRMAIL",
     postmark_bottom="TOKYO",
 ):
     img = make_base_postcard()
@@ -307,26 +380,22 @@ def compose_card(
     draw_sparkle(draw, 1112, 118, 14, ROSE)
     draw_sparkle(draw, 718, 426, 10, "#E598AE")
 
-    # Top pill badge
-    bg, border, fg = pill_style
-    draw_pill(draw, 92, 92, pill_text, bg, border, fg, icon=pill_icon)
+    # Top-left Voca lockup (appears once, no duplication)
+    draw_eyebrow(img, draw, 92, 98, brand_mark=brand_mark, label=eyebrow_label, label_color=eyebrow_color)
 
-    # Headline (top line dark espresso + accent line in Voca Rose with squiggle)
+    # Headline (top line dark espresso + accent line in Voca Rose, clean without squiggle)
     h_font = font_display(70)
-    draw.text((92, 178), headline_top, font=h_font, fill=INK)
-    draw.text((92, 258), headline_accent, font=h_font, fill=ROSE)
-    accent_bbox = draw.textbbox((92, 258), headline_accent, font=h_font)
-    squiggle_w = min(accent_bbox[2] - accent_bbox[0], 460)
-    draw_squiggle(draw, 94, accent_bbox[3] + 10, squiggle_w, color=ROSE, stroke=5)
+    draw.text((92, 180), headline_top, font=h_font, fill=INK)
+    draw.text((92, 260), headline_accent, font=h_font, fill=ROSE)
 
     # Subtitle
     sub_font = font_body(24)
-    y_sub = 378
+    y_sub = 372
     for line in subtitle_lines:
         draw.text((94, y_sub), line, font=sub_font, fill=INK_MUTED)
         y_sub += 36
 
-    draw_footer(draw)
+    draw_footer(img, draw)
     return img.convert("RGB")
 
 
@@ -348,18 +417,16 @@ def main():
     # 1. Main landing card (og-image.png)
     main_card = compose_card(
         sakura_art,
-        pill_text="YouTube Language Immersion",
-        pill_style=(ROSE_SOFT, ROSE_BORDER, ROSE_DARK),
-        pill_icon="play",
+        brand_mark=mark,
         headline_top="Learn languages",
         headline_accent="with YouTube",
         subtitle_lines=[
-            "Interactive dual subtitles, instant dictionary,",
-            "and spaced repetition flashcards on Web & Mobile.",
+            "Dual subtitles, instant dictionary,",
+            "and smart flashcards from real videos.",
         ],
-        stamp_left="VOCA · TOKYO",
+        stamp_left="TOKYO",
         stamp_right="JLPT N4",
-        postmark_top="VOCA",
+        postmark_top="AIRMAIL",
         postmark_bottom="TOKYO",
     )
     main_card.save(PUBLIC / "og-image.png", optimize=True)
@@ -367,38 +434,38 @@ def main():
     # 2. Referral invite fallback card (og-referral.png)
     ref_card = compose_card(
         saigon_art,
-        pill_text="+5 Bonus Diamonds",
-        pill_style=(TEAL_SOFT, TEAL_BORDER, TEAL_INK),
-        pill_icon="diamond",
-        headline_top="You\u2019re invited",
-        headline_accent="to Voca",
+        brand_mark=mark,
+        eyebrow_label="Invite",
+        eyebrow_color=TEAL_INK,
+        headline_top="Learn together",
+        headline_accent="from real videos",
         subtitle_lines=[
-            "Watch YouTube with interactive subtitles.",
-            "Save 3 words to unlock +5 diamonds for both of you.",
+            "Save 3 words on YouTube to unlock",
+            "+5 bonus diamonds for both of you.",
         ],
-        stamp_left="INVITE PASS",
-        stamp_right="+5 💎" if False else "+5 GEMS",
-        postmark_top="INVITE",
-        postmark_bottom="+5",
+        stamp_left="SAIGON",
+        stamp_right="+5 GEMS",
+        postmark_top="WELCOME",
+        postmark_bottom="GIFT",
     )
     ref_card.save(PUBLIC / "og-referral.png", optimize=True)
 
     # 3. Learner profile fallback card (og-profile.png)
     prof_card = compose_card(
         sakura_art,
-        pill_text="Learner Passport",
-        pill_style=(ROSE_SOFT, ROSE_BORDER, ROSE),
-        pill_icon="person",
+        brand_mark=mark,
+        eyebrow_label="Learner Passport",
+        eyebrow_color=ROSE,
         headline_top="Study together",
-        headline_accent="on Voca",
+        headline_accent="every day",
         subtitle_lines=[
-            "Explore streaks, mastered vocabulary,",
-            "and souvenir stamps from real YouTube immersion.",
+            "Streaks, mastered vocabulary,",
+            "and souvenir stamps from real videos.",
         ],
-        stamp_left="VOCA · STAMP",
-        stamp_right="PASSPORT",
-        postmark_top="VOCA",
-        postmark_bottom="STUDY",
+        stamp_left="TOKYO",
+        stamp_right="JLPT N4",
+        postmark_top="AIRMAIL",
+        postmark_bottom="JAPAN",
     )
     prof_card.save(PUBLIC / "og-profile.png", optimize=True)
 

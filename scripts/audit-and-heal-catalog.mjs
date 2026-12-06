@@ -28,6 +28,7 @@ import {
   scoreToLevelLabel,
   scoreToTier
 } from '../functions-src/data/video-info-db.js';
+import { decodeR2Payload } from '../functions-src/data/transcript-r2.js';
 import { GRADER_VERSION, protectedGrade } from '../functions-src/services/video-grading-jobs.js';
 import { estimateTranscriptLevel } from '../functions-src/utils/level-estimator.js';
 import { normalizeLanguageCode } from '../functions-src/utils/transcript-utils.js';
@@ -70,7 +71,7 @@ async function fetchCachedSegments(videoId, lang, rawSubAliases = []) {
         stdio: ['ignore', 'pipe', 'ignore']
       });
       const bytes = raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw;
-      const parsed = JSON.parse(bytes.toString('utf8'));
+      const parsed = decodeR2Payload(JSON.parse(bytes.toString('utf8')));
       if (Array.isArray(parsed?.segments) && parsed.segments.length > 0) {
         return parsed.segments;
       }

@@ -184,7 +184,7 @@ export async function getTranslation(bucket, videoId, srcLang, tgtLang) {
 // Isolate-level write mutex to serialize concurrent Read-Modify-Write operations to R2
 const inFlightSaves = new Map();
 
-export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segments, quality = 100, source = 'lingva', { requireCanonical = false, gzip = false } = {}) {
+export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segments, quality = 100, source = 'lingva', { requireCanonical = false, gzip = false, compact = false } = {}) {
     if (!bucket || !videoId || !segments?.length) return null;
     if (!translationsMatchLanguage(segments, tgtLang)) return null;
 
@@ -205,7 +205,10 @@ export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segment
                 // R2 preconditions protect across isolates; the mutex only reduces local contention.
                 const existingObject = await bucket.get(key);
                 const existingData = existingObject ? await readTranscriptObject(existingObject) : null;
-                const cueKey = (seg, idx) => JSON.stringify([seg.start ?? `idx:${idx}`, seg.text || '']);
+                const cueKey = (seg, idx) => JSON.stringify([
+                    Number.isFinite(seg?.start) ? Math.round(seg.start * 1000) : `idx:${idx}`,
+                    seg?.text || ''
+                ]);
                 const matches = (known) => segments.every((seg, idx) => known.has(cueKey(seg, idx)));
                 const loadCanon = async (suffix) => {
                     const obj = await bucket.get(`transcripts/${videoId}/${srcLang}${suffix}`);
@@ -251,7 +254,7 @@ export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segment
                     httpMetadata: { contentType: 'application/json' },
                     customMetadata: { source, segmentCount: String(finalSegments.length), translatedCount: String(validCount),
                         timestamp: String(now), expiresAt: String(now + CACHE_MAX_AGE_MS), version: CACHE_VERSION }
-                }, gzip);
+                }, gzip, compact);
                 if (saved === null) continue;
                 return { segments: finalSegments, quality: computedQuality, validCount, totalCount: finalSegments.length };
             }

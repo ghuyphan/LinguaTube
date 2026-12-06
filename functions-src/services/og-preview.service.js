@@ -8,7 +8,7 @@
 
 const DEFAULT_ORIGIN = 'https://voca.study';
 const APP_ORIGIN = 'https://app.voca.study';
-const DEFAULT_IMAGE = `${DEFAULT_ORIGIN}/og-image.png?v=fox`;
+const DEFAULT_IMAGE = `${DEFAULT_ORIGIN}/og-image.png?v=voca2`;
 const REFERRAL_IMAGE = `${DEFAULT_ORIGIN}/og-referral.png`;
 const PROFILE_IMAGE = `${DEFAULT_ORIGIN}/og-profile.png`;
 const DEFAULT_SUPABASE_URL = 'https://edbkvzviqeulwzcnrrlb.supabase.co';

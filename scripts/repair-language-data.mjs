@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 
+import { decodeR2Payload } from '../functions-src/data/transcript-r2.js';
 import { inferSpokenLanguage } from '../functions-src/services/video-language.service.js';
 import {
     contradictsNativeLanguage,
@@ -51,7 +52,7 @@ async function getR2Json(key) {
             maxBuffer: 15 * 1024 * 1024,
         });
         const bytes = stdout[0] === 0x1f && stdout[1] === 0x8b ? gunzipSync(stdout) : stdout;
-        return JSON.parse(bytes.toString('utf8'));
+        return decodeR2Payload(JSON.parse(bytes.toString('utf8')));
     } catch {
         return null;
     }

@@ -669,7 +669,7 @@ Polling and maintenance expire unconfirmed Scribe submissions after 15 minutes u
 
 The configured Scribe audio budget uses the existing D1 job rows and atomically checks verified duration when reserving a job. The provider billing anchor determines the cycle.
 
-Shared subtitle translations are published by the Pages Functions translation path. Public cache reads are rate-limited before R2 access. Clients keep their own generated translations.
+Shared subtitle translations are published by the Pages Functions translation path (`POST /api/dual-subtitles`, supporting canonical R2 fixed-chunk translation via `chunkIndex`/`chunkSize` with Google GTX + Microsoft Edge batch fallback in `functions-src/providers/lingva.js`). Public cache reads are rate-limited before R2 access. Clients keep their own generated translations.
 
 The Scribe ingestion paths retain the provider word timeline alongside subtitle cues in R2. Transcript callers opt in with `includeWordTimings`.
 

@@ -1,4 +1,4 @@
-import { getTranscriptKey, putTranscriptObject, readTranscriptObject } from '../data/transcript-r2.js';
+import { decodeR2Payload, getTranscriptKey, putTranscriptObject, readRawTranscriptObject } from '../data/transcript-r2.js';
 import { enrichSegmentsWithTokens, segmentHasMorphologicalTokens, segmentsNeedEnrichment } from '../utils/tokenizer.js';
 
 // Optional token enrichment never owns transcript availability or completion.
@@ -7,7 +7,7 @@ export const BACKGROUND_ENRICHMENT_BUDGET_MS = 12000;
 const pendingEnrichment = new Map();
 const MAX_ENRICHMENT_CUES = 800;
 const MAX_ENRICHMENT_CHARACTERS = 64000;
-export async function enrichPublishedTranscript(bucket, videoId, language, budgetMs = 3000, isAI = false, tokenOpts = {}) {
+export async function enrichPublishedTranscript(bucket, videoId, language, budgetMs = 3000, isAI = false, tokenOpts = {}, compact = false) {
     if (!bucket) return false;
     const key = getTranscriptKey(videoId, language, isAI);
     if (pendingEnrichment.has(key)) return pendingEnrichment.get(key);
@@ -17,7 +17,9 @@ export async function enrichPublishedTranscript(bucket, videoId, language, budge
         try {
             const object = await bucket.get(key);
             if (!object) return false;
-            const data = await readTranscriptObject(object);
+            const raw = await readRawTranscriptObject(object);
+            const wasCompact = raw?.v === 2;
+            const data = decodeR2Payload(raw);
             if (data?.segments?.length > MAX_ENRICHMENT_CUES ||
                 data?.segments?.reduce((length, cue) => length + (cue.text?.length ?? 0), 0) > MAX_ENRICHMENT_CHARACTERS) return false;
             if (!data?.segments?.length) return true;
@@ -35,7 +37,7 @@ export async function enrichPublishedTranscript(bucket, videoId, language, budge
             const saved = await putTranscriptObject(bucket, key, { ...data, segments, tokensEnriched: true }, {
                 onlyIf: { etagMatches: object.etag }, httpMetadata: { ...object.httpMetadata, contentType: 'application/json' },
                 customMetadata: { ...object.customMetadata }
-            }, object.httpMetadata?.contentEncoding === 'gzip');
+            }, object.httpMetadata?.contentEncoding === 'gzip', compact || wasCompact);
             return saved !== null;
         } catch (err) {
             console.warn(`[TranscriptEnrichment] Failed for ${key}:`, err?.message || err);

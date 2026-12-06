@@ -9,15 +9,13 @@ This document tracks the subtitle status, acoustic alignment methods, and dual-l
 
 ## 1. Catalog Summary & Key Metrics
 
-- **Total Catalog Videos in D1**: 359
-- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **213** (59% of catalog)
-  - 🎬 **Doraemon TV Episodes**: 29 active upgraded (5 unavailable episodes removed from D1)
-  - 🍿 **Doraemon Feature Movies**: 2 upgraded (full 100+ min on-device Qwen3-ASR 1.7B)
-  - 🌟 **Doraemon Specials & Short Movies**: 6 upgraded (20–40 min on-device Qwen3-ASR 1.7B)
-  - ⚔️ **Anime & Drama (`anime_drama`)**: 91 dual-sub (`128` total in D1, including *Frieren* SS1 Ep 01–28 & *Mushoku Tensei* SS1 Ep 01–23 + OVA)
-  - 🎵 **Music & Synchronized Songs**: 74 dual-sub (`107` total music in D1)
-  - 🇯🇵 **Japanese Curated (Education / Vlog / Podcast)**: 28 upgraded
-  - 🌏 **Multi-Language Curated (EN / ZH / KO / VI)**: 10+ upgraded
+- **Total Catalog Videos in D1**: 851
+- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **683** (80% of catalog)
+  - 🇯🇵 **Japanese (`ja`)**: **183** dual-sub (`234` total — 29 Doraemon TV, 2 Feature Movies, 6 Specials, *Frieren* SS1 & SS2, *Mushoku Tensei* SS1 & SS2, music & curated podcasts/vlogs)
+  - 🇨🇳 **Chinese (`zh`)**: **148** dual-sub (`187` total — Lazy Chinese, TeaTime Chinese, Lala Chinese, PanSci 泛科學, 志祺七七, iQIYI C-Dramas & Rock Records / Mandopop MVs)
+  - 🇺🇸 **English (`en`)**: **116** dual-sub (`145` total — TED-Ed, Kurzgesagt, CrashCourse, Veritasium, TED, BBC Learning English, DW Documentary, DUST, vlogs & music)
+  - 🇻🇳 **Vietnamese (`vi`)**: **104** dual-sub (`120` total — Slow Vietnamese, Actually Understand Vietnamese, 1st Vietnamese, SVFF, Tieng Viet Oi, Nôm Sử, travel vlogs & V-Pop)
+  - 🇰🇷 **Korean (`ko`)**: **129** dual-sub (`152` total — Didi's Korean Culture Podcast, Korean with Sol, Jaerim, ZIYU KOREA, Gingmo, Sebasi Talk, Just Korean, KBS News 자막뉴스, Atelier S web dramas & K-Pop)
 - **Pending Doraemon Videos Requiring Upgrade**: **3 in D1** (16s bumper & 9h Vietnamese dub)
 
 ---
@@ -254,6 +252,16 @@ Batch-updated with Qwen3-ASR acoustic alignment and dual subtitles for natural l
 | `E0YodwMG6yE` | Frieren: Beyond Journey's End - Episode 26 [English Sub] *(359 cues, Ultra + Verified VI/EN)* | anime_drama | 24:31 | JLPT N4 | `["ja","vi","en"]` |
 | `LwLHttdqGsc` | Frieren: Beyond Journey's End - Episode 27 [English Sub] *(427 cues, Ultra + Verified VI/EN)* | anime_drama | 24:30 | JLPT N4 | `["ja","vi","en"]` |
 | `KGZjtqfza18` | Frieren: Beyond Journey's End - Episode 28 [English Sub] *(405 cues, Ultra + Verified VI/EN)* | anime_drama | 24:24 | JLPT N4 | `["ja","vi","en"]` |
+| `TCyohKAJ-AE` | Frieren: Beyond Journey's End - Episode 29 (S2E01) [English Sub] *(342 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `yfr5oBEJLEs` | Frieren: Beyond Journey's End - Episode 30 (S2E02) [English Sub] *(347 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `sX0tGZt6WBg` | Frieren: Beyond Journey's End - Episode 31 (S2E03) [English Sub] *(331 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `3MN_gZSVMJ8` | Frieren: Beyond Journey's End - Episode 32 (S2E04) [English Sub] *(318 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `xOPeqCMHJYY` | Frieren: Beyond Journey's End - Episode 33 (S2E05) [English Sub] *(389 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `wlg8dONGsOY` | Frieren: Beyond Journey's End - Episode 34 (S2E06) [English Sub] *(365 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `3qoYtA6cXdc` | Frieren: Beyond Journey's End - Episode 35 (S2E07) [English Sub] *(395 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `gOXHQYjsmQ8` | Frieren: Beyond Journey's End - Episode 36 (S2E08) [English Sub] *(332 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `Ad5QIMKYLS0` | Frieren: Beyond Journey's End - Episode 37 (S2E09) [English Sub] *(334 cues, Ultra + Contextual VI/EN)* | anime_drama | 24:00 | JLPT N4 | `["ja","vi","en"]` |
+| `ZWUFiSdzcjI` | Frieren: Beyond Journey's End - Episode 38 (S2E10) [English Sub] *(355 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:50 | JLPT N4 | `["ja","vi","en"]` |
 | `mKS67U6ZEWM` | Mushoku Tensei jobless reincarnation - Episode 01 [English Sub] *(444 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
 | `Y4bP1PMvsag` | Mushoku Tensei jobless reincarnation - Episode 02 [English Sub] *(416 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
 | `WqlyT_-kIGM` | Mushoku Tensei jobless reincarnation - Episode 03 [English Sub] *(456 cues, Ultra + Verified VI/EN)* | anime_drama | 23:41 | JLPT N4 | `["ja","vi","en"]` |
@@ -278,6 +286,31 @@ Batch-updated with Qwen3-ASR acoustic alignment and dual subtitles for natural l
 | `5uMwO2Sxklw` | Mushoku Tensei jobless reincarnation - Episode 22 [English Sub] *(257 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
 | `ncSPqgk8zKI` | Mushoku Tensei jobless reincarnation - Episode 23 [English Sub] *(314 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
 | `F5fNfcqMLdo` | Mushoku Tensei jobless reincarnation - OVA [English Sub] *(298 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:35 | JLPT N4 | `["ja","vi","en"]` |
+| `RLHlWePNU38` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 00 [English Sub] *(347 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `9IocdXdBj0o` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 01 [English Sub] *(350 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `BjQLc2gR-2c` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 02 [English Sub] *(399 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `zIIqyDO0yDk` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 03 [English Sub] *(461 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `FxlZJFRuL3I` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 04 [English Sub] *(410 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `qjvlBluhPaA` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 05 [English Sub] *(422 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `DAZ6x6WVyV0` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 06 [English Sub] *(396 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `dXQzX_NiXis` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 07 [English Sub] *(461 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `8gBjdlMt9lQ` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 08 [English Sub] *(424 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `DNJsgiZM-XE` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 09 [English Sub] *(420 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `ybR440qi12M` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 10 [English Sub] *(428 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `76ympJRCMyU` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 11 [English Sub] *(409 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `CkMeKDWFZqQ` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 12 [English Sub] *(418 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `oAP4VQEXvn8` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 13 [English Sub] *(400 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `VDtJs9mGWG0` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 14 [English Sub] *(448 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `-mSOnFQH2h0` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 15 [English Sub] *(417 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `tHHmaD9V1Tw` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 16 [English Sub] *(470 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `zoNLfbd_S-I` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 17 [English Sub] *(445 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `6CdUE1AP-wk` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 18 [English Sub] *(456 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `hLtVqMR6RA8` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 19 [English Sub] *(390 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `KfPFCjB1dMA` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 20 [English Sub] *(430 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `43N7Iyb1oLU` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 21 [English Sub] *(398 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `23BY7WGC4vI` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 22 [English Sub] *(334 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:45 | JLPT N4 | `["ja","vi","en"]` |
+| `GWvZCGaSLeE` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 23 [English Sub] *(389 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:40 | JLPT N4 | `["ja","vi","en"]` |
+| `YhhdURvgOjI` | Mushoku Tensei: Jobless Reincarnation Season 2 - Episode 24 [English Sub] *(413 cues, Ultra + Contextual VI/EN)* | anime_drama | 23:55 | JLPT N4 | `["ja","vi","en"]` |
 | `Tz47jQTM7Xw` | NAGASAKI 1945 アンゼラスの鐘 [Raw Anime] (Movie - 2005) | anime_drama | 77:05 | JLPT N4 | `["ja","vi","en"]` |
 | `vULntXmZRuw` | Phineas and Ferb - Opening Theme (Japanese) | anime_drama | 0:57 | JLPT N4 | `["ja","vi","en"]` |
 | `ufNTZZ2zX2E` | ため口で話す / Casual talk in Japanese - Feeling behind in life-【日本語リスニング】 | conversation | 14:25 | JLPT N4 | `["ja","vi","en"]` |
@@ -308,47 +341,17 @@ Batch-updated with Qwen3-ASR acoustic alignment and dual subtitles for natural l
 
 ---
 
-## 5. Other Languages Curated (10 Videos)
+## 5. Multi-Language Native-CC Expansion (`en` / `zh` / `ko` / `vi`)
 
-| Video ID | Title | Lang | Category | Duration | Sub Languages |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `I_tRSrPru94` | How to introduce yourself: Easy English Conversations 💬 Episode 1 | en | conversation | 2:37 | `["en","vi","ja"]` |
-| `WavqmloAmF0` | Learn Vietnamese with TVO | Listening for Beginner: Shopping at the Market | vi | conversation | 3:45 | `["vi","en","ja"]` |
-| `dGiQaabX3_o` | What Happened Before History? Human Origins | en | education | 9:39 | `["en","ja"]` |
-| `egHz3jy-6dw` | Easy Chinese listening (TOCFL A1-A2) Quick hotel room tour| Natural Travel Taiwanese Mandarin | zh | education | 7:11 | `["en","zh"]` |
-| `rbLlUXT72C4` | HSK1 | 我的家 My Home | Comprehensible Input Stories HSK1 Practice Bundle 1/4 | Beginner Chinese | zh | education | 3:30 | `["zh","vi","en"]` |
-| `-moW9jvvMr4` | A Simple Way to Break a Bad Habit | Judson Brewer | TED | en | general | 9:24 | `["ja","en","ko","zh"]` |
-| `KPFVuGJ4WII` | [고화질] 보기만 해도 행복해지는 조합 ✨아이유X박보검✨이 부르는 산골 소년🌱의 사랑 이야기 |  KBS 250310 방송 | ko | general | 4:37 | `["ja","zh","ko","en"]` |
-| `1-Fo8McCD9w` | 《塞尔达传说：时之笛》为什么是神作？ | zh | general | 12:59 | `["en","zh"]` |
-| `AahlwmSyqgY` | 小米 18 Fold 评测：折痕非常惊喜，小米史上最佳 | zh | general | 14:42 | `["zh","en"]` |
-| `IGEj-oDKyw8` | If You’re a BEGINNER, WATCH THIS! | Comprehensible Korean Input at a Convenience Store | ko | vlog | 9:33 | `["ko","vi","en"]` |
+Scaled **English (`116` dual-sub)**, **Mandarin Chinese (`148` dual-sub)**, **Korean (`129` dual-sub)**, and **Vietnamese (`104` dual-sub)** across `education`, `conversation`, `vlog`, `news`, `anime_drama`, and `music` using `scripts/fetch_native_subs.mjs` + `scripts/verify_and_publish.js --native-only` + `scripts/batch_native_onboard.mjs` (including Mandopop MVs from Rock Records / G.E.M. / Eric Chou / Mayday / Crowd Lu / Jolin Tsai and Korean education/news/web-drama/music tracks from Sebasi Talk, Just Korean, KOREAN QUEST, KBS `[자막뉴스]`, Atelier S, AKMU, SEVENTEEN, and ILLIT):
+- **Manual Captions Only**: Rejects auto-generated YouTube ASR, scrolling karaoke fragments, and embed-blocked videos (`oEmbed != 200`).
+- **Full Metadata & Token Parity**: Enriches morphological `tokens` (`compromise`, `pinyin-pro`, `hangul-romanization`, VI compounds), grades difficulty via `scoreVideoTranscript()`, resolves `channel_avatar` + `view_count`, gzips R2 `transcripts/{id}/{lang}.json` + `translations/{id}/{lang}-{tgt}.json`, and syncs D1 `video_languages` + `translation_meta`.
+- **Featured Supabase Playlists**: Published `en_curated_pl`, `zh_curated_pl`, `ko_curated_pl`, and `vi_curated_pl` (`24` curated multi-category videos each) in `public.playlists`.
 
 ---
 
-## 6. How Future Agents Should Upgrade a Video
+## 6. How Future Agents Should Upgrade or Onboard a Video
 
-To upgrade any video from single-language to pristine dual subtitles:
-
-1. **Acoustic Transcription on Device (Zero Cloud Costs)**:
-   ```bash
-   /tmp/voca_whisper/bin/python3 scripts/qwen_process_video.py --video-id="<VIDEO_ID>" --lang="ja" --model="Qwen/Qwen3-ASR-1.7B" --out-cues="/tmp/cues_<VIDEO_ID>.json"
-   ```
-
-2. **Kuromoji Enrichment & Initial Ingestion**:
-   ```bash
-   node scripts/enrich_and_upload.js --video-id="<VIDEO_ID>" --cues="/tmp/cues_<VIDEO_ID>.json" --lang="ja" --category="anime_drama"
-   ```
-
-3. **LLM Dual Subtitle Localization (Character-voiced VI & EN)**:
-   Generate `ja-vi.json` and `ja-en.json` with proper tone and format, then upload:
-   ```bash
-   node scripts/upload_localized_subtitles.mjs <VIDEO_ID> /tmp/localized_<VIDEO_ID>_ja_vi.json /tmp/localized_<VIDEO_ID>_ja_en.json
-   ```
-
-4. **Update Cloudflare D1 Catalog Registry**:
-   ```bash
-   npx wrangler d1 execute linguatube-vocab --remote -y --command="UPDATE video_languages SET sub_languages = '["ja","vi","en"]', updated_at = strftime('%s','now') WHERE video_id = '<VIDEO_ID>';"
-   ```
-
-5. **Sync This Document**:
-   Move the video into the appropriate table in `doc/subtitles-catalog.md`.
+Follow [.agents/skills/sync-sub/SKILL.md](../.agents/skills/sync-sub/SKILL.md):
+- **Ultra-Aligned (`ja` anime/songs or no-CC videos)**: `scripts/ultra_align.py` -> `scripts/contextual_translate.mjs` -> `scripts/verify_and_publish.js --ai=... --sync-native --publish`.
+- **Fast Native-CC (`en`/`zh`/`ko`/`vi` spoken/educational/vlog/news)**: `scripts/fetch_native_subs.mjs` -> `scripts/verify_and_publish.js --native-only --auto-translate --publish` (or batch via `scripts/batch_native_onboard.mjs --spec=...`).

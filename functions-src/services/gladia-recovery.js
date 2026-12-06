@@ -110,7 +110,8 @@ export async function ingestGladiaJob(env, jobId, provider = new GladiaProvider(
             AND ingestion_lease_until>strftime('%s','now')`).bind(job.id, lease).first();
         if (!owns) throw new Error('Ingestion lease expired');
         if (!(await saveTranscriptToR2(assets.bucket, job.video_id, language, enriched, 'ai',
-            { jobId: job.id, createdAt: job.created_at }, null, wordTimings, env.TRANSCRIPT_GZIP_WRITES === 'true'))) throw new Error('Transcript persistence unavailable');
+            { jobId: job.id, createdAt: job.created_at }, null, wordTimings,
+            env.TRANSCRIPT_GZIP_WRITES === 'true', env.TRANSCRIPT_COMPACT_WRITES === 'true'))) throw new Error('Transcript persistence unavailable');
         const currentAssets = await captureVideoAssets(env, job.video_id);
         if (currentAssets.blocked || currentAssets.generation !== assets.generation) {
             throw new Error('Video eligibility changed during ingestion');

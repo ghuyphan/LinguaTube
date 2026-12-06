@@ -96,7 +96,7 @@ export class TranscriptService {
             const backgroundSaveTask = async () => {
                 const persisted = !languageMismatch && await saveTranscriptToR2(
                     r2, videoId, actualLang, cleanedSegments, nativeResult.source || 'supadata', null, nativeResult.trackLanguage,
-                    null, env.TRANSCRIPT_GZIP_WRITES === 'true'
+                    null, env.TRANSCRIPT_GZIP_WRITES === 'true', env.TRANSCRIPT_COMPACT_WRITES === 'true'
                 );
                 if (persisted && serverGradingEnabled(env) && waitUntil) {
                     waitUntil(scheduleVideoGrade(env, videoId, actualLang, { regrade: true }));
@@ -133,7 +133,8 @@ export class TranscriptService {
                         actualLang,
                         waitUntil ? BACKGROUND_ENRICHMENT_BUDGET_MS : 3000,
                         false,
-                        { assets: env?.ASSETS, requestUrl: context?.request?.url }
+                        { assets: env?.ASSETS, requestUrl: context?.request?.url },
+                        env.TRANSCRIPT_COMPACT_WRITES === 'true'
                     );
                 }
             };
@@ -486,7 +487,8 @@ export class TranscriptService {
                             targetLang,
                             BACKGROUND_ENRICHMENT_BUDGET_MS,
                             true,
-                            { assets: env?.ASSETS, requestUrl: context?.request?.url }
+                            { assets: env?.ASSETS, requestUrl: context?.request?.url },
+                            env.TRANSCRIPT_COMPACT_WRITES === 'true'
                         )
                     );
                 }
@@ -539,7 +541,8 @@ export class TranscriptService {
                             outcome.language,
                             BACKGROUND_ENRICHMENT_BUDGET_MS,
                             true,
-                            { assets: env?.ASSETS, requestUrl: context?.request?.url }
+                            { assets: env?.ASSETS, requestUrl: context?.request?.url },
+                            env.TRANSCRIPT_COMPACT_WRITES === 'true'
                         )
                     );
                 }

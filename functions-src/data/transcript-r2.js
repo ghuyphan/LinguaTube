@@ -21,13 +21,233 @@ export function getTranscriptKey(videoId, lang, isAI = false) {
         : `transcripts/${videoId}/${cleanLang}.json`;
 }
 
-export function readTranscriptObject(object) {
+const R2_COMPACT_VERSION = 2;
+const TOKEN_OPT_FIELDS = ['baseForm', 'reading', 'romanization', 'pinyin', 'particle'];
+const RESERVED_V2_KEYS = new Set(['v', 's', 'p', 'k', 'w', 'segments', 'wordTimings']);
+
+const toMs = (value) => {
+    const num = Number(value);
+    return Number.isFinite(num) ? Math.round(num * 1000) : 0;
+};
+
+function encodeTokenV2(tok, posMap, posTable) {
+    if (!tok || typeof tok !== 'object') return [''];
+    let posIdx = null;
+    if (tok.partOfSpeech) {
+        posIdx = posMap.get(tok.partOfSpeech);
+        if (posIdx === undefined) {
+            posIdx = posTable.length;
+            posMap.set(tok.partOfSpeech, posIdx);
+            posTable.push(tok.partOfSpeech);
+        }
+    }
+    const flags = (tok.isPunctuation ? 1 : 0) | (tok.hasKanji ? 2 : 0);
+    const ruby = Array.isArray(tok.rubyParts) && tok.rubyParts.length
+        ? tok.rubyParts.map(r => (r?.reading != null ? [r?.text ?? '', r.reading] : (r?.text ?? '')))
+        : null;
+    const tuple = [
+        tok.surface ?? '',
+        flags || null,
+        posIdx,
+        ...TOKEN_OPT_FIELDS.map(f => tok[f] ?? null),
+        ruby
+    ];
+    while (tuple.length > 1 && tuple[tuple.length - 1] == null) tuple.pop();
+    return tuple;
+}
+
+function decodeTokenV2(arr, posTable) {
+    if (!Array.isArray(arr)) return { surface: '' };
+    const tok = { surface: arr[0] ?? '' };
+    const flags = arr[1] || 0;
+    const posIdx = arr[2];
+    if (Number.isInteger(posIdx) && posIdx >= 0 && posIdx < posTable.length) tok.partOfSpeech = posTable[posIdx];
+    for (let i = 0; i < TOKEN_OPT_FIELDS.length; i++) {
+        if (arr[i + 3] != null) tok[TOKEN_OPT_FIELDS[i]] = arr[i + 3];
+    }
+    if (Array.isArray(arr[8])) {
+        tok.rubyParts = arr[8].map(r => (Array.isArray(r) ? { text: r[0] ?? '', reading: r[1] } : { text: r ?? '' }));
+    }
+    if (flags & 1) tok.isPunctuation = true;
+    if (flags & 2) tok.hasKanji = true;
+    return tok;
+}
+
+/**
+ * Encode a canonical v1 transcript or translation object into the compact v2 columnar format.
+ * Preserves all canonical fields losslessly (timestamps rounded to integer ms, deduplicated wordTimings).
+ */
+export function encodeR2PayloadV2(data) {
+    if (!data || typeof data !== 'object' || !Array.isArray(data.segments) || !data.segments.length) {
+        return data;
+    }
+
+    const isTranslation = 'sourceLang' in data || 'targetLang' in data ||
+        (!('language' in data) && data.segments.some(s => s && Object.prototype.hasOwnProperty.call(s, 'translation')));
+
+    const useTokenDict = !isTranslation && data.segments.some(s =>
+        Array.isArray(s?.tokens) && s.tokens.some(t => t && (t.rubyParts?.length || t.reading || t.pinyin))
+    );
+
+    const posMap = new Map();
+    const posTable = [];
+    const tokMap = new Map();
+    const tokTable = [];
+
+    const encodeSegTokens = (tokens) => {
+        if (!Array.isArray(tokens) || !tokens.length) return null;
+        return tokens.map(t => {
+            const enc = encodeTokenV2(t, posMap, posTable);
+            if (!useTokenDict) return enc;
+            const key = JSON.stringify(enc);
+            let idx = tokMap.get(key);
+            if (idx === undefined) {
+                idx = tokTable.length;
+                tokMap.set(key, idx);
+                tokTable.push(enc);
+            }
+            return idx;
+        });
+    };
+
+    const out = { v: R2_COMPACT_VERSION };
+    for (const [k, val] of Object.entries(data)) {
+        if (!RESERVED_V2_KEYS.has(k) && val !== undefined) out[k] = val;
+    }
+
+    const ds = [];
+    const d = [];
+    const t = [];
+    const r = isTranslation ? [] : null;
+    const segK = isTranslation ? null : [];
+    let hasAnyTokens = false;
+    let prevStart = 0;
+
+    for (const seg of data.segments) {
+        const startMs = toMs(seg?.start);
+        const durMs = toMs(seg?.duration);
+        ds.push(startMs - prevStart);
+        prevStart = startMs;
+        d.push(durMs);
+        t.push(seg?.text ?? '');
+        if (r) {
+            r.push(seg?.translation ?? null);
+        } else if (segK) {
+            const encToks = encodeSegTokens(seg?.tokens);
+            if (encToks) hasAnyTokens = true;
+            segK.push(encToks || []);
+        }
+    }
+
+    if (posTable.length) out.p = posTable;
+    if (useTokenDict && tokTable.length) out.k = tokTable;
+    out.s = {
+        ds,
+        d,
+        t,
+        ...(r ? { r } : {}),
+        ...(hasAnyTokens ? { k: segK } : {})
+    };
+
+    if (!isTranslation && Array.isArray(data.wordTimings) && data.wordTimings.length) {
+        const wDs = [];
+        const wD = [];
+        const wT = [];
+        let prevW = 0;
+        for (const w of data.wordTimings) {
+            const startMs = toMs(w?.start);
+            const endMs = toMs(w?.end);
+            wDs.push(startMs - prevW);
+            prevW = startMs;
+            wD.push(Math.max(0, endMs - startMs));
+            wT.push(w?.text || w?.word || '');
+        }
+        out.w = { ds: wDs, d: wD, t: wT };
+    }
+
+    return out;
+}
+
+/**
+ * Decode a v2 compact R2 payload back into the canonical v1 object shape.
+ * Passes existing v1 payloads through untouched for 100% backward compatibility.
+ */
+export function decodeR2Payload(data) {
+    if (!data || typeof data !== 'object' || data.v !== R2_COMPACT_VERSION || !data.s || !Array.isArray(data.s.ds)) {
+        return data;
+    }
+
+    const posTable = Array.isArray(data.p) ? data.p : [];
+    const rawTokDict = Array.isArray(data.k) ? data.k : null;
+
+    const { ds, d, t, r, k } = data.s;
+    const hasTranslations = Array.isArray(r);
+    const len = ds.length;
+    const segments = new Array(len);
+    let accMs = 0;
+
+    for (let i = 0; i < len; i++) {
+        const delta = Number(ds[i]);
+        const dur = Number(d?.[i]);
+        accMs += Number.isFinite(delta) ? delta : 0;
+        const seg = {
+            start: accMs / 1000,
+            duration: (Number.isFinite(dur) ? dur : 0) / 1000,
+            text: typeof t?.[i] === 'string' ? t[i] : ''
+        };
+        if (hasTranslations) {
+            seg.translation = r[i] ?? null;
+        }
+        if (Array.isArray(k) && Array.isArray(k[i]) && k[i].length) {
+            seg.tokens = rawTokDict
+                ? k[i].map(idx => (Number.isInteger(idx) && idx >= 0 && idx < rawTokDict.length
+                    ? decodeTokenV2(rawTokDict[idx], posTable)
+                    : { surface: '' }))
+                : k[i].map(entry => decodeTokenV2(entry, posTable));
+        }
+        segments[i] = seg;
+    }
+
+    let wordTimings;
+    if (data.w && Array.isArray(data.w.ds)) {
+        const wLen = data.w.ds.length;
+        wordTimings = new Array(wLen);
+        let wAccMs = 0;
+        for (let i = 0; i < wLen; i++) {
+            const delta = Number(data.w.ds[i]);
+            const dur = Number(data.w.d?.[i]);
+            wAccMs += Number.isFinite(delta) ? delta : 0;
+            const durMs = Number.isFinite(dur) ? dur : 0;
+            wordTimings[i] = {
+                text: typeof data.w.t?.[i] === 'string' ? data.w.t[i] : '',
+                start: wAccMs / 1000,
+                end: (wAccMs + durMs) / 1000
+            };
+        }
+    }
+
+    const out = { ...data, segments };
+    delete out.v;
+    delete out.s;
+    delete out.p;
+    delete out.k;
+    delete out.w;
+    if (wordTimings) out.wordTimings = wordTimings;
+    return out;
+}
+
+export function readRawTranscriptObject(object) {
     if (object.httpMetadata?.contentEncoding !== 'gzip') return object.json();
     return new Response(object.body.pipeThrough(new globalThis.DecompressionStream('gzip'))).json();
 }
 
-export async function putTranscriptObject(bucket, key, data, options, gzip) {
-    const json = JSON.stringify(data);
+export async function readTranscriptObject(object) {
+    return decodeR2Payload(await readRawTranscriptObject(object));
+}
+
+export async function putTranscriptObject(bucket, key, data, options, gzip, compact = false) {
+    const payload = compact ? encodeR2PayloadV2(data) : data;
+    const json = JSON.stringify(payload);
     if (!gzip) return bucket.put(key, json, options);
     const stream = new Blob([json]).stream().pipeThrough(new globalThis.CompressionStream('gzip'));
     const bytes = await new Response(stream).arrayBuffer();
@@ -138,7 +358,7 @@ export async function getTranscriptFromR2(bucket, videoId, lang, options = {}) {
  * @param {string|null} trackLanguage - Optional track language identifier
  * @param {Array|null} wordTimings - Optional provider word times on the video timeline
  */
-export async function saveTranscriptToR2(bucket, videoId, lang, segments, source, guard = null, trackLanguage = null, wordTimings = null, gzip = false) {
+export async function saveTranscriptToR2(bucket, videoId, lang, segments, source, guard = null, trackLanguage = null, wordTimings = null, gzip = false, compact = false) {
     if (!bucket || !videoId || !segments?.length) return false;
 
     const cleanLang = normalizeLanguageCode(lang) || lang;
@@ -174,7 +394,7 @@ export async function saveTranscriptToR2(bucket, videoId, lang, segments, source
                 segmentCount: String(segments.length),
                 timestamp: String(Date.now())
             }
-        }, gzip);
+        }, gzip, compact);
 
         if (guard && written === null) throw new Error('Transcript changed during ingestion');
         if (conditional && written === null) return false;

@@ -216,7 +216,7 @@ Bucket binding: `TRANSCRIPT_STORAGE` (`linguatube-transcripts`)
   }
   ```
 
-Transcript readers support plain JSON and gzip. Set `TRANSCRIPT_GZIP_WRITES=true` only after deploying compatible readers. New native and AI writes then use R2 `Content-Encoding: gzip`; object keys, response JSON, and conditional write checks retain their existing contracts.
+Transcript readers support plain JSON, gzip, and self-describing compact v2 columnar payloads (`v: 2`, delta-encoded integer milliseconds, optional CJK token dictionary `k`, POS palette `p`, and deduplicated top-level `wordTimings` `w`). Set `TRANSCRIPT_GZIP_WRITES=true` / `TRANSCRIPT_COMPACT_WRITES=true` (and `TRANSLATION_COMPACT_WRITES=true` for dual translations) only after deploying compatible readers. New writes then use R2 `Content-Encoding: gzip` and/or v2 compact payloads; object keys, response JSON, and conditional write checks retain their existing contracts.
 
 ### 3.2. Dual Subtitle Translation Object Format
 - **Key**: `translations/{videoId}/{sourceLang}-{targetLang}.json` (hyphenated — never underscores)

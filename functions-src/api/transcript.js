@@ -325,7 +325,7 @@ export async function onRequestPost(context) {
                     waitUntil(enrichPublishedTranscript(r2, cleanVideoId, storageLanguage, BACKGROUND_ENRICHMENT_BUDGET_MS, isAiKey, {
                         assets: env?.ASSETS,
                         requestUrl: request.url
-                    }));
+                    }, env.TRANSCRIPT_COMPACT_WRITES === 'true'));
                 }
 
                 // Caption duration is a display estimate. AI pricing uses official metadata.

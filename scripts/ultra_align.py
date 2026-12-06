@@ -191,15 +191,65 @@ def download_audio(video_id, out_wav):
     return out_wav
 
 
+def decode_r2_payload(data):
+    if not isinstance(data, dict) or data.get("v") != 2 or not isinstance(data.get("s"), dict):
+        return data
+    s = data["s"]
+    ds = s.get("ds")
+    if not isinstance(ds, list):
+        return data
+    dur = s.get("d") if isinstance(s.get("d"), list) else []
+    texts = s.get("t") if isinstance(s.get("t"), list) else []
+    tr = s.get("r") if isinstance(s.get("r"), list) else None
+    segments = []
+    acc_ms = 0
+    for i, delta in enumerate(ds):
+        acc_ms += delta if isinstance(delta, (int, float)) else 0
+        raw_d = dur[i] if i < len(dur) else 0
+        seg = {
+            "start": acc_ms / 1000.0,
+            "duration": (raw_d if isinstance(raw_d, (int, float)) else 0) / 1000.0,
+            "text": texts[i] if i < len(texts) and isinstance(texts[i], str) else "",
+        }
+        if tr is not None and i < len(tr):
+            seg["translation"] = tr[i]
+        segments.append(seg)
+    out = {k: v for k, v in data.items() if k not in ("v", "s", "p", "k", "w")}
+    out["segments"] = segments
+    w = data.get("w")
+    if isinstance(w, dict) and isinstance(w.get("ds"), list):
+        w_ds = w["ds"]
+        w_d = w.get("d") if isinstance(w.get("d"), list) else []
+        w_t = w.get("t") if isinstance(w.get("t"), list) else []
+        words, w_acc = [], 0
+        for i, delta in enumerate(w_ds):
+            w_acc += delta if isinstance(delta, (int, float)) else 0
+            raw_wd = w_d[i] if i < len(w_d) else 0
+            d_ms = raw_wd if isinstance(raw_wd, (int, float)) else 0
+            words.append({
+                "text": w_t[i] if i < len(w_t) and isinstance(w_t[i], str) else "",
+                "start": w_acc / 1000.0,
+                "end": (w_acc + d_ms) / 1000.0,
+            })
+        out["wordTimings"] = words
+    return out
+
+
 def fetch_r2_native_cues(video_id, lang):
     out_path = f"/tmp/voca_r2_{video_id}_{lang}.json"
     cmd = f'npx -y wrangler@4.166.0 r2 object get linguatube-transcripts/transcripts/{video_id}/{lang}.json --file="{out_path}" --remote'
-    subprocess.check_call(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    with open(out_path, "rb") as f:
-        raw = f.read()
-    if raw[:2] == b"\x1f\x8b":
-        raw = gzip.decompress(raw)
-    return json.loads(raw.decode("utf-8"))
+    try:
+        subprocess.check_call(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with open(out_path, "rb") as f:
+            raw = f.read()
+        if raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return decode_r2_payload(json.loads(raw.decode("utf-8")))
+    finally:
+        try:
+            os.remove(out_path)
+        except OSError:
+            pass
 
 
 def parse_lrc_text(raw_text):
@@ -1250,7 +1300,7 @@ def main():
             data = fetch_r2_native_cues(video_id, lang)
         else:
             with open(args.source_cues, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = decode_r2_payload(json.load(f))
         orig_segs = data if isinstance(data, list) else data.get("segments", [])
         if not orig_segs:
             raise RuntimeError(f"[{video_id}] No segments found in source cues")

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { encodeTaggedTexts, decodeTaggedTranslations, translateBatch } from '../functions-src/providers/lingva.js';
+import { encodeTaggedTexts, decodeTaggedTranslations, translateBatch, resetTranslationProviderState } from '../functions-src/providers/lingva.js';
 import { validateBody, sanitizeLanguage } from '../functions-src/utils/utils.js';
 import { tokenizeJapaneseFast } from '../functions-src/utils/tokenizer.js';
 import { detectSubtitleLanguage } from '../src/app/shared/utils/language.utils.ts';
@@ -401,4 +401,154 @@ test('cached subtitle GET and POST share a quota before R2 reads', async () => {
     assert.equal(throttled.status, 429);
     assert.ok(Number(throttled.headers.get('Retry-After')) > 0);
     assert.equal(reads, 60);
+});
+
+test('translateBatch falls back to Microsoft Edge batch endpoint when Google GTX returns 429', async t => {
+    resetTranslationProviderState();
+    t.after(() => resetTranslationProviderState());
+    const calls = [];
+    t.mock.method(globalThis, 'fetch', async (url, init) => {
+        const href = String(url);
+        calls.push({ href, method: init?.method || 'GET', auth: init?.headers?.Authorization });
+        if (href.startsWith('https://translate.googleapis.com/')) {
+            return new Response('rate limited', { status: 429 });
+        }
+        if (href === 'https://edge.microsoft.com/translate/auth') {
+            return new Response('hdr.payload.sig', { status: 200 });
+        }
+        if (href.startsWith('https://api-edge.cognitive.microsofttranslator.com/translate')) {
+            assert.match(href, /from=ja/);
+            assert.match(href, /to=zh-Hans/);
+            assert.equal(init.headers.Authorization, 'Bearer hdr.payload.sig');
+            const sent = JSON.parse(init.body);
+            assert.deepEqual(sent, [{ Text: 'こんにちは' }, { Text: 'ありがとう' }]);
+            return Response.json([
+                { translations: [{ text: '你好' }] },
+                { translations: [{ text: '谢谢' }] }
+            ]);
+        }
+        return new Response('unexpected', { status: 500 });
+    });
+
+    const results = await translateBatch(['こんにちは', 'ありがとう'], 'ja', 'zh');
+    assert.deepEqual(results, ['你好', '谢谢']);
+    assert.ok(calls.some(c => c.href === 'https://edge.microsoft.com/translate/auth'));
+    assert.ok(calls.some(c => c.href.startsWith('https://api-edge.cognitive.microsofttranslator.com/translate')));
+});
+
+test('POST /api/dual-subtitles chunkIndex translates canonical R2 slices, merges to R2, and serves cached hits', async t => {
+    resetTranslationProviderState();
+    t.after(() => resetTranslationProviderState());
+    const canonicalSegments = [
+        { start: 0, duration: 2, text: 'おはよう' },
+        { start: 2, duration: 2, text: 'こんにちは' },
+        { start: 4, duration: 2, text: 'こんばんは' },
+        { start: 6, duration: 2, text: 'おやすみ' }
+    ];
+    const r2Objects = new Map([
+        ['transcripts/chunkvid001/ja.json', { etag: 'canon-1', body: JSON.stringify({ segments: canonicalSegments }) }]
+    ]);
+    let etagSeq = 1;
+    const r2 = {
+        async get(key) {
+            const entry = r2Objects.get(key);
+            if (!entry) return null;
+            return { etag: entry.etag, json: async () => JSON.parse(entry.body) };
+        },
+        async put(key, body) {
+            const nextEtag = `etag-${++etagSeq}`;
+            r2Objects.set(key, { etag: nextEtag, body: typeof body === 'string' ? body : String(body) });
+            return { etag: nextEtag };
+        }
+    };
+
+    let fetchCount = 0;
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        fetchCount++;
+        const href = String(url);
+        if (href.startsWith('https://translate.googleapis.com/')) {
+            if (href.includes(encodeURIComponent('おはよう')) || href.includes('おはよう')) {
+                return Response.json([[['<t id="0">Good morning</t>\n<t id="1">Hello</t>']]]);
+            }
+            return Response.json([[['<t id="0">Good evening</t>\n<t id="1">Good night</t>']]]);
+        }
+        if (href === 'https://edge.microsoft.com/translate/auth') {
+            return new Response('hdr.payload.sig', { status: 200 });
+        }
+        if (href.startsWith('https://api-edge.cognitive.microsofttranslator.com/translate')) {
+            return Response.json([
+                { translations: [{ text: 'Good morning' }] },
+                { translations: [{ text: 'Hello' }] }
+            ]);
+        }
+        return new Response('err', { status: 500 });
+    });
+
+    const env = { TRANSCRIPT_STORAGE: r2 };
+    const headers = { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.88' };
+
+    // Chunk 0 (first 2 cues)
+    const res0 = await dualSubtitlesPost({
+        env,
+        request: new Request('https://voca.study/api/dual-subtitles', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ videoId: 'chunkvid001', sourceLang: 'ja', targetLang: 'en', chunkIndex: 0, chunkSize: 2 })
+        })
+    });
+    assert.equal(res0.status, 200);
+    const data0 = await res0.json();
+    assert.equal(data0.cached, false);
+    assert.equal(data0.totalSegments, 4);
+    assert.equal(data0.offset, 0);
+    assert.deepEqual(data0.segments.map(s => s.translation), ['Good morning', 'Hello']);
+
+    // Repeat chunk 0 -> instant R2 cache hit (no extra fetch!)
+    const fetchesAfterChunk0 = fetchCount;
+    const res0Hit = await dualSubtitlesPost({
+        env,
+        request: new Request('https://voca.study/api/dual-subtitles', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ videoId: 'chunkvid001', sourceLang: 'ja', targetLang: 'en', chunkIndex: 0, chunkSize: 2 })
+        })
+    });
+    assert.equal(res0Hit.status, 200);
+    const data0Hit = await res0Hit.json();
+    assert.equal(data0Hit.cached, true);
+    assert.equal(fetchCount, fetchesAfterChunk0);
+    assert.deepEqual(data0Hit.segments.map(s => s.translation), ['Good morning', 'Hello']);
+
+    // Chunk 1 (next 2 cues) -> merges with chunk 0 in R2!
+    const res1 = await dualSubtitlesPost({
+        env,
+        request: new Request('https://voca.study/api/dual-subtitles', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ videoId: 'chunkvid001', sourceLang: 'ja', targetLang: 'en', chunkIndex: 1, chunkSize: 2 })
+        })
+    });
+    assert.equal(res1.status, 200);
+    const data1 = await res1.json();
+    assert.equal(data1.cached, false);
+    assert.equal(data1.offset, 2);
+
+    // Verify full merged R2 object has all 4 translations
+    const savedRaw = JSON.parse(r2Objects.get('translations/chunkvid001/ja-en.json').body);
+    assert.equal(savedRaw.segments.length, 4);
+    assert.equal(savedRaw.segments[0].translation, 'Good morning');
+    assert.equal(savedRaw.segments[1].translation, 'Hello');
+    assert.ok(savedRaw.segments[2].translation);
+    assert.ok(savedRaw.segments[3].translation);
+
+    // Missing canonical transcript -> 404
+    const res404 = await dualSubtitlesPost({
+        env,
+        request: new Request('https://voca.study/api/dual-subtitles', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ videoId: 'missing0001', sourceLang: 'ja', targetLang: 'en', chunkIndex: 0, chunkSize: 2 })
+        })
+    });
+    assert.equal(res404.status, 404);
 });

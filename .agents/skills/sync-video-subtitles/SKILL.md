@@ -133,6 +133,24 @@ node scripts/verify_and_publish.js \
   --sync-native --publish
 ```
 
+### D. Fast Native-Caption Onboarding (`en` / `ko` / `zh` / `vi` with Clean Manual YouTube CC)
+For factual, educational, podcast, news, vlog, or comprehensible-input videos that already have clean **manual creator captions** on YouTube (no GPU `ultra_align.py` / `wordTimings` needed):
+
+```bash
+# 1. Extract manual YouTube caption track (+ any 1:1 aligned human target tracks)
+node scripts/fetch_native_subs.mjs --video-id="VIDEO_ID" --lang="ko" --targets="vi,en"
+
+# 2. Verify morphological tokens, cue sanity, dual translations (reusing human CC where 1:1 + Lingva/GTX), grade level, R2 gzip upload & D1 sync
+node scripts/verify_and_publish.js \
+  --video-id="VIDEO_ID" \
+  --lang="ko" \
+  --native-only \
+  --auto-translate \
+  --category="conversation" \
+  --publish
+```
+- **When to use contextual LLM (`contextual_translate.mjs`) instead of `--auto-translate`**: Mandatory for `anime_drama` series with lore/pronouns (e.g., *Frieren*, *Mushoku Tensei*) and curated `music` lyrics; optional/unnecessary for general talks, tutorials, news, and CI vlogs.
+
 ---
 
 ## 3. Dual-Subtitle Target Language Matrix

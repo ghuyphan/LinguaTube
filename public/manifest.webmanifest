@@ -9,9 +9,9 @@
     "utilities",
     "entertainment"
   ],
-  "description": "Learn Japanese, Chinese, Korean, and English from YouTube videos with interactive dual subtitles, real-time tokenization, and spaced repetition",
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
+  "description": "Learn Japanese, Chinese, Korean, English, and Vietnamese from YouTube videos with interactive dual subtitles, real-time tokenization, and spaced repetition",
+  "theme_color": "#141416",
+  "background_color": "#141416",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
