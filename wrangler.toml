@@ -32,7 +32,7 @@ bucket_name = "linguatube-transcripts"
 
 [vars]
 VIDEO_ELIGIBILITY = "true"
-VIDEO_ASSET_PURGE = "report"
+VIDEO_ASSET_PURGE = "enabled"
 TRANSCRIPT_GZIP_WRITES = "true"
 TRANSLATION_GZIP_WRITES = "true"
 TRANSCRIPT_COMPACT_WRITES = "true"
