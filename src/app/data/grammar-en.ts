@@ -1,17 +1,16 @@
 import { GrammarPattern } from "../models/grammar.model";
 
-// Data source: Nikola-Ver/English-grammar-tree (MIT License)
-// https://github.com/Nikola-Ver/English-grammar-tree
+// Base curriculum enriched & cleaned for Voca (original A1-C2 tree from Nikola-Ver/English-grammar-tree, MIT License)
 
 export const GRAMMAR_EN: GrammarPattern[] = [
   {
     "id": "en_a1_01",
     "language": "en",
     "pattern": "am / is / are",
-    "title": "am / is / are - forms of the verb to be",
-    "shortExplanation": "I am, he is, they are",
-    "longExplanation": "to be is the most important verb in the English language, an analogue of the \nThree forms: am - only with I; is - with he, she, it; are - with you, we, they.",
-    "formation": "I am, he is, they are",
+    "title": "am / is / are — Present forms of 'to be'",
+    "shortExplanation": "Present-tense forms of 'to be' linking a subject to a noun, adjective, or location.",
+    "longExplanation": "The verb 'to be' links a subject to a description, identity, or location.\n• am — used only with I (I am a student.)\n• is — used with he, she, it, and singular nouns (She is ready.)\n• are — used with you, we, they, and plural nouns (They are at home.)",
+    "formation": "Subject + am / is / are + Noun / Adjective / Place",
     "level": "CEFR A1",
     "examples": [
       {
@@ -32,10 +31,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_02",
     "language": "en",
     "pattern": "Negation",
-    "title": "Negation: am not / isn't / aren't",
-    "shortExplanation": "I'm not tired. He isn't here. They aren't ready.",
+    "title": "Negation with 'to be': am not / isn't / aren't",
+    "shortExplanation": "Negates 'to be' in the present tense by placing 'not' after am, is, or are.",
     "longExplanation": "Negation is constructed by adding not: am not, is not, are not.\nShort forms: isn't (= is not), aren't (= are not). Only am not is not reduced to amn't - an exception!",
-    "formation": "I'm not tired. He isn't here. They aren't ready.",
+    "formation": "Subject + am not / isn't (is not) / aren't (are not) + Complement",
     "level": "CEFR A1",
     "examples": [
       {
@@ -56,10 +55,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_03",
     "language": "en",
     "pattern": "to be",
-    "title": "Questions with to be: Am I? / Is she? / Are they?",
-    "shortExplanation": "Is she a teacher? Are you cold? Am I late?",
+    "title": "Questions with 'to be': Am I? / Is she? / Are they?",
+    "shortExplanation": "Forms yes/no and wh-questions with 'to be' by placing am, is, or are before the subject.",
     "longExplanation": "In questions, the verb to be is placed before the subject: She is → Is she?\nSpecial questions: question word + to be + subject: Where is he? What is this?\nShort answers: Yes, I am. / No, she isn't",
-    "formation": "Is she a teacher? Are you cold? Am I late?",
+    "formation": "(Wh-word +) Am / Is / Are + Subject + Complement?",
     "level": "CEFR A1",
     "examples": [
       {
@@ -81,9 +80,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Short answers",
     "title": "Short answers: Yes, I am. / No, she isn't.",
-    "shortExplanation": "Only full form - not allowed: \"Yes, I'm\"",
-    "longExplanation": "In short answers the pronoun + to be. You cannot shorten the form of the verb in an affirmative answer.\nAre you tired? — Yes, I am.✓    Yes, I'm. ✗",
-    "formation": "Only full form - not allowed: \"Yes, I'm\"",
+    "shortExplanation": "Concise answers to yes/no questions using a pronoun and auxiliary verb; affirmative short answers never contract.",
+    "longExplanation": "Short answers use Subject Pronoun + auxiliary verb instead of repeating the whole sentence.\nNever contract an affirmative short answer:\n✓ Yes, I am.   ✗ Yes, I'm.\nNegative short answers usually contract: No, she isn't. / No, they aren't.",
+    "formation": "Yes, + Pronoun + am/is/are  |  No, + Pronoun + 'm not / isn't / aren't",
     "level": "CEFR A1",
     "examples": [
       {
@@ -100,10 +99,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_05",
     "language": "en",
     "pattern": "Article a / an",
-    "title": "Article a / an - indefinite",
-    "shortExplanation": "a dog, an apple, an hour, a university",
+    "title": "Indefinite articles: a / an",
+    "shortExplanation": "Indefinite articles used before singular countable nouns when mentioning something non-specific or for the first time.",
     "longExplanation": "a and an are the indefinite article, placed before the first mentioned object in the singular.\nThe choice depends on the sound, not the letter:\n• a - before the consonant sound: a book, a car, a university [ju...]\n• an - before a vowel sound: an apple, an hour [aʊ...], an honest man",
-    "formation": "a dog, an apple, an hour, a university",
+    "formation": "a + consonant sound  |  an + vowel sound (a, e, i, o, u)",
     "level": "CEFR A1",
     "examples": [
       {
@@ -124,10 +123,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_06",
     "language": "en",
     "pattern": "Article the",
-    "title": "Article the - definite",
-    "shortExplanation": "the sun, the door, the book on the table",
+    "title": "Definite article: the",
+    "shortExplanation": "Definite article used when both speaker and listener know the exact person, thing, or group being referenced.",
     "longExplanation": "the is used when the speaker and listener know what they are talking about.\nWhen we put the:\n1. The subject has already been mentioned:I saw a cat. The cat was black.\n2. One of a kind: the sun, the moon, the earth\n3. It is clear from the context: Close the window, please.\n4. Superlative: the best, the biggest",
-    "formation": "the sun, the door, the book on the table",
+    "formation": "the + Singular / Plural / Uncountable Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -144,10 +143,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_07",
     "language": "en",
     "pattern": "Zero article",
-    "title": "Zero article - when the article is not needed",
-    "shortExplanation": "I like music. She plays tennis. He is from Russia.",
-    "longExplanation": "The article is not placed before:\n• Proper names: John, London, Russia\n• Languages and nationalities: English, \n• Sports and games: football, chess\n• Food/drinks in a general sense: I love coffee\n• Abstract concepts in general: Life is short. Love is blind.\n• Plural in the general sense: Dogs are friendly.",
-    "formation": "I like music. She plays tennis. He is from Russia.",
+    "title": "Zero article — when no article is needed",
+    "shortExplanation": "Omits 'a/an/the' before plural or uncountable nouns used in a general sense, meals, sports, languages, and most proper names.",
+    "longExplanation": "No article is used before:\n• Proper names and most countries: John, London, Japan\n• Languages and academic subjects: English, Vietnamese, biology\n• Sports and games: football, chess, tennis\n• Meals, food, and drinks in general: I like coffee. We had dinner.",
+    "formation": "Ø + Plural / Uncountable Noun (general meaning) / Proper Name",
     "level": "CEFR A1",
     "examples": [
       {
@@ -165,9 +164,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Simple",
     "title": "Present Simple - affirmative sentences",
-    "shortExplanation": "I work. He works. She goes. It runs.",
+    "shortExplanation": "Expresses habits, routines, permanent states, and general truths; adds -s/-es for he/she/it.",
     "longExplanation": "Present Simple is used for: habits and regular actions, facts and general truths, schedules.\nFormula: I/you/we/they + infinitive; he/she/it + infinitive+s/es\nRules for writing endings -s/-es:\n• Most verbs: + s → works, plays\n• Ending in -o, -ch, -sh, -s, -ss, -x: + es → goes, watches, washes\n• End with a consonant + -y: -y → ies → studies, tries",
-    "formation": "I work. He works. She goes. It runs.",
+    "formation": "I/You/We/They + Base Verb  |  He/She/It + Verb-s/-es",
     "level": "CEFR A1",
     "examples": [
       {
@@ -188,10 +187,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_09",
     "language": "en",
     "pattern": "Present Simple - negation",
-    "title": "Present Simple - negation: don't / doesn't",
-    "shortExplanation": "I don't like it. He doesn't like it. (not: he don't)",
+    "title": "Present Simple — negation: don't / doesn't",
+    "shortExplanation": "Negates Present Simple verbs with don't/doesn't followed by the base verb (without -s).",
     "longExplanation": "Negation is constructed using the auxiliary verb do/does + not:\n• I/you/we/they + don't + infinitive\n• he/she/it + doesn't + infinitive",
-    "formation": "I don't like it. He doesn't like it. (not: he don't)",
+    "formation": "I/You/We/They + don't + Base Verb  |  He/She/It + doesn't + Base Verb",
     "level": "CEFR A1",
     "examples": [
       {
@@ -212,10 +211,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_10",
     "language": "en",
     "pattern": "Present Simple - questions",
-    "title": "Present Simple - questions: Do you? /Does she?",
-    "shortExplanation": "Do you like pizza? Does he work here? Where do they live?",
+    "title": "Present Simple — questions: Do you? / Does she?",
+    "shortExplanation": "Forms Present Simple questions with Do/Does before the subject and the base verb after it.",
     "longExplanation": "Questions: Do/Does + subject + infinitive?\n• I/you/we/they: Do you...?\n• he/she/it: Does she...?\nSpecial questions: question word + do/does + subject + infinitive:\nWhere does she live? What do they do?",
-    "formation": "Do you like pizza? Does he work here? Where do they live?",
+    "formation": "(Wh-word +) Do / Does + Subject + Base Verb?",
     "level": "CEFR A1",
     "examples": [
       {
@@ -236,10 +235,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_11",
     "language": "en",
     "pattern": "Stative verbs",
-    "title": "Stative verbs - verbs not used in Continuous",
-    "shortExplanation": "I know, not: I am knowing. I love, not: I am loving.",
+    "title": "Stative verbs — verbs rarely used in Continuous tenses",
+    "shortExplanation": "Verbs of thought, feeling, possession, or sense (know, love, want, own) that normally take Simple rather than Continuous forms.",
     "longExplanation": "Some verbs describe a state rather than an action - they are not used in Continuous tenses.\nMain groups:\n• Opinions: know, believe, think, understand, remember, forget\n• Feelings: love, hate, like, want, need, prefer\n• Perception: see, hear, smell, taste, look\n• Being: be, exist, belong, contain, seem, appear",
-    "formation": "I know, not: I am knowing. I love, not: I am loving.",
+    "formation": "Subject + Stative Verb (Simple tense, not -ing)",
     "level": "CEFR A1",
     "examples": [
       {
@@ -257,9 +256,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Personal pronouns",
     "title": "Personal pronouns: I, you, he, she, it, we, they",
-    "shortExplanation": "You always need an explicit subject - you can't skip I",
-    "longExplanation": "Unlike \nIn \nObject forms (after a verb or preposition): me, you, him, her, it, us, them.",
-    "formation": "You always need an explicit subject - you can't skip I",
+    "shortExplanation": "Subject pronouns (I, you, he, she, it, we, they) and object pronouns (me, you, him, her, it, us, them); English clauses require an explicit subject.",
+    "longExplanation": "English sentences require an explicit subject pronoun—you cannot omit the subject even when it is obvious from context (say 'It is raining', not 'Is raining').\nSubject forms come before the verb: I, you, he, she, it, we, they.\nObject forms come after a verb or preposition: me, you, him, her, it, us, them.",
+    "formation": "Subject: I/you/he/she/it/we/they + Verb + Object: me/you/him/her/it/us/them",
     "level": "CEFR A1",
     "examples": [
       {
@@ -281,9 +280,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Possessive adjectives",
     "title": "Possessive adjectives: my, your, his, her, its, our, their",
-    "shortExplanation": "my book, her car, their house - do not change by number",
+    "shortExplanation": "Determiners placed before a noun to show ownership; they match the owner and do not change for plural nouns.",
     "longExplanation": "Possessive adjectives show ownership and go before the noun.\nImportant: its (without apostrophe) = ownership; it's (with an apostrophe) = it is.\nDo not change in gender and number: my friend / my friends - the same.",
-    "formation": "my book, her car, their house - do not change by number",
+    "formation": "my / your / his / her / its / our / their + Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -305,9 +304,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Plural of nouns",
     "title": "Plural of nouns",
-    "shortExplanation": "cats, boxes, knives, children, men, sheep",
+    "shortExplanation": "Forms plural nouns regularly with -s/-es/-ies/-ves, plus common irregular plurals (children, men, people, sheep).",
     "longExplanation": "Basic rule: add -s.\nSpecial cases:\n• -s, -ss, -sh, -ch, -x, -o: + es → boxes, watches, tomatoes\n• vowel + -y: + s → boys, days\n• consonant + -y: -y → ies → cities, babies\n• -f/-fe: → ves → knives, leaves, wives\nIrregular: child→children, man→men, woman→women, tooth→teeth, foot→feet, mouse→mice, person→people, fish→fish, sheep→sheep",
-    "formation": "cats, boxes, knives, children, men, sheep",
+    "formation": "Noun + -s / -es / -ies / -ves  |  Irregular (child → children)",
     "level": "CEFR A1",
     "examples": [
       {
@@ -324,10 +323,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_15",
     "language": "en",
     "pattern": "This / that / these / those",
-    "title": "This / that / these / those",
-    "shortExplanation": "this/these - nearby; that/those - far away",
+    "title": "Demonstratives: this / that / these / those",
+    "shortExplanation": "Demonstratives indicating proximity and number: this/these for nearby items, that/those for farther items.",
     "longExplanation": "this (this) - singular + next\nthese (these) - plural + nearby\nthat (that) - singular + far or already known\nthose (those) - plural + far\nAlso used about time: this week (this week), that year (that year).",
-    "formation": "this/these - nearby; that/those - far away",
+    "formation": "this / that + Singular Noun  |  these / those + Plural Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -348,10 +347,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_16",
     "language": "en",
     "pattern": "There is / there are",
-    "title": "There is / there are - existence",
-    "shortExplanation": "There is a park. There are five rooms.",
+    "title": "There is / there are — existence",
+    "shortExplanation": "Introduces the existence or presence of something ('there is' for singular/uncountable, 'there are' for plural).",
     "longExplanation": "The construction there is/are means “exists/exist”, “is”.\n• There is + singular noun. number\n• There are + plural noun. number\nNegation: There isn't / There aren't\nQuestion: Is there...? / Are there...?",
-    "formation": "There is a park. There are five rooms.",
+    "formation": "There is + Singular/Uncountable Noun  |  There are + Plural Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -369,9 +368,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Prepositions of place",
     "title": "Prepositions of place: in, on, at, under, next to, behind, between",
-    "shortExplanation": "in the box, on the table, at the station",
+    "shortExplanation": "Prepositions specifying where something is located: in (enclosed), on (surface), at (specific point), under, next to, behind, between.",
     "longExplanation": "Three main prepositions:\n• in = inside something: in the box, in the city, in bed\n• on = on the surface: on the table, on the wall, on the left\n• at = at a specific point: at the station, at home, at school\nOthers: under (under), next to/beside (near), behind (behind), in front of (in front), between (between), opposite (opposite)",
-    "formation": "in the box, on the table, at the station",
+    "formation": "in / on / at / under / next to / behind / between + Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -392,10 +391,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_18",
     "language": "en",
     "pattern": "Imperative",
-    "title": "Imperative",
-    "shortExplanation": "Open your books. Don't run. Please sit down.",
+    "title": "Imperative — commands and instructions",
+    "shortExplanation": "Gives commands, instructions, invitations, or warnings using the bare base verb (or 'Don't + Base Verb').",
     "longExplanation": "Imperative = base form of a verb without a subject.\nNegation: Don't + infinitive\nPlease makes the request politer (at the beginning or end).\nTo include the speaker: Let's + infinitive → Let's go! Let's eat!",
-    "formation": "Open your books. Don't run. Please sit down.",
+    "formation": "(Please) + Base Verb  |  Don't + Base Verb",
     "level": "CEFR A1",
     "examples": [
       {
@@ -416,10 +415,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_19",
     "language": "en",
     "pattern": "can / can't",
-    "title": "can / can't - skill and resolution",
-    "shortExplanation": "I can swim. She can't drive. Can I help you?",
-    "longExplanation": "can is a modal verb, expresses:\n1. Skill/Ability: I can play the guitar\n2. Opportunity: It can be dangerous\n3. Resolution (spoken): Can I use your phone?",
-    "formation": "I can swim. She can't drive. Can I help you?",
+    "title": "can / can't — ability, possibility, and permission",
+    "shortExplanation": "Modal verb expressing ability, general possibility, or informal permission/requests ('can' / 'can't').",
+    "longExplanation": "can is a modal verb followed directly by a bare infinitive (no 'to'). It expresses:\n1. Ability / Skill: I can play the guitar.\n2. Possibility: It can be dangerous.\n3. Informal permission / requests: Can I use your phone?\nNegative form: can't / cannot.",
+    "formation": "Subject + can / can't (cannot) + Base Verb  |  Can + Subject + Base Verb?",
     "level": "CEFR A1",
     "examples": [
       {
@@ -441,9 +440,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Question words",
     "title": "Question words: what, where, who, when, how, why, which, whose, how much/many",
-    "shortExplanation": "What is this? Where do you live? How old are you?",
+    "shortExplanation": "Interrogative words placed at the start of a question to ask for specific information.",
     "longExplanation": "Question words appear at the beginning of the question, followed by an auxiliary verb before the subject.\n• what = what/which\n• where = where/where\n• who = who (question without do: Who lives here?)\n• when = when\n• why = why\n• how = how; how much = how many (uncountable); how many = how many (count); how old = how old; how long = how long",
-    "formation": "What is this? Where do you live? How old are you?",
+    "formation": "What / Where / Who / When / Why / How (+ Noun/Adj) + Auxiliary + Subject + Verb?",
     "level": "CEFR A1",
     "examples": [
       {
@@ -464,10 +463,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a1_21",
     "language": "en",
     "pattern": "Quantitative numerals",
-    "title": "Quantitative numerals: 1–1000",
-    "shortExplanation": "one, two, three... twenty-one, a hundred, a thousand",
+    "title": "Cardinal numbers: 1–1,000",
+    "shortExplanation": "Cardinal numbers used for counting quantities from 1 to 1,000+.",
     "longExplanation": "Numerals 1–12: special words (one, two, three... twelve).\n13–19: + -teen (thirteen, fourteen... nineteen; exceptions: thirteen, fifteen, eighteen).\nTens: twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety.\nCompounds: 21 = twenty-one (via hyphen).\n100 = a/one hundred; 1000 = a/one thousand.\nAfter hundred/thousand - and (BrE): two hundred and fifty.",
-    "formation": "one, two, three... twenty-one, a hundred, a thousand",
+    "formation": "one, two, ..., twenty-one, one hundred, one thousand",
     "level": "CEFR A1",
     "examples": [
       {
@@ -485,9 +484,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Ordinal numbers",
     "title": "Ordinal numbers: first, second, third...",
-    "shortExplanation": "the first, the second, the third, the fourth... the twenty-first",
+    "shortExplanation": "Ordinal numbers indicating position, rank, or calendar dates, usually preceded by 'the'.",
     "longExplanation": "Ordinal numbers are formed by adding -th: fourth, fifth, sixth...\nExceptions: first (1st), second (2nd), third (3rd), fifth (5th), eighth (8th), ninth (9th), twelfth (12th).\nAlways used with the article the: the first day, the third floor.\nFractions: ½ = a half, ⅓ = a third, ¼ = a quarter.",
-    "formation": "the first, the second, the third, the fourth... the twenty-first",
+    "formation": "the + first / second / third / fourth / ... / twenty-first",
     "level": "CEFR A1",
     "examples": [
       {
@@ -505,9 +504,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Possessive case",
     "title": "Possessive case: 's and s'",
-    "shortExplanation": "John's car, my sister's friend, the children's toys, the teachers' room",
+    "shortExplanation": "Shows ownership or association by adding 's to singular/irregular plural nouns and ' to regular plurals ending in -s.",
     "longExplanation": "In English, belonging is expressed by an apostrophe + s:\n• Singular: Tom's book, the dog's tail\n• Plural with -s: apostrophe only: the teachers' room, my parents' house\n• Irregular plural: 's: the children's playground, men's clothes\n• Names ending with -s: James's / James' - both options are correct",
-    "formation": "John's car, my sister's friend, the children's toys, the teachers' room",
+    "formation": "Singular Noun + 's + Noun  |  Plural Noun-s + ' + Noun",
     "level": "CEFR A1",
     "examples": [
       {
@@ -525,9 +524,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Prepositions of movement",
     "title": "Prepositions of movement: to, into, out of, up, down, along, across, through",
-    "shortExplanation": "go to school, walk into the room, run across the street",
+    "shortExplanation": "Prepositions describing direction or path of motion: to, into, out of, up, down, along, across, through.",
     "longExplanation": "• to = direction to a point: go to work, walk to the park\n• into = movement inward: come into the room, jump into the pool\n• out of = movement outward: get out of the car, take out of the bag\n• up/down = up/down: climb up the hill, walk down the stairs\n• along = along: walk along the river\n• across = across/through: swim across the lake, walk across the road\n• through = through: drive through the tunnel",
-    "formation": "go to school, walk into the room, run across the street",
+    "formation": "Motion Verb + to / into / out of / across / through / along + Place",
     "level": "CEFR A1",
     "examples": [
       {
@@ -549,9 +548,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Simple - regular verbs",
     "title": "Past Simple - regular verbs: +ed",
-    "shortExplanation": "work→worked, play→played, stop→stopped, study→studied",
+    "shortExplanation": "Forms the Past Simple of regular verbs by adding -ed (-d, -ied, or doubled consonant + -ed) for completed past actions.",
     "longExplanation": "Past Simple - a completed action in the past with or without a specific tense.\nRules for writing the ending -ed:\n• Most verbs: + ed → worked, played\n• End in -e: + d → loved, used\n• Consonant + -y: -y → ied → studied, tried\n• One vowel + one consonant (short stressed syllable): double the consonant → stopped, planned",
-    "formation": "work→worked, play→played, stop→stopped, study→studied",
+    "formation": "Subject + Verb-ed (all persons)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -568,10 +567,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_02",
     "language": "en",
     "pattern": "Past Simple",
-    "title": "Past Simple - irregular verbs (table)",
-    "shortExplanation": "go→went, see→saw, have→had, come→came, buy→bought",
+    "title": "Past Simple — irregular verbs",
+    "shortExplanation": "High-frequency verbs with unpredictable Past Simple (V2) forms that must be memorized (go → went, see → saw).",
     "longExplanation": "About 200 irregular verbs need to be learned by heart. The most frequent 50 cover ~90% of uses.\nGroups by similarity of changes:\n• AAA (do not change): cut, put, hit, set, let\n• ABA (return to the beginning): run→ran→run, come→came→come\n• ABC (all different): go→went→gone, be→was/were→been",
-    "formation": "go→went, see→saw, have→had, come→came, buy→bought",
+    "formation": "Subject + Irregular V2 (e.g., went, saw, had, came, bought)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -592,10 +591,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_03",
     "language": "en",
     "pattern": "Past Simple - negation",
-    "title": "Past Simple - negation: didn't + infinitive",
-    "shortExplanation": "She didn't go (not: didn't go). I didn't see him.",
-    "longExplanation": "Negation: didn't (= did not) + infinitive for all persons.",
-    "formation": "She didn't go (not: didn't go). I didn't see him.",
+    "title": "Past Simple — negation: didn't + base verb",
+    "shortExplanation": "Negates Past Simple verbs using 'didn't' followed by the base infinitive (never V2).",
+    "longExplanation": "Form Past Simple negation with didn't (= did not) + base verb for all subjects.\nAlways return the main verb to its base form:\n✓ She didn't go.   ✗ She didn't went.",
+    "formation": "Subject + didn't (did not) + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -613,9 +612,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Simple - questions",
     "title": "Past Simple - questions: Did you? Where did she go?",
-    "shortExplanation": "Did they arrive? What did he say?",
+    "shortExplanation": "Forms Past Simple questions with 'Did' before the subject and the base verb after it.",
     "longExplanation": "Question: Did + subject + infinitive?\nSpecial questions: Where/When/What + did + subject + infinitive?",
-    "formation": "Did they arrive? What did he say?",
+    "formation": "(Wh-word +) Did + Subject + Base Verb?",
     "level": "CEFR A2",
     "examples": [
       {
@@ -637,9 +636,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "was / were",
     "title": "was / were - verb to be in the past",
-    "shortExplanation": "I/he/she/it was. You/we/they were.",
+    "shortExplanation": "Past-tense forms of 'to be': 'was' for I/he/she/it and singular nouns; 'were' for you/we/they and plural nouns.",
     "longExplanation": "Past tense of the verb to be:\n• was - with I, he, she, it\n• were - with you, we, they\nNegation: wasn't / weren't\nQuestion: Was she...? Were they...?",
-    "formation": "I/he/she/it was. You/we/they were.",
+    "formation": "I/He/She/It + was (wasn't)  |  You/We/They + were (weren't)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -661,9 +660,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "will",
     "title": "will - predictions and spontaneous decisions",
-    "shortExplanation": "I'll call you back. It will rain tomorrow. I'll have the pasta.",
+    "shortExplanation": "Modal verb for spontaneous decisions, promises, offers, and opinion-based predictions about the future.",
     "longExplanation": "will is used for:\n1. Spontaneous decisions (made at the time of speech): I'll help you with that.\n2. Predictions without a specific plan: I think it will rain.\n3. Promises: I won't tell anyone.\n4. Requests: Will you open the window?\nAbbreviation: 'll. Negation: won't (= will not).",
-    "formation": "I'll call you back. It will rain tomorrow. I'll have the pasta.",
+    "formation": "Subject + will ('ll) / won't + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -680,10 +679,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_07",
     "language": "en",
     "pattern": "going to",
-    "title": "going to - intentions and obvious predictions",
-    "shortExplanation": "I'm going to visit Paris. Look out - you're going to fall!",
+    "title": "be going to — plans and evidence-based predictions",
+    "shortExplanation": "Expresses prior plans, intentions, and predictions supported by clear present evidence.",
     "longExplanation": "going to is used for:\n1. Pre-made decisions and intentions: I'm going to start a diet next week.\n2. Predictions with visible signs: Look at those clouds - it's going to rain!\nForm: am/is/are + going to + infinitive",
-    "formation": "I'm going to visit Paris. Look out - you're going to fall!",
+    "formation": "Subject + am / is / are + going to + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -701,9 +700,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Continuous",
     "title": "Present Continuous: am/is/are + V-ing",
-    "shortExplanation": "She is reading now. They are playing outside.",
+    "shortExplanation": "Describes actions happening right now or temporary situations currently in progress.",
     "longExplanation": "Present Continuous is an action taking place right now or temporarily during this period.\nForm: am/is/are + verb + -ing\nRules for writing -ing:\n• Most: just + ing → working, playing\n• Ends with -e: remove -e + ing → making, coming\n• Short stressed syllable: double the last consonant → running, sitting",
-    "formation": "She is reading now. They are playing outside.",
+    "formation": "Subject + am / is / are + V-ing",
     "level": "CEFR A2",
     "examples": [
       {
@@ -721,9 +720,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Continuous for planned future",
     "title": "Present Continuous for planned future",
-    "shortExplanation": "I'm meeting Tom tomorrow. We're flying to Rome on Friday.",
+    "shortExplanation": "Uses Present Continuous with a future time expression for fixed personal arrangements and appointments.",
     "longExplanation": "Present Continuous is used for specific agreements in the future - when the time and place have already been determined.\nDifference:\n• I'm meeting Alice tomorrow - the meeting has been agreed (a specific plan)\n• I'll meet Alice tomorrow - intention or proposal",
-    "formation": "I'm meeting Tom tomorrow. We're flying to Rome on Friday.",
+    "formation": "Subject + am / is / are + V-ing + Future Time Expression",
     "level": "CEFR A2",
     "examples": [
       {
@@ -741,9 +740,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Simple vs Present Continuous",
     "title": "Present Simple vs Present Continuous - difference",
-    "shortExplanation": "I drink coffee (habit) vs I am drinking coffee (right now)",
+    "shortExplanation": "Contrasts Present Simple (habits, facts, schedules) with Present Continuous (actions happening now or temporarily).",
     "longExplanation": "Present Simple: habits, facts, schedules, general truths.\nPresent Continuous: something that is happening right now or temporarily.\nCompare:\n• She speaks French. - knows the language (always)\n• She is speaking French. - speaks right now",
-    "formation": "I drink coffee (habit) vs I am drinking coffee (right now)",
+    "formation": "Present Simple (habit/fact) vs. am/is/are + V-ing (in progress now)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -761,9 +760,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "should / shouldn't",
     "title": "should / shouldn't - advice and recommendation",
-    "shortExplanation": "You should see a doctor. You shouldn't eat so much.",
+    "shortExplanation": "Modal verb for giving advice, recommendations, or expressing what is sensible or right.",
     "longExplanation": "should expresses mild advice or personal opinion. Weaker than must.\nAfter should - infinitive without to.\nAlso used for criticism or regret: You should have called (should have called).",
-    "formation": "You should see a doctor. You shouldn't eat so much.",
+    "formation": "Subject + should / shouldn't + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -781,9 +780,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "must / mustn't",
     "title": "must / mustn't - obligation and strict prohibition",
-    "shortExplanation": "You must wear a seatbelt. You mustn't smoke here.",
+    "shortExplanation": "Expresses strong obligation or necessity ('must') and strict prohibition ('mustn't' = not allowed).",
     "longExplanation": "must - a strong obligation (often internal) or a categorical requirement.\nmustn't - a strict prohibition (absolutely impossible!).\n• mustn't = prohibited\n• don't have to = not required, but possible",
-    "formation": "You must wear a seatbelt. You mustn't smoke here.",
+    "formation": "Subject + must / mustn't + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -800,10 +799,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_13",
     "language": "en",
     "pattern": "have to",
-    "title": "have to - external necessity",
-    "shortExplanation": "I have to work late. She doesn't have to come.",
+    "title": "have to — obligation and lack of necessity",
+    "shortExplanation": "Expresses external obligation or necessity ('have to'), and lack of necessity in the negative ('don't have to').",
     "longExplanation": "have to - a necessity due to external rules, circumstances or other people's requirements.\nDifference from must:\n• must - internal necessity: I must call her (I myself consider it necessary)\n• have to - external: I have to wear a uniform (rule)\ndon't have to=optional (not necessary, but allowed).",
-    "formation": "I have to work late. She doesn't have to come.",
+    "formation": "Subject + have / has / had to + Base Verb  |  don't / doesn't have to + Base Verb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -820,10 +819,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_14",
     "language": "en",
     "pattern": "could",
-    "title": "could - past skill and polite requests",
-    "shortExplanation": "She could swim when she was 5. Could you help me?",
+    "title": "could — past ability, polite requests, and possibility",
+    "shortExplanation": "Expresses past general ability, polite requests, or tentative possibilities.",
     "longExplanation": "could is the past tense of can. Two main meanings:\n1. Skill in the past: I could read at 4 years old.\n2. Polite requests (more polite than can): Could you pass the salt, please?\nAlso for present possibility: It could be true.",
-    "formation": "She could swim when she was 5. Could you help me?",
+    "formation": "Subject + could / couldn't + Base Verb  |  Could + Subject + Base Verb?",
     "level": "CEFR A2",
     "examples": [
       {
@@ -840,10 +839,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_15",
     "language": "en",
     "pattern": "Comparative degree of adjectives",
-    "title": "Comparative degree of adjectives",
-    "shortExplanation": "bigger, more interesting, better, worse",
+    "title": "Comparative adjectives",
+    "shortExplanation": "Compares two items using -er for short adjectives, 'more + adjective' for longer ones, and irregular forms (better, worse).",
     "longExplanation": "Monosyllabic and disyllabic in -y: + er (fast→faster, happy→happier).\nPolysyllabic: more + adjective.\nWriting rules: -e → + r (nice→nicer); short stressed syllable: double (big→bigger); -y → ier (heavy→heavier).\nIrregular: good→better, bad→worse, far→further/farther, much/many→more\nAfter the comparative - than: She is taller than her sister.",
-    "formation": "bigger, more interesting, better, worse",
+    "formation": "A + Verb + Adj-er / more + Adj + than + B",
     "level": "CEFR A2",
     "examples": [
       {
@@ -861,9 +860,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Superlative adjectives",
     "title": "Superlative adjectives",
-    "shortExplanation": "the biggest, the most beautiful, the best",
+    "shortExplanation": "Identifies the highest degree within a group using 'the + Adj-est' or 'the most + Adj' (plus irregulars: the best, the worst).",
     "longExplanation": "Monosyllabic: the + -est. Polysyllabic: the most.\nThe writing rules are the same as for the comparative degree.\nIrregular: good→the best, bad→the worst, far→the furthest, much/many→the most",
-    "formation": "the biggest, the most beautiful, the best",
+    "formation": "the + Adj-est / the most + Adj (+ in / of + Group)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -880,10 +879,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_17",
     "language": "en",
     "pattern": "some / any",
-    "title": "some / any - indefinite amount",
-    "shortExplanation": "I have some money. Do you have any? I don't have any.",
+    "title": "some / any — unspecified quantities",
+    "shortExplanation": "Quantifiers for unspecified amounts: 'some' mainly in affirmatives and polite offers; 'any' mainly in negatives and questions.",
     "longExplanation": "some - in affirmative sentences and in offers/requests.\nany - in questions and negations.\nException: some in questions when we expect an affirmative answer or offer something: Would you like some tea? Can I have some water?",
-    "formation": "I have some money. Do you have any? I don't have any.",
+    "formation": "some / any + Plural Countable or Uncountable Noun",
     "level": "CEFR A2",
     "examples": [
       {
@@ -905,9 +904,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "much / many / a lot of / a few / a little",
     "title": "much / many / a lot of / a few / a little",
-    "shortExplanation": "much water (uncountable), many people (countable), a lot of - everywhere",
+    "shortExplanation": "Quantifiers chosen by countability: much/a little (uncountable), many/a few (countable), a lot of (both).",
     "longExplanation": "much - with uncountables (much water, much time, much money).\nmany - with countables (many people, many books, many times).\na lot of / lots of - with both, conversational style.\na few - a little (countable, neutral/positive).\nfew - few, almost none (countable, negative).\na little - a little (uncountable, neutral).\nlittle - little, almost none (uncountable, negative).",
-    "formation": "much water (uncountable), many people (countable), a lot of - everywhere",
+    "formation": "much / a little + Uncountable  |  many / a few + Countable  |  a lot of + Both",
     "level": "CEFR A2",
     "examples": [
       {
@@ -929,9 +928,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Countable and uncountable nouns",
     "title": "Countable and uncountable nouns",
-    "shortExplanation": "water, information, advice - not allowed: a water, two advices",
-    "longExplanation": "Countable: you can count, there are plural. number: a book, two books.\nUncountable: cannot be counted directly - no plural. numbers, no indefinite article.\nTypical uncountables: water, milk, bread, rice, money, information, advice, news, weather, luggage, furniture, hair, music, work\nTo indicate portions: a glass of water, a piece of advice, a loaf of bread, a bag of rice",
-    "formation": "water, information, advice - not allowed: a water, two advices",
+    "shortExplanation": "Distinguishes countable nouns (take a/an and plural -s) from uncountable nouns (water, advice, information — singular verb, no a/an).",
+    "longExplanation": "Countable nouns can be counted individually and have singular and plural forms (a book, two books).\nUncountable nouns cannot be counted directly—they have no plural form and do not take 'a/an' (water, information, advice, furniture, luggage).\nUse containers or units to count them: a piece of advice, two glasses of water.",
+    "formation": "Countable: a/two + Noun(-s)  |  Uncountable: some/much + Singular Noun",
     "level": "CEFR A2",
     "examples": [
       {
@@ -949,9 +948,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Prepositions in / on / at for time",
     "title": "Prepositions in / on / at for time",
-    "shortExplanation": "in March, in 2024, in winter; on Monday, on June 5; at 3pm, at night",
+    "shortExplanation": "Time prepositions: 'at' for clock times/night, 'on' for days and dates, 'in' for months, years, seasons, and parts of the day.",
     "longExplanation": "at → exact time: at 6 o'clock, at noon, at midnight, at night, at the weekend (BrE)\non → days and dates: on Monday, on 5 March, on my birthday, on New Year's Day\nin → periods: in July, in 2023, in the morning/afternoon/evening, in summer, in the 21st century\nWithout preposition: this/last/next + time: this morning, last week, next year",
-    "formation": "in March, in 2024, in winter; on Monday, on June 5; at 3pm, at night",
+    "formation": "at + Time  |  on + Day/Date  |  in + Month/Year/Season",
     "level": "CEFR A2",
     "examples": [
       {
@@ -972,10 +971,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_21",
     "language": "en",
     "pattern": "for / since / ago",
-    "title": "for / since / ago - duration and beginning",
-    "shortExplanation": "for three years, since 2020, three years ago",
+    "title": "for / since / ago — duration, starting point, and past distance",
+    "shortExplanation": "Time markers: 'for' + duration, 'since' + starting point, 'ago' + time elapsed before now (used with Past Simple).",
     "longExplanation": "for - duration (how long): for two hours, for a week, for years. Used with different tenses.\nsince - initial moment (since): since Monday, since 2019, since I was a child. Used with the Present Perfect.\nago - time ago from now: three days ago, a month ago. Only with Past Simple.",
-    "formation": "for three years, since 2020, three years ago",
+    "formation": "for + Period  |  since + Starting Point  |  Period + ago",
     "level": "CEFR A2",
     "examples": [
       {
@@ -996,10 +995,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_22",
     "language": "en",
     "pattern": "Tail questions",
-    "title": "Tail questions: ...isn't it? / ...do you? / ...haven't they?",
-    "shortExplanation": "It's cold, isn't it? You like jazz, don't you?",
-    "longExplanation": "Tag questions are used to confirm or clarify.\nRule: affirmative sentence → negative tag, and vice versa.\nAuxiliary verb in the tail = tense of the main sentence.\nIntonation: ↘ (falling) = confirmation; ↗ (rising) = real question.",
-    "formation": "It's cold, isn't it? You like jazz, don't you?",
+    "title": "Tag questions: ...isn't it? / ...don't you? / ...haven't they?",
+    "shortExplanation": "Short auxiliary question tags added to the end of a statement to confirm information or invite agreement.",
+    "longExplanation": "Tag questions confirm information or invite agreement.\nRule: an affirmative statement takes a negative tag, and a negative statement takes an affirmative tag.\nThe auxiliary in the tag matches the tense and subject of the main clause (e.g., You like jazz, don't you? / It's cold, isn't it?).\nFalling intonation expects agreement; rising intonation asks a real question.",
+    "formation": "Positive Statement, + Negative Auxiliary + Pronoun?  |  Negative Statement, + Positive Auxiliary + Pronoun?",
     "level": "CEFR A2",
     "examples": [
       {
@@ -1020,10 +1019,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_a2_23",
     "language": "en",
     "pattern": "have got",
-    "title": "have got - possession (British version)",
-    "shortExplanation": "I've got a car. Have you got a pen? She hasn't got time.",
+    "title": "have got — possession (mainly British English)",
+    "shortExplanation": "Conversational (especially British English) equivalent of 'have' for possession, relationships, and features.",
     "longExplanation": "have got is a colloquial British form of possession. Value = have.\n• Affirmation: I have got / I've got a laptop.\n• Denial: I haven't got / I don't have\n• Question: Have you got...? / Do you have...?",
-    "formation": "I've got a car. Have you got a pen? She hasn't got time.",
+    "formation": "Subject + have / has ('ve / 's) + got + Noun",
     "level": "CEFR A2",
     "examples": [
       {
@@ -1045,9 +1044,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Adverbs of manner",
     "title": "Adverbs of manner: quickly, carefully, well, hard, fast",
-    "shortExplanation": "She sings beautifully. He works hard. She drives fast.",
+    "shortExplanation": "Describes how an action is performed; usually formed with Adjective + -ly, plus irregulars (well, fast, hard).",
     "longExplanation": "Most adverbs are formed from adjectives + -ly: quick → quickly, careful → carefully, slow → slowly.\nSpecial cases:\n• good → well (not goodly)\n• fast → fast (not fastly)\n• hard → hard (not hardly - this is another word: “barely”)\n• late → late (not lately - this is “lately”)\nPlace: usually after the verb/object: She speaks English well.",
-    "formation": "She sings beautifully. He works hard. She drives fast.",
+    "formation": "Subject + Verb (+ Object) + Adverb (-ly / well / fast / hard)",
     "level": "CEFR A2",
     "examples": [
       {
@@ -1069,9 +1068,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Adverbs of frequency and their place in a sentence",
     "title": "Adverbs of frequency and their place in a sentence",
-    "shortExplanation": "always, usually, often, sometimes, rarely, never - before the main verb",
+    "shortExplanation": "Adverbs showing how often something occurs (always, usually, often, sometimes, rarely, never): placed before main verbs and after 'to be'.",
     "longExplanation": "Adverbs of frequency: always, usually, often, sometimes, occasionally, rarely, rarely, never.\nPlace in a sentence:\n• Before the main verb: She always drinks tea.\n• After the verb to be: He is always late.\n• After the auxiliary verb: She has never been to Italy.\nAlso: every day/week, once a week, twice a month - at the end of the sentence.",
-    "formation": "always, usually, often, sometimes, rarely, never - before the main verb",
+    "formation": "Subject + Frequency Adverb + Main Verb  |  Subject + be + Frequency Adverb",
     "level": "CEFR A2",
     "examples": [
       {
@@ -1093,9 +1092,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Order of adjectives before nouns",
     "title": "Order of adjectives before nouns",
-    "shortExplanation": "a lovely small old red Italian leather bag",
+    "shortExplanation": "Standard sequence when stacking multiple adjectives before a noun: Opinion → Size → Age → Shape → Color → Origin → Material.",
     "longExplanation": "When several adjectives appear before a noun, a strict order is observed: Opinion → Size → Age → Shape → Color → Origin → Material → Purpose\n(Opinion → Size → Age → Shape → Color → Origin → Material → Purpose)\nExample: a small beautiful old square brown French wooden writing desk",
-    "formation": "a lovely small old red Italian leather bag",
+    "formation": "Opinion + Size + Age + Shape + Color + Origin + Material + Noun",
     "level": "CEFR A2",
     "examples": [
       {
@@ -1113,9 +1112,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Perfect",
     "title": "Present Perfect - form and meaning",
-    "shortExplanation": "I have seen it. She has gone. They have arrived.",
+    "shortExplanation": "Connects past actions to the present: life experiences, recent news, or past events with present results.",
     "longExplanation": "Present Perfect = have/has + V3 (third form of the verb).\nThree main meanings:\n1. Life Experience (no time specified): I have visited Tokyo.\n2. Result in the present: I have lost my keys. (there are no keys now)\n3. Unfinished action, ongoing now: She has lived here for 5 years.\nV3 regular verbs = Past Simple (worked, played). Incorrect ones need to be known separately.",
-    "formation": "I have seen it. She has gone. They have arrived.",
+    "formation": "Subject + have / has ('ve / 's) + Past Participle (V3)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1137,9 +1136,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "ever / never / already / yet / just",
     "title": "ever / never / already / yet / just - Present Perfect markers",
-    "shortExplanation": "Have you ever...? I've never... I've already... Not yet. I've just...",
+    "shortExplanation": "Core Present Perfect time adverbs marking life experience (ever/never), earlier-than-expected completion (already), recency (just), or expectation (yet).",
     "longExplanation": "ever - someday (in questions about experience). Location: in front of V3.\nnever - never (negative value). Location: in front of V3.\nalready - already (earlier than expected). Place: before V3 or at the end.\nyet - already/yet. In questions (Have you finished yet?) and negations (I haven't finished yet). Place: end of sentence.\njust - just now. Location: in front of V3.",
-    "formation": "Have you ever...? I've never... I've already... Not yet. I've just...",
+    "formation": "have/has + ever / never / already / just + V3  |  haven't/hasn't + V3 + ... + yet",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1161,9 +1160,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Perfect vs Past Simple",
     "title": "Present Perfect vs Past Simple - the key difference",
-    "shortExplanation": "I've been to Paris (experience) vs I went to Paris in 2019 (specific time)",
+    "shortExplanation": "Contrasts Present Perfect (unspecified time / present relevance) with Past Simple (finished past time like yesterday or in 2019).",
     "longExplanation": "This is one of the most important differences in English grammar.\nPresent Perfect - connection with the present, time is NOT indicated:\nI've lost my wallet. (no wallet now - this is important)\nPast Simple - completed past, time is indicated or implied:\nI lost my wallet yesterday. (yesterday is a specific time)",
-    "formation": "I've been to Paris (experience) vs I went to Paris in 2019 (specific time)",
+    "formation": "Present Perfect (experience / open time) vs. Past Simple (specific finished time)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1181,9 +1180,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Perfect with for and since",
     "title": "Present Perfect with for and since",
-    "shortExplanation": "I've lived here for 5 years / since 2019.",
+    "shortExplanation": "Describes states or situations that began in the past and still continue now using 'for' (duration) or 'since' (start point).",
     "longExplanation": "for - duration: for two days, for a year, for a long time, for ages\nsince - starting point: since Monday, since I was a child, since 2015\nThe question “How long?” — How long + Present Perfect: How long have you known her?",
-    "formation": "I've lived here for 5 years / since 2019.",
+    "formation": "Subject + have / has + V3 + ... + for + Duration / since + Point in Time",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1201,9 +1200,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Present Perfect Continuous",
     "title": "Present Perfect Continuous: have been + V-ing",
-    "shortExplanation": "I have been waiting for an hour. She has been studying all day.",
+    "shortExplanation": "Emphasizes the ongoing duration or visible recent effort of an activity that started in the past and continues into the present.",
     "longExplanation": "Present Perfect Continuous = have/has been + V-ing\nEmphasis on duration or incompleteness of action. Answers the question “How long?”\nOften explains the visible result in the present: You look tired - have you been running?\nDifference with Present Perfect Simple:\n• I've read 50 pages. - result, completeness\n• I've been reading all evening. - emphasis on the process",
-    "formation": "I have been waiting for an hour. She has been studying all day.",
+    "formation": "Subject + have / has + been + V-ing",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1221,9 +1220,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Continuous",
     "title": "Past Continuous: was/were + V-ing",
-    "shortExplanation": "I was reading at 8pm. They were talking all evening.",
+    "shortExplanation": "Describes an action that was in progress at a specific moment in the past or formed the background to another event.",
     "longExplanation": "Past Continuous = was/were + V-ing\nValues:\n1. Action in process at a specific moment in the past: At 9pm I was having dinner.\n2. Background activity interrupted by another: I was walking when it started to rain.\n3. Parallel actions: While she was cooking, he was watching TV.",
-    "formation": "I was reading at 8pm. They were talking all evening.",
+    "formation": "Subject + was / were + V-ing",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1241,9 +1240,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Simple vs Past Continuous",
     "title": "Past Simple vs Past Continuous - background and event",
-    "shortExplanation": "While I was cooking, he called. I was walking when it started to rain.",
+    "shortExplanation": "Pairs Past Continuous for an ongoing background activity with Past Simple for a shorter interrupting event.",
     "longExplanation": "Typical design: long background action (Past Continuous) + short event (Past Simple).\nUnions:\n• when - used with the Past Simple for the event: She was sleeping when the alarm went off.\n• while/as - used with Past Continuous for background: While I was watching TV, the power went out.",
-    "formation": "While I was cooking, he called. I was walking when it started to rain.",
+    "formation": "While + Subject + was/were + V-ing, Subject + Past Simple",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1260,10 +1259,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_08",
     "language": "en",
     "pattern": "Type 0",
-    "title": "Type 0: If + Present, Present - facts and laws",
-    "shortExplanation": "If you heat water to 100°C, it boils.",
+    "title": "Zero Conditional: If + Present Simple, Present Simple",
+    "shortExplanation": "Zero Conditional expressing scientific laws, general truths, and automatic cause-and-effect results.",
     "longExplanation": "Type zero - for scientific facts, laws of nature, general truths. Both actions always happen together.\nForm: If + Present Simple, Present Simple\nInstead of if you can use when: When you mix red and blue, you get purple.",
-    "formation": "If you heat water to 100°C, it boils.",
+    "formation": "If / When + Present Simple, Present Simple",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1280,10 +1279,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_09",
     "language": "en",
     "pattern": "1st type",
-    "title": "1st type: If + Present Simple, will - real future",
-    "shortExplanation": "If it rains tomorrow, I'll stay home.",
+    "title": "First Conditional: If + Present Simple, will + Base Verb",
+    "shortExplanation": "First Conditional expressing real, likely future situations and their probable consequences.",
     "longExplanation": "A real, probable situation in the future.\nForm: If + Present Simple, will + infinitive\nInstead of will in the main part you can: can, may, might, should.\nParts can be changed: I'll stay home if it rains. (without comma)",
-    "formation": "If it rains tomorrow, I'll stay home.",
+    "formation": "If + Present Simple, Subject + will / can / may + Base Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1300,10 +1299,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_10",
     "language": "en",
     "pattern": "Type 2",
-    "title": "Type 2: If + Past Simple, would - unreal present",
-    "shortExplanation": "If I had a car, I would drive to work. If I were you...",
+    "title": "Second Conditional: If + Past Simple, would + Base Verb",
+    "shortExplanation": "Second Conditional expressing hypothetical, imaginary, or unlikely situations in the present or future.",
     "longExplanation": "An unreal or unlikely situation in the present or future.\nForm: If + Past Simple, would + infinitive",
-    "formation": "If I had a car, I would drive to work. If I were you...",
+    "formation": "If + Past Simple (or were), Subject + would / could / might + Base Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1320,10 +1319,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_11",
     "language": "en",
     "pattern": "Type 1 vs Type 2",
-    "title": "Type 1 vs Type 2: real vs unlikely",
-    "shortExplanation": "If I win (1st, really) vs If I won (2nd, unlikely)",
-    "longExplanation": "The choice of type reflectsyour confidencein the reality of the situation.\n• If I see her (1st type) - I expect to see her\n• If I saw her (2nd type) - unlikely or I’m just fantasizing\nThis is not a difference in grammar, but a difference in the attitude of the speaker.",
-    "formation": "If I win (1st, really) vs If I won (2nd, unlikely)",
+    "title": "First vs. Second Conditional — real vs. hypothetical",
+    "shortExplanation": "Contrasts First Conditional (speaker views the condition as realistic) with Second Conditional (speaker views it as hypothetical or unlikely).",
+    "longExplanation": "The choice between 1st and 2nd conditional reflects how likely the speaker thinks the situation is.\n• If I see her tomorrow, I'll tell her. (1st — realistic expectation)\n• If I saw her tomorrow, I would tell her. (2nd — unlikely or purely hypothetical)",
+    "formation": "1st (real): If + Present, will + V  vs.  2nd (hypothetical): If + Past, would + V",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1341,9 +1340,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Passive Voice - Present Simple",
     "title": "Passive Voice - Present Simple: is/are + V3",
-    "shortExplanation": "Coffee is grown in Brazil. The car is made in Germany.",
+    "shortExplanation": "Present Simple Passive focusing on the recipient of a routine or general action rather than the agent.",
     "longExplanation": "Passive voice is used when:\n• The action itself is important, not the person who performs it\n• Performer unknown or obvious\nForm Present Simple Passive: am/is/are + V3\nThe performer (if needed) is added with by: The window was broken by the ball.",
-    "formation": "Coffee is grown in Brazil. The car is made in Germany.",
+    "formation": "Subject + am / is / are + Past Participle (V3) (+ by + Agent)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1361,9 +1360,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Passive Voice - Past Simple",
     "title": "Passive Voice - Past Simple: was/were + V3",
-    "shortExplanation": "The bridge was built in 1890. They were arrested.",
-    "longExplanation": "Past Simple Passive: was/were + V3\n• was - units. number\n• were - plural. number\nActive → Passive: Someone stole my car. → My car was stolen.",
-    "formation": "The bridge was built in 1890. They were arrested.",
+    "shortExplanation": "Past Simple Passive describing a completed past action when the receiver matters more than who performed it.",
+    "longExplanation": "Past Simple Passive: Subject + was / were + Past Participle (V3).\n• was — with singular subjects (I, he, she, it, singular nouns)\n• were — with plural subjects (you, we, they, plural nouns)\nActive → Passive: Someone stole my car. → My car was stolen.",
+    "formation": "Subject + was / were + Past Participle (V3) (+ by + Agent)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1381,9 +1380,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Passive Voice - Present Perfect",
     "title": "Passive Voice - Present Perfect: has/have been + V3",
-    "shortExplanation": "The car has been repaired. All invitations have been sent.",
+    "shortExplanation": "Present Perfect Passive describing a past action whose passive result still matters in the present.",
     "longExplanation": "Present Perfect Passive: has/have been + V3\nUsed when the result in the present is important, and not when exactly it happened.",
-    "formation": "The car has been repaired. All invitations have been sent.",
+    "formation": "Subject + have / has + been + Past Participle (V3)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1400,10 +1399,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_15",
     "language": "en",
     "pattern": "Reported Speech",
-    "title": "Reported Speech - time shift",
-    "shortExplanation": "\"I'm tired.\" → He said he was tired.",
+    "title": "Reported Speech — tense backshift",
+    "shortExplanation": "Reports what someone said by shifting tenses back one step when the reporting verb is in the past.",
     "longExplanation": "When translated into indirect speech, the tenses are “shifted” back:\n• Present Simple → Past Simple: \"I work\" → he said he worked\n• Past Simple → Past Perfect: \"I went\" → she said she had gone\n• Present Perfect → Past Perfect: \"I've seen\" → he said he had seen\n• will → would; can → could; is → was; am going → was going",
-    "formation": "\"I'm tired.\" → He said he was tired.",
+    "formation": "Subject + said / told + Object + (that) + Backshifted Clause",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1421,9 +1420,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Reported questions",
     "title": "Reported questions - indirect questions",
-    "shortExplanation": "\"Where do you live?\" → She asked where I lived.",
+    "shortExplanation": "Reports questions using statement word order (subject before verb) without auxiliary do/does/did.",
     "longExplanation": "In indirect questions:\n1. No inversion (word order as in the statement)\n2. No auxiliary do/did\n3. General questions (Yes/No) → if/whether + subject + verb",
-    "formation": "\"Where do you live?\" → She asked where I lived.",
+    "formation": "Subject + asked (+ Object) + if / whether / Wh-word + Subject + Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1440,10 +1439,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_17",
     "language": "en",
     "pattern": "say vs tell in indirect speech",
-    "title": "say vs tell in indirect speech",
-    "shortExplanation": "He said that... / He told me that... - after tell you need a face!",
-    "longExplanation": "say - without the required addition: She said she was tired.\ntell - ALWAYS with an addition (to whom it is told): She told me she was tired.\n❌ He told that he was late. ✓ He said that he was late.",
-    "formation": "He said that... / He told me that... - after tell you need a face!",
+    "title": "say vs. tell in reported speech",
+    "shortExplanation": "Distinguishes 'say' (no direct listener required) from 'tell' (always requires a listener object immediately after it).",
+    "longExplanation": "'say' does not take a direct person object: She said (that) she was tired. (Use 'to' if naming the listener: She said to me...)\n'tell' ALWAYS requires a person object right after it: She told me (that) she was tired.\n✗ He told that he was late.   ✓ He said that he was late. / He told me that he was late.",
+    "formation": "say + (that) + Clause  |  tell + Person + (that) + Clause",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1461,9 +1460,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Verbs + gerund (V-ing)",
     "title": "Verbs + gerund (V-ing)",
-    "shortExplanation": "I enjoy reading. She finished writing. He avoided making mistakes.",
+    "shortExplanation": "Verbs like enjoy, finish, avoid, mind, suggest, and keep that must be followed by a gerund (V-ing).",
     "longExplanation": "These verbs require a gerund (V-ing) after them:\nenjoy, finish, avoid, mind, suggest, keep, consider, deny, imagine, miss, practice, risk, admit, delay, dislike, fancy, give up, involve, put off, recommend, resist\nMemorization trick: if you can replace it with “process”, it’s most likely a gerund.",
-    "formation": "I enjoy reading. She finished writing. He avoided making mistakes.",
+    "formation": "Subject + enjoy / finish / avoid / mind / suggest + V-ing",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1485,9 +1484,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Verbs + infinitive (to + V)",
     "title": "Verbs + infinitive (to + V)",
-    "shortExplanation": "I want to go. She decided to stay. He managed to finish.",
+    "shortExplanation": "Verbs like want, decide, hope, plan, promise, and manage that are followed by 'to + Base Verb'.",
     "longExplanation": "These verbs require an infinitive with to:\nwant, decide, hope, plan, manage, agree, promise, refuse, fail, expect, offer, learn, need, afford, arrange, attempt, choose, claim, demand, deserve, help, pretend, tend, threaten",
-    "formation": "I want to go. She decided to stay. He managed to finish.",
+    "formation": "Subject + decide / hope / plan / manage / promise + to + Base Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1509,9 +1508,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Verbs with both (like, love, hate, start, begin)",
     "title": "Verbs with both (like, love, hate, start, begin)",
-    "shortExplanation": "I like reading = I like to read - slight difference",
+    "shortExplanation": "Verbs such as like, love, hate, start, begin, and continue that accept either V-ing or to-infinitive with little change in meaning.",
     "longExplanation": "After like/love/hate/prefer both options are possible:\n• V-ing - we talk about the action as a whole: I love cooking. (I generally like to cook)\n• to-inf - we are talking about a specific case: I'd like to cook tonight.\nAfter start/begin/continue/cease there is practically no difference.",
-    "formation": "I like reading = I like to read - slight difference",
+    "formation": "Subject + like / love / hate / start / begin + V-ing / to + Base Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1528,10 +1527,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_21",
     "language": "en",
     "pattern": "used to",
-    "title": "used to - past habits and states",
-    "shortExplanation": "I used to play football. She used to have long hair.",
-    "longExplanation": "used to - regular actions or conditions in the past that have already stopped.\nForm: used to + infinitive\nDenial: didn't use to\nQuestion: Did you use to...?\nDifference from be used to: I am used to waking up early = I'm used to it (now).",
-    "formation": "I used to play football. She used to have long hair.",
+    "title": "used to — past habits and states",
+    "shortExplanation": "Describes past habits, routines, or states that were true in the past but are no longer true today.",
+    "longExplanation": "used to + Base Verb describes a repeated past habit or long-term past state that is no longer true.\n• Affirmative: I used to live in Paris.\n• Negation: I didn't use to like coffee.\n• Question: Did you use to play football?\nDo not confuse with 'be/get used to + V-ing/Noun' (being accustomed to something).",
+    "formation": "Subject + used to + Base Verb  |  didn't use to + Base Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1549,9 +1548,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Relative clauses",
     "title": "Relative clauses: who, which, that, where, whose",
-    "shortExplanation": "The man who called. The book that I read. The place where we met.",
+    "shortExplanation": "Adds identifying or extra information about a noun using relative pronouns: who (people), which (things), that (both), where (places), whose (possession).",
     "longExplanation": "who - for people: The woman who called is my sister.\nwhich - for objects and animals: The book which I borrowed was great.\nthat - for people and objects (in defining clauses): The car that he bought is new.\nwhere - for places: The café where we met is closed.\nwhose - accessory: The girl whose bag was stolen...\nIn colloquial speech, a pronoun is often omitted if it is an object: The film (that) I saw...",
-    "formation": "The man who called. The book that I read. The place where we met.",
+    "formation": "Noun + who / which / that / where / whose + Clause",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1569,9 +1568,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Conjunctions of contrast",
     "title": "Conjunctions of contrast: although, however, despite, in spite of, whereas",
-    "shortExplanation": "Although it was raining, we went out. Despite the rain, we went.",
+    "shortExplanation": "Links contrasting ideas: although/even though/though/whereas take a full clause; despite/in spite of take a noun or V-ing.",
     "longExplanation": "although / even though / though + subordinate clause.\ndespite / in spite of + noun / gerund (NOT subordinate clause!).\nhowever + new sentence (after period or semicolon).\nwhereas is a contrast between two facts.",
-    "formation": "Although it was raining, we went out. Despite the rain, we went.",
+    "formation": "Although / Even though + Clause  |  Despite / In spite of + Noun / V-ing",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1593,9 +1592,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Future Continuous",
     "title": "Future Continuous: will be + V-ing",
-    "shortExplanation": "I'll be working at 9 tomorrow. She'll be flying over the Atlantic.",
+    "shortExplanation": "Describes an action that will be in progress at a specific moment in the future.",
     "longExplanation": "Future Continuous = will be + V-ing\nValues:\n1. An action that will be in progress at a specific moment in the future: At this time tomorrow, I'll be lying on the beach.\n2. Planned, expected action in the future (natural course of events): I'll be seeing her tomorrow anyway.\n3. Polite questions about plans (no pressure): Will you be coming to the party?",
-    "formation": "I'll be working at 9 tomorrow. She'll be flying over the Atlantic.",
+    "formation": "Subject + will / won't + be + V-ing",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1613,9 +1612,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Future Perfect",
     "title": "Future Perfect: will have + V3",
-    "shortExplanation": "By Friday I will have finished the report. By 2030 they will have built the bridge.",
+    "shortExplanation": "Describes an action that will already be completed before a specific future deadline or event.",
     "longExplanation": "Future Perfect = will have + V3\nAn action that will be completed before a certain point in the future.\nOften used with by (the time), before: By the time you arrive, I will have cooked dinner.",
-    "formation": "By Friday I will have finished the report. By 2030 they will have built the bridge.",
+    "formation": "Subject + will / won't + have + Past Participle (V3) (+ by + Future Time)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1632,10 +1631,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_26",
     "language": "en",
     "pattern": "Subordinate goals",
-    "title": "Subordinate goals: to, in order to, so that, so as to",
-    "shortExplanation": "I study hard to pass. She left early so that she could catch the train.",
-    "longExplanation": "to / in order to / so as to + infinitive - goal. In order to and so as to are a little more formal.\nso that + subject + verb - purpose with another subject or with a modal.",
-    "formation": "I study hard to pass. She left early so that she could catch the train.",
+    "title": "Clauses of purpose: to, in order to, so as to, so that",
+    "shortExplanation": "Expresses purpose using 'to / in order to / so as to + Base Verb' or 'so that + Subject + Modal + Verb'.",
+    "longExplanation": "Express why someone does something:\n• to / in order to / so as to + Base Verb (same subject; 'in order to' and 'so as to' are slightly more formal).\n• so that + Subject + can/could/will/would + Verb (especially when the subject changes or with modals).",
+    "formation": "in order to / so as to / to + Base Verb  |  so that + Subject + can/could/will + Verb",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1652,10 +1651,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b1_27",
     "language": "en",
     "pattern": "Phrasal verbs",
-    "title": "Phrasal verbs - basic",
-    "shortExplanation": "give up, look up, turn off, find out, get on, put off, carry on",
+    "title": "Phrasal verbs — core overview",
+    "shortExplanation": "Multi-word verbs combining a verb with an adverb or preposition whose combined meaning differs from the base verb alone.",
     "longExplanation": "Phrasal verbs = verb + particle (preposition or adverb). The meaning is often idiomatic.\nThe most frequent:\n• give up = give up, give up\n• find out = find out, find out\n• turn on/off = turn on/off\n• look up = look up (in the dictionary/Internet)\n• look after = take care\n• put off = put off\n• carry on = continue\n• get on/along = to get along (with someone)\n• bring up = to educate; bring up the topic\n• come across = stumble upon",
-    "formation": "give up, look up, turn off, find out, get on, put off, carry on",
+    "formation": "Verb + Particle (inseparable)  |  Verb + Object + Particle (separable)",
     "level": "CEFR B1",
     "examples": [
       {
@@ -1677,9 +1676,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Perfect Simple",
     "title": "Past Perfect Simple: had + V3",
-    "shortExplanation": "By the time she arrived, he had already left.",
-    "longExplanation": "Past Perfect - an action that completed before another moment or event in the past.\nForm: had + V3 for all faces.\nNegation: hadn't + V3\nQuestion: Had + subject + V3?\nTypical conjunctions: before, after, when, by the time, already, just, never",
-    "formation": "By the time she arrived, he had already left.",
+    "shortExplanation": "Places one past event clearly before another past event ('the past before the past').",
+    "longExplanation": "Past Perfect Simple shows that one past action finished before another past moment or action.\nForm: Subject + had + Past Participle (V3) for all subjects.\nExample: By the time she arrived, he had already left.",
+    "formation": "Subject + had ('d) / hadn't + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1697,9 +1696,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Past Perfect Continuous",
     "title": "Past Perfect Continuous: had been + V-ing",
-    "shortExplanation": "He had been waiting for two hours when she arrived.",
+    "shortExplanation": "Highlights how long an activity had already been continuing up to a specific point in the past.",
     "longExplanation": "Past Perfect Continuous = had been + V-ing\nEmphasis on the duration of an action that occurred before another point in the past.\nOften explains a cause or visible result in the past.",
-    "formation": "He had been waiting for two hours when she arrived.",
+    "formation": "Subject + had ('d) + been + V-ing",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1716,10 +1715,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_03",
     "language": "en",
     "pattern": "must have + V3",
-    "title": "must have + V3 - confident conclusion about the past",
-    "shortExplanation": "She must have forgotten. - I'm sure this is the only explanation",
+    "title": "must have + V3 — strong past deduction",
+    "shortExplanation": "Expresses a strong logical deduction that something almost certainly happened in the past.",
     "longExplanation": "must have + V3 = I'm sure this happened (the only logical explanation).\nConfidence scale:\n• must have done - almost certainly happened\n• should have done - it was expected to happen\n• may/might have done - it may have happened\n• can't have done - it probably didn't happen",
-    "formation": "She must have forgotten. - I'm sure this is the only explanation",
+    "formation": "Subject + must + have + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1736,10 +1735,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_04",
     "language": "en",
     "pattern": "can't have + V3",
-    "title": "can't have + V3 - impossibility in the past",
-    "shortExplanation": "She can't have said that! He can't have been there.",
+    "title": "can't have + V3 — past impossibility",
+    "shortExplanation": "Expresses strong certainty that something was impossible or could not have happened in the past.",
     "longExplanation": "can't have + V3 = I'm sure this didn't happen (it's impossible).\nThe opposite of must have done.",
-    "formation": "She can't have said that! He can't have been there.",
+    "formation": "Subject + can't / couldn't + have + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1756,10 +1755,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_05",
     "language": "en",
     "pattern": "should have + V3",
-    "title": "should have + V3 - reproach and regret",
-    "shortExplanation": "I should have called. You shouldn't have said that.",
+    "title": "should have + V3 — past regret and criticism",
+    "shortExplanation": "Expresses regret, hindsight, or mild criticism about a past action that was not done (or shouldn't have been done).",
     "longExplanation": "should have + V3 = it would have been right to do it, but I didn’t (regret, reproach).\nshouldn't have + V3 = shouldn't have done.\nThis is a very common construction for expressing regret and criticism.",
-    "formation": "I should have called. You shouldn't have said that.",
+    "formation": "Subject + should / shouldn't + have + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1777,9 +1776,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "might / could have + V3",
     "title": "might / could have + V3 - possibility in the past",
-    "shortExplanation": "She might have forgotten. It could have been worse.",
+    "shortExplanation": "Speculates that something was possible in the past when the speaker is not certain what actually happened.",
     "longExplanation": "might/could have + V3 = this may have happened (we don't know for sure).\nAlso: could have done = could have done (but didn’t): I could have won if I had tried harder.",
-    "formation": "She might have forgotten. It could have been worse.",
+    "formation": "Subject + might / may / could + have + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1796,10 +1795,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_07",
     "language": "en",
     "pattern": "3rd type of conditional",
-    "title": "3rd type of conditional: If + Past Perfect, would have + V3",
-    "shortExplanation": "If I had studied harder, I would have passed.",
+    "title": "Third Conditional: If + Past Perfect, would have + V3",
+    "shortExplanation": "Third Conditional imagining how a different past condition would have led to a different past outcome.",
     "longExplanation": "An unreal situation in the past - we are talking about something that did not happen.\nForm: If + Past Perfect, would have + V3\nBoth elements are unreal:\n• Condition not met\n• There was no result either",
-    "formation": "If I had studied harder, I would have passed.",
+    "formation": "If + Subject + had + V3, Subject + would / could / might + have + V3",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1817,9 +1816,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Mixed conditionals",
     "title": "Mixed conditionals",
-    "shortExplanation": "If I had studied, I would be fluent now. (past → present)",
+    "shortExplanation": "Combines a past unreal condition with a present result (or a present unreal state with a past result).",
     "longExplanation": "Mixed conditionals connect different time plans:\n1. Past condition → present result:\nIf + Past Perfect, would + infinitive\nIf I had taken that job, I would be in New York now.\n2. Present condition → past result:\nIf + Past Simple, would have + V3\nIf she were more careful, she wouldn't have broken it.",
-    "formation": "If I had studied, I would be fluent now. (past → present)",
+    "formation": "If + had + V3, Subject + would + Base Verb (now)  |  If + Past Simple, would have + V3",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1833,9 +1832,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Future Passive and Passive with modals",
     "title": "Future Passive and Passive with modals",
-    "shortExplanation": "It will be done. It must be fixed. It should be checked.",
+    "shortExplanation": "Forms passive sentences with 'will' or modal verbs (must, should, can, might) followed by 'be + V3'.",
     "longExplanation": "Modal + Passive: modal + be + V3\n• will be done - will be done\n• must be done - must be done\n• should be done - should be done\n• can be done - can be done",
-    "formation": "It will be done. It must be fixed. It should be checked.",
+    "formation": "Subject + will / Modal + be + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1853,9 +1852,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Causative have/get",
     "title": "Causative have/get: have something done",
-    "shortExplanation": "I had my hair cut. She got her car fixed.",
+    "shortExplanation": "Causative structure showing you arrange for someone else to perform a service for you (or experience an unwanted event).",
     "longExplanation": "have/get + object + V3 - you order a service or someone does something for you.\nCompare:\n• I cut my hair. - I cut my hair myself (which is not typical)\n• I had my hair cut. - cut by a hairdresser\nget is a little more conversational, have is a little more formal.",
-    "formation": "I had my hair cut. She got her car fixed.",
+    "formation": "Subject + have / get + Object + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1873,9 +1872,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Passive reporting verbs",
     "title": "Passive reporting verbs: It is said that... / He is believed to...",
-    "shortExplanation": "It is thought that prices will rise. She is known to be honest.",
+    "shortExplanation": "Formal/journalistic passive patterns reporting general beliefs or claims without naming the source.",
     "longExplanation": "Two construction options with the verbs say, think, believe, report, know, expect, consider:\n1. It + passive + that + subordinate clause: It is believed that...\n2. Subject + is + V3 + to-infinitive: She is believed to be...\nUsed in news and official texts.",
-    "formation": "It is thought that prices will rise. She is known to be honest.",
+    "formation": "It is said / thought / believed that + Clause  |  Subject + is said / known + to + Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1893,9 +1892,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "remember / forget + V-ing vs to-inf",
     "title": "remember / forget + V-ing vs to-inf - difference in meaning",
-    "shortExplanation": "I remember locking it (fact of the past) vs Remember to lock it (task)",
+    "shortExplanation": "Contrasts remember/forget + V-ing (recalling a past memory) vs. + to-infinitive (remembering/forgetting to do a task).",
     "longExplanation": "remember/forget + V-ing - about a past event that we remember/forgot.\nremember/forget + to-inf - about the task: remember to do something in the future.",
-    "formation": "I remember locking it (fact of the past) vs Remember to lock it (task)",
+    "formation": "remember / forget + V-ing (past memory)  vs.  + to + Base Verb (task/duty)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1917,9 +1916,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "stop / regret / mean + V-ing vs to-inf",
     "title": "stop / regret / mean + V-ing vs to-inf",
-    "shortExplanation": "She stopped smoking vs She stopped to smoke",
+    "shortExplanation": "Explains meaning shifts for stop, regret, and mean depending on whether V-ing or to-infinitive follows.",
     "longExplanation": "stop + V-ing - stop the action.\nstop + to-inf - stop to do something else.\nregret + V-ing - to regret the past.\nregret + to-inf - regret to inform you (formally): I regret to inform you...\nmean + V-ing - mean: This means working harder.\nmean + to-inf - intend: I meant to call you.",
-    "formation": "She stopped smoking vs She stopped to smoke",
+    "formation": "stop / regret / mean + V-ing  vs.  + to + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1936,10 +1935,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_14",
     "language": "en",
     "pattern": "wish + Past Simple",
-    "title": "wish + Past Simple - desire to change the present",
-    "shortExplanation": "I wish I knew the answer. I wish I had more time.",
+    "title": "wish + Past Simple — unreal present desire",
+    "shortExplanation": "Expresses a wish that a present reality or ability were different using Past Simple (or 'were').",
     "longExplanation": "wish + Past Simple - about an unrealistic desire in the present.\nThe form is the same as in the 2nd type of conditional. For to be - were (formally), although was is also used.",
-    "formation": "I wish I knew the answer. I wish I had more time.",
+    "formation": "Subject + wish + Subject + Past Simple / were / could",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1957,9 +1956,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "wish + Past Perfect",
     "title": "wish + Past Perfect - regret about the past",
-    "shortExplanation": "I wish I had studied harder. I wish I hadn't said that.",
+    "shortExplanation": "Expresses regret about something that happened or failed to happen in the past.",
     "longExplanation": "wish + Past Perfect - regret about past events that cannot be changed. The form is as in the 3rd type of conditional.",
-    "formation": "I wish I had studied harder. I wish I hadn't said that.",
+    "formation": "Subject + wish + Subject + had / hadn't + Past Participle (V3)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1976,10 +1975,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_16",
     "language": "en",
     "pattern": "wish + would",
-    "title": "wish + would - desire to change someone else's behavior",
-    "shortExplanation": "I wish you would stop talking. I wish it would warm up.",
+    "title": "wish + would — wanting someone else's behavior to change",
+    "shortExplanation": "Expresses annoyance or hope that someone else's habit or an external situation will change.",
     "longExplanation": "wish + would - irritation due to someone else's behavior or a desire to change the situation.",
-    "formation": "I wish you would stop talking. I wish it would warm up.",
+    "formation": "Subject + wish + Subject + would / wouldn't + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -1997,9 +1996,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Defining vs non-defining clauses",
     "title": "Defining vs non-defining clauses",
-    "shortExplanation": "The man who called (determines which one) vs My brother, who called, (adds info)",
+    "shortExplanation": "Distinguishes essential defining relative clauses (no commas, 'that' allowed) from extra non-defining clauses (commas required, no 'that').",
     "longExplanation": "Defining (defining): without commas - they clarify who/what they are talking about. The pronoun can be replaced with that. It cannot be removed without losing the meaning.\nNon-defining: with commas - add information without changing the meaning. That cannot be used. Can be removed.",
-    "formation": "The man who called (determines which one) vs My brother, who called, (adds info)",
+    "formation": "Defining: Noun + who/which/that + Clause  |  Non-defining: Noun, + who/which + Clause,",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2017,9 +2016,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Prepositions in relative clauses",
     "title": "Prepositions in relative clauses",
-    "shortExplanation": "the person I work with / the person with whom I work (formally)",
+    "shortExplanation": "Places prepositions at the end of everyday relative clauses or before 'whom/which' in formal style.",
     "longExplanation": "In colloquial speech, the preposition comes at the end: the house I grew up in.\nIn written/formal speech, the preposition before which/whom: the house in which I grew up.\nAfter the preposition - only which (for things) and whom (for people). Never that!",
-    "formation": "the person I work with / the person with whom I work (formally)",
+    "formation": "Casual: Noun + (who/that) + S + V + Prep  |  Formal: Noun + Prep + whom/which + S + V",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2036,10 +2035,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_19",
     "language": "en",
     "pattern": "Consequence conjunctions",
-    "title": "Consequence conjunctions: so... that, such... that, therefore, as a result",
-    "shortExplanation": "It was so cold that we stayed inside. She worked hard; therefore, she passed.",
+    "title": "Result & consequence connectors: so...that, such...that, therefore",
+    "shortExplanation": "Links causes to results using 'so + adj/adv + that', 'such + noun phrase + that', 'therefore', and 'as a result'.",
     "longExplanation": "so + adjective/adverb + that: He spoke so quickly that nobody understood.\nsuch + (a/an) + adjective + noun + that: It was such a long film that I fell asleep.\nConnecting words of result (between sentences): therefore, consequently, as a result, hence, thus.",
-    "formation": "It was so cold that we stayed inside. She worked hard; therefore, she passed.",
+    "formation": "so + Adj/Adv + that + Clause  |  such (+ a/an) + Noun + that + Clause",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2056,10 +2055,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_20",
     "language": "en",
     "pattern": "be used to / get used to + V-ing",
-    "title": "be used to / get used to + V-ing - habit (real)",
-    "shortExplanation": "I'm used to waking up early. She's getting used to the cold.",
+    "title": "be used to / get used to + Noun / V-ing — familiarity & adapting",
+    "shortExplanation": "Describes being already accustomed to something ('be used to') or gradually adapting to it ('get used to'), followed by a noun or V-ing.",
     "longExplanation": "be used to + V-ing / noun = to be used to (already used to).\nget used to + V-ing / noun = get used to (the process of getting used to).\n• I used to live in Paris. - used to live (no longer)\n• I am used to living in big cities. - used to living in big cities",
-    "formation": "I'm used to waking up early. She's getting used to the cold.",
+    "formation": "Subject + be / get + used to + Noun / V-ing",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2077,9 +2076,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Future in the Past",
     "title": "Future in the Past: would / was going to",
-    "shortExplanation": "She said she would call. He was going to leave.",
+    "shortExplanation": "Expresses an action that was seen as future from a past vantage point using 'would' or 'was/were going to'.",
     "longExplanation": "Future in the Past - constructions that express the future from the point of view of the past. Used in indirect speech and narrative.\n• would + V (from will): She said she would come.\n• was/were going to + V: He was going to call but forgot.\n• was about to + V: She was about to leave when he arrived.",
-    "formation": "She said she would call. He was going to leave.",
+    "formation": "Past Verb + ... + would + Base Verb  |  was / were going to + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2096,10 +2095,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_22",
     "language": "en",
     "pattern": "be to",
-    "title": "be to - official appointment and order",
-    "shortExplanation": "You are to report by Monday. They were never to meet again.",
+    "title": "be to + Verb — official schedules, orders, and destiny",
+    "shortExplanation": "Formal construction expressing official arrangements, instructions, schedules, or destiny in narratives.",
     "longExplanation": "be to + infinitive - official orders, planned events and fate in the narrative.\n1. Legal Instruction: Passengers are to remain seated.\n2. Official plan: The summit is to take place next month.\n3. Fate in the narrative: They were never to meet again.",
-    "formation": "You are to report by Monday. They were never to meet again.",
+    "formation": "Subject + am / is / are / was / were + to + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2117,9 +2116,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "ought to",
     "title": "ought to - moral duty and logical expectation",
-    "shortExplanation": "You ought to apologise. She ought to have told us.",
+    "shortExplanation": "Semi-modal expressing moral duty, strong advice, or logical expectation (similar to 'should', slightly more formal).",
     "longExplanation": "ought to is a moral obligation or logical expectation. Stronger should.\nAlways with to: ought to go (as opposed to should).\nFor the past: ought to have + V3 - reproach or regret.",
-    "formation": "You ought to apologise. She ought to have told us.",
+    "formation": "Subject + ought (not) + to + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2137,9 +2136,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "need",
     "title": "need - modal and regular verb",
-    "shortExplanation": "You needn't worry. / She doesn't need to come.",
+    "shortExplanation": "Covers 'need' both as a regular verb (don't need to) and as a modal verb in negatives/questions (needn't + Base Verb).",
     "longExplanation": "need as a modal (formal, in questions/negations) and as a regular verb.\nModal (without -s, without to):\n• You needn't worry. / Need I explain?\nRegular need + to:\n• She doesn't need to come.",
-    "formation": "You needn't worry. / She doesn't need to come.",
+    "formation": "Regular: don't/doesn't need to + V  |  Modal: needn't + Base Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2157,9 +2156,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "dare",
     "title": "dare - courage and challenge",
-    "shortExplanation": "How dare you! I daren't ask. She dared to challenge him.",
+    "shortExplanation": "Uses 'dare' as a regular verb (dare to + V) or semi-modal (How dare you! / daren't) to express boldness or indignation.",
     "longExplanation": "dare - dare, dare. Modal in rhetorical questions and negations.\nModal: How dare you! / I daren't ask. / Dare I say...\nNormal: She didn't dare to look. / He dared to challenge the boss.",
-    "formation": "How dare you! I daren't ask. She dared to challenge him.",
+    "formation": "dare (to) + Base Verb  |  How dare + Subject + Base Verb!",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2177,9 +2176,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Reflexive pronouns",
     "title": "Reflexive pronouns: myself, yourself, himself...",
-    "shortExplanation": "I hurt myself. She did it herself. They enjoyed themselves.",
+    "shortExplanation": "Pronouns ending in -self/-selves used when the subject and object are the same person, or for emphasis.",
     "longExplanation": "myself, yourself, yourself, yourself, yourself, yourself, yourselves, yourself.\n1. The action is directed towards the subject: He cut himself.\n2. Emphase (by yourself, without help): I did it myself.\nStable: by myself = alone; help yourself = help yourself.",
-    "formation": "I hurt myself. She did it herself. They enjoyed themselves.",
+    "formation": "Subject + Verb + myself / yourself / himself / herself / itself / ourselves / themselves",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2197,9 +2196,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Collective nouns",
     "title": "Collective nouns: team, family, committee...",
-    "shortExplanation": "The team are playing well. (BrE) / The team is playing. (AmE)",
-    "longExplanation": "Collective nouns are a group as a whole.\n• BrE: usually plural. number: The team are playing.\n• AmE: usually units. number: The team is playing.\nFrequent: team, family, government, committee, staff, audience, crew, police, army, public, management",
-    "formation": "The team are playing well. (BrE) / The team is playing. (AmE)",
+    "shortExplanation": "Group nouns (team, family, staff, committee) that take singular verbs in American English and either singular or plural verbs in British English.",
+    "longExplanation": "Collective nouns refer to a group of people or things as a single unit (team, family, committee, staff).\n• British English: often takes a plural verb when focusing on the individual members (The team are playing well).\n• American English: normally takes a singular verb (The team is playing well).",
+    "formation": "AmE: Collective Noun + Singular Verb  |  BrE: Collective Noun + Singular / Plural Verb",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2217,9 +2216,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Fractions and mathematics",
     "title": "Fractions and mathematics",
-    "shortExplanation": "a half, three quarters, 5.7 = five point seven, 25%",
+    "shortExplanation": "Reading and expressing fractions, decimals, and percentages accurately in spoken and written English.",
     "longExplanation": "Fractions:½ = a half; ⅓ = a third; ¼ = a quarter; ¾ = three quarters; ⅔ = two thirds.\nNumerator is quantitative, denominator is ordinal (plural if numerator > 1).\nDecimals: period (not comma): 3.14 = three point one four.\nMathematics: + = plus; - = minus; × = times; ÷ = divided by; = = equals.",
-    "formation": "a half, three quarters, 5.7 = five point seven, 25%",
+    "formation": "a half, three quarters, 5.7 (five point seven), 25% (twenty-five percent)",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2236,10 +2235,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_b2_29",
     "language": "en",
     "pattern": "Degrees of comparison of adverbs",
-    "title": "Degrees of comparison of adverbs",
-    "shortExplanation": "faster, more carefully, best, worse, further",
+    "title": "Comparative and superlative adverbs",
+    "shortExplanation": "Forms comparative and superlative adverbs using more/most for -ly adverbs, -er/-est for short adverbs, and irregulars (better/best, worse/worst).",
     "longExplanation": "Adverbs form degrees of comparison according to the same rules as adjectives.\n• Monosyllabic: + er/est: fast→faster, hard→harder, early→earlier\n• Most on -ly: more/most: carefully→more carefully→most carefully\n• Incorrect: well→better→best, badly→worse→worst, far→further→furthest, little→less→least, much→more→most",
-    "formation": "faster, more carefully, best, worse, further",
+    "formation": "more / most + Adv-ly  |  Short Adv + -er / -est  |  well → better → best",
     "level": "CEFR B2",
     "examples": [
       {
@@ -2257,9 +2256,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Inversion with negative adverbs",
     "title": "Inversion with negative adverbs",
-    "shortExplanation": "Never have I seen this. Rarely does she complain.",
+    "shortExplanation": "Places a negative or restrictive adverbial (Never, Rarely, Seldom, Not once) first for emphasis, triggering auxiliary-subject inversion.",
     "longExplanation": "For emphasis, the negative adverb/expression is placed at the beginning → auxiliary verb before the subject (word order as in a question).\nWords that trigger inversion: never, rarely, rarely, little, hardly, scarcely, barely, not only, only, no sooner",
-    "formation": "Never have I seen this. Rarely does she complain.",
+    "formation": "Never / Rarely / Seldom / Not once + Auxiliary + Subject + Main Verb",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2281,9 +2280,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Not only... but also with inversion",
     "title": "Not only... but also with inversion",
-    "shortExplanation": "Not only did he apologise, but he also offered to help.",
+    "shortExplanation": "Emphatic correlative structure that inverts the auxiliary and subject when 'Not only' opens the sentence.",
     "longExplanation": "Not only + inversion in the first part, the second part is the usual order.\nUsed for emphasis: expresses that something went further than expected.",
-    "formation": "Not only did he apologise, but he also offered to help.",
+    "formation": "Not only + Auxiliary + Subject + Verb, but + Subject + also + Verb",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2301,9 +2300,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Hardly / Scarcely / No sooner + inversion",
     "title": "Hardly / Scarcely / No sooner + inversion",
-    "shortExplanation": "Hardly had I sat down when the phone rang.",
+    "shortExplanation": "Literary/formal inversion showing that a second event occurred immediately after the first.",
     "longExplanation": "Immediate sequence constructions:\n• Hardly/Scarcely + had + subject + V3 + when/before + Past Simple\n• No sooner + had + subject + V3 + than + Past Simple",
-    "formation": "Hardly had I sat down when the phone rang.",
+    "formation": "Hardly / Scarcely + had + S + V3 + when + S + V2  |  No sooner + had + S + V3 + than + S + V2",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2321,9 +2320,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Inversion in conditionals",
     "title": "Inversion in conditionals: Had / Were / Should",
-    "shortExplanation": "Had I known (= If I had known). Were I you (= If I were you).",
+    "shortExplanation": "Omits 'if' in formal conditionals by fronting Had (3rd), Were (2nd), or Should (1st) before the subject.",
     "longExplanation": "Formal style - excludes if, uses inversion:\n• Had + subject + V3 = If + Past Perfect (3rd type)\n• Were + subject (+ to + infinitive) = If + Past Simple (2nd type)\n• Should + subject + infinitive = If (unlikely, type 1)",
-    "formation": "Had I known (= If I had known). Were I you (= If I were you).",
+    "formation": "Had / Were / Should + Subject + Verb..., Main Clause",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2345,9 +2344,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "It-cleft",
     "title": "It-cleft: It was John who called.",
-    "shortExplanation": "To highlight any member of a sentence",
+    "shortExplanation": "Highlights a specific element of a sentence by framing it with 'It is/was ... that/who ...'.",
     "longExplanation": "Structure: It + to be + selected element + who/that/which + rest\nShifts the focus of attention to the highlighted element.\n• For people - who; for things/circumstances - that/which.",
-    "formation": "To highlight any member of a sentence",
+    "formation": "It + is / was + Focused Element + who / that + Rest of Clause",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2365,9 +2364,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Wh-cleft",
     "title": "Wh-cleft: What surprised me was the price.",
-    "shortExplanation": "What I need is rest. What she said shocked everyone.",
+    "shortExplanation": "Fronts a 'What ...' clause to build anticipation and place strong focus on the element after 'be'.",
     "longExplanation": "Structure: What + subordinate clause + to be + highlighted element\nEmphasizes the importance of the element introduced at the end.",
-    "formation": "What I need is rest. What she said shocked everyone.",
+    "formation": "What + Subject + Verb + is / was + Focused Information",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2385,9 +2384,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Formal subjunctive after verbs of demand",
     "title": "Formal subjunctive after verbs of demand",
-    "shortExplanation": "I suggest he leave. It is vital that she be informed.",
+    "shortExplanation": "Uses the bare base verb (including 'be' and 'not + V') in that-clauses after verbs/adjectives of demand, urgency, or recommendation.",
     "longExplanation": "After suggest, recommend, insist, demand, propose, request, require, ask, advise, order + that - the basic form of the verb for all persons (without -s, without was).\nThe British version often uses should instead of the subjunctive: I suggest that he should leave.\nAmerican - often a pure subjunctive.",
-    "formation": "I suggest he leave. It is vital that she be informed.",
+    "formation": "suggest / insist / recommend / vital / essential + (that) + Subject + (not) + Base Verb",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2405,9 +2404,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "It's high time + Past Simple",
     "title": "It's high time + Past Simple",
-    "shortExplanation": "It's high time you went to bed. It's time we left.",
+    "shortExplanation": "Emphasizes that something should already have been done, using Past Simple after 'It's (high/about) time'.",
     "longExplanation": "It's (high/about) time + subject + Past Simple\nMeaning: present/future - we are talking about something that should have been done a long time ago.\nhigh time - even stronger: it’s high time!",
-    "formation": "It's high time you went to bed. It's time we left.",
+    "formation": "It's (high / about) time + Subject + Past Simple",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2425,9 +2424,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "as if / as though + subjunctive",
     "title": "as if / as though + subjunctive",
-    "shortExplanation": "She talks as if she knew everything. He looked as though he had seen a ghost.",
+    "shortExplanation": "Describes an unreal or exaggerated impression using 'as if / as though' followed by a past/subjunctive verb.",
     "longExplanation": "as if / as though + Past Simple is an unrealistic comparison in the present.\nas if / as though + Past Perfect is an unrealistic comparison about the past.",
-    "formation": "She talks as if she knew everything. He looked as though he had seen a ghost.",
+    "formation": "Subject + Verb + as if / as though + Subject + Past Simple / were / Past Perfect",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2445,9 +2444,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "So / Neither + auxiliary verb + subject",
     "title": "So / Neither + auxiliary verb + subject",
-    "shortExplanation": "So do I. Neither does she. So am I.",
+    "shortExplanation": "Concise inverted agreement responses: 'So + Aux + Subject' agrees with positives; 'Neither/Nor + Aux + Subject' agrees with negatives.",
     "longExplanation": "So + auxiliary + subject - agreement with the affirmative.\nNeither/Nor + auxiliary + subject - agreement with the negative.\nThe auxiliary verb must coincide with the tense of the original sentence.",
-    "formation": "So do I. Neither does she. So am I.",
+    "formation": "So + Auxiliary + Subject  |  Neither / Nor + Auxiliary + Subject",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2465,9 +2464,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "I think so / I hope so / I'm afraid so",
     "title": "I think so / I hope so / I'm afraid so",
-    "shortExplanation": "Will it rain? - I think so. / I hope not.",
+    "shortExplanation": "Substitutes an entire previous clause with 'so' (or 'not') after opinion and expectation verbs.",
     "longExplanation": "so replaces the subordinate clause after: think, hope, suppose, expect, believe, imagine, be afraid.\nNegative form: not (not so not!).",
-    "formation": "Will it rain? - I think so. / I hope not.",
+    "formation": "I think / hope / suppose / guess / believe / am afraid + so / not",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2488,10 +2487,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c1_12",
     "language": "en",
     "pattern": "Inclusive vs non-inclusive clauses",
-    "title": "Inclusive vs non-inclusive clauses",
-    "shortExplanation": "The man who called is my brother. VS My brother, who called, is a doctor.",
+    "title": "Restrictive vs. non-restrictive relative clauses",
+    "shortExplanation": "Contrasts restrictive (defining, no commas) and non-restrictive (non-defining, with commas) relative clauses in complex writing.",
     "longExplanation": "Defining: specifies who/what we are talking about - without commas. that is possible. The pronoun can be omitted if it is an object.\nNon-defining: adds information - commas required. Only who/which (not that!). The pronoun cannot be omitted.",
-    "formation": "The man who called is my brother. VS My brother, who called, is a doctor.",
+    "formation": "Restrictive: Noun + who/that + Clause  |  Non-restrictive: Noun, + who/which + Clause,",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2509,9 +2508,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Preposition + which/whom in formal style",
     "title": "Preposition + which/whom in formal style",
-    "shortExplanation": "The company for which I work. The person with whom I spoke.",
+    "shortExplanation": "Places a preposition directly before 'which' or 'whom' in formal, legal, or academic prose.",
     "longExplanation": "Formal style: preposition + which/whom before a relative pronoun.\nInformal equivalent: preposition at the end of a sentence.\nwhom is the formal object form of who.",
-    "formation": "The company for which I work. The person with whom I spoke.",
+    "formation": "Noun + Preposition + which / whom + Subject + Verb",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2532,10 +2531,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c1_14",
     "language": "en",
     "pattern": "Nominalization",
-    "title": "Nominalization - Basics",
-    "shortExplanation": "decide→decision, discover→discovery, improve→improvement",
+    "title": "Nominalization — core word formation",
+    "shortExplanation": "Converts verbs or adjectives into abstract nouns (decide → decision, improve → improvement) for concise formal style.",
     "longExplanation": "Nominalization is the conversion of verbs/adjectives into nouns. A sign of academic and business style.\nMain suffixes:\n• -tion/-sion: decide→decision, discuss→discussion\n• -ment: improve→improvement, develop→development\n• -ance/-ence: appear→appearance, differ→difference\n• -ity: complex→complexity, able→ability\n• -ness: happy→happiness, aware→awareness",
-    "formation": "decide→decision, discover→discovery, improve→improvement",
+    "formation": "Verb / Adjective → Abstract Noun (-tion, -ment, -ity, -ness, -ance)",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2553,9 +2552,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Nominalization in academic text",
     "title": "Nominalization in academic text",
-    "shortExplanation": "The fact that prices increased → The increase in prices...",
+    "shortExplanation": "Compresses whole clauses into dense noun phrases to create objective, compact academic prose.",
     "longExplanation": "Nominalization allows:\n1. Compress information: There was a significant increase in prices.\n2. Add definitions: The rapid increase in house prices...\n3. Create a formal, impersonal tone.",
-    "formation": "The fact that prices increased → The increase in prices...",
+    "formation": "Clause (prices increased) → Noun Phrase (the increase in prices)",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2572,10 +2571,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c1_16",
     "language": "en",
     "pattern": "Present participle",
-    "title": "Present participle: V-ing clause",
-    "shortExplanation": "Walking down the street, I saw an old friend. Having no money, he couldn't buy food.",
+    "title": "Present participle clauses (V-ing)",
+    "shortExplanation": "Uses a V-ing participle clause to concisely express simultaneous actions, cause, or background context.",
     "longExplanation": "The participial phrase with Present Participle (V-ing) replaces the subordinate clause:\n• Simultaneity: Walking home, I noticed something strange. (= While I was walking home)\n• Reason: Knowing the answer, she raised her hand. (= Because she knew)\nError: Walking down the street, the rain started. (the rain did not fall on the street)",
-    "formation": "Walking down the street, I saw an old friend. Having no money, he couldn't buy food.",
+    "formation": "V-ing (+ Object), + Main Clause (same subject)",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2592,10 +2591,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c1_17",
     "language": "en",
     "pattern": "Past participial phrase",
-    "title": "Past participial phrase: V3 / Having + V3 clause",
-    "shortExplanation": "Written in 1815, the novel... Having finished work, she went home.",
+    "title": "Past & perfect participle clauses (V3 / Having + V3)",
+    "shortExplanation": "Uses V3 (passive) or 'Having + V3' (completed prior action) to condense subordinate clauses smoothly.",
     "longExplanation": "V3 clause (Past Participle) = passive meaning: Built in 1889, the Eiffel Tower...\nHaving + V3 = action completed before the main one:\nHaving read the report, he called a meeting. (= After he had read...)",
-    "formation": "Written in 1815, the novel... Having finished work, she went home.",
+    "formation": "V3 (+ Phrase), + Main Clause  |  Having + V3 (+ Object), + Main Clause",
     "level": "CEFR C1",
     "examples": [
       {
@@ -2613,9 +2612,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Conditional with unless / provided / as long as / on condition that",
     "title": "Conditional with unless / provided / as long as / on condition that",
-    "shortExplanation": "Unless you study, you'll fail. As long as you're honest, I'll help.",
+    "shortExplanation": "Expresses precise or formal conditions using unless (= if not), provided/providing (that), as long as, and on condition that.",
     "longExplanation": "unless = if not (but cannot be used with negation!): Unless you hurry = If you don't hurry\nprovided/providing (that) = if and only if (strict condition)\nas long as = provided that (assumption)\non condition that = on condition that (formally)\nin case = in case",
-    "formation": "Unless you study, you'll fail. As long as you're honest, I'll help.",
+    "formation": "unless / provided (that) / as long as / on condition that + Clause",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2633,9 +2632,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Suppose / supposing / what if",
     "title": "Suppose / supposing / what if",
-    "shortExplanation": "Suppose you won the lottery - what would you do?",
+    "shortExplanation": "Introduces hypothetical thought experiments or imagined scenarios using 'Suppose', 'Supposing', or 'What if'.",
     "longExplanation": "Suppose/Supposing - used as if in hypothetical questions.\nWhat if is an informal analogue.\nWith Past Simple - a situation is unlikely or imaginary.",
-    "formation": "Suppose you won the lottery - what would you do?",
+    "formation": "Suppose / Supposing / What if + Subject + Present / Past Verb?",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2652,10 +2651,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c2_03",
     "language": "en",
     "pattern": "Only + circumstance + inversion",
-    "title": "Only + circumstance + inversion",
-    "shortExplanation": "Only when I left did I realize. Only then did he understand.",
+    "title": "Only + adverbial + inversion",
+    "shortExplanation": "Fronts 'Only + time/condition adverbial' for dramatic focus, requiring subject-auxiliary inversion in the main clause.",
     "longExplanation": "Only + when/after/if/then/by/in/on - the entire group is moved to the beginning → inversion.\nThis is one of the most powerful rhetorical devices in writing and public speaking.",
-    "formation": "Only when I left did I realize. Only then did he understand.",
+    "formation": "Only when / after / if / then / by + Phrase + Auxiliary + Subject + Verb",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2673,9 +2672,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "So + adjective/adverb + inversion",
     "title": "So + adjective/adverb + inversion",
-    "shortExplanation": "So great was his relief that he wept. Such was her talent...",
+    "shortExplanation": "Fronts 'So + Adj/Adv' or 'Such + be + Noun' for rhetorical emphasis, triggering verb-subject inversion.",
     "longExplanation": "Book and oratorical style.\nSo + adj/adv + be/aux + subject\nSuch + was/were + subject",
-    "formation": "So great was his relief that he wept. Such was her talent...",
+    "formation": "So + Adj/Adv + be/Aux + Subject + that + Clause  |  Such + be + Noun + that + Clause",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2693,9 +2692,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Hedging",
     "title": "Hedging: appear to, seem to, tend to, be likely to",
-    "shortExplanation": "Prices appear to be rising. This tends to occur when...",
-    "longExplanation": "Hedging is the deliberate softening of statements to express scientific modesty.\nMain structures:\n• appear/seem to - apparently\n• tend to - as a rule, tend to\n• be likely/unlikely to - likely/unlikely\n• be thought/considered to be - it is believed that",
-    "formation": "Prices appear to be rising. This tends to occur when...",
+    "shortExplanation": "Softens claims in academic or diplomatic speech using cautious verbs and modals (appear to, seem to, tend to, be likely to).",
+    "longExplanation": "Hedging softens absolute statements so arguments sound measured and evidence-based:\n• appear to / seem to — expresses a cautious impression\n• tend to — describes a general tendency rather than a universal rule\n• be likely to / may / might — indicates probability without overclaiming.",
+    "formation": "Subject + appear / seem / tend + to + Verb  |  be likely / unlikely to + Verb",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2713,9 +2712,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Discourse markers in academic text",
     "title": "Discourse markers in academic text",
-    "shortExplanation": "Furthermore, Nevertheless, Conversely, In light of, With regard to",
+    "shortExplanation": "Formal linking expressions that signal logical progression, concession, contrast, or framing in essays and talks.",
     "longExplanation": "Markers structure and connect academic text:\n• Addition: Moreover, Furthermore, In addition, Additionally\n• Contrast: However, nevertheless, nevertheless, Conversely, On the other hand\n• Result: Therefore, Consequently, As a result, Hence, Thus\n• Explanation: In other words, That is to say, Namely\n• Concession: Admittedly, While it is true that, Despite this",
-    "formation": "Furthermore, Nevertheless, Conversely, In light of, With regard to",
+    "formation": "Furthermore / Nevertheless / Conversely / In light of / With regard to, + Clause",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2733,9 +2732,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Speech registers",
     "title": "Speech registers: formal, neutral, colloquial",
-    "shortExplanation": "I would like to enquire... vs I'd like to ask... vs Can I ask...",
+    "shortExplanation": "Adjusts vocabulary, contractions, and syntax across formal, neutral, and colloquial registers to match the audience.",
     "longExplanation": "Register is determined by purpose, audience and context.\nFormal: passive, nominalization, complex conjunctions, full forms, verbs of Latin origin (commence, terminate, assist).\nNeutral: standard grammar, no slang, moderate abbreviations.\nInformal: ellipsis, phrasal verbs (put off = postpone), contractions, colloquial expressions.",
-    "formation": "I would like to enquire... vs I'd like to ask... vs Can I ask...",
+    "formation": "Formal (I would like to enquire) ↔ Neutral (I'd like to ask) ↔ Colloquial (Can I ask)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2757,9 +2756,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Connotations of synonyms",
     "title": "Connotations of synonyms - shades of meaning",
-    "shortExplanation": "thin/slim/slender/skinny/gaunt: positive→neutral→negative",
+    "shortExplanation": "Chooses between near-synonyms by their emotional tone (positive, neutral, or negative connotation).",
     "longExplanation": "Synonyms differ in connotation (emotional coloring) and register.\nExamples of scales:\n• slim (+) → thin (0) → skinny (-) → scrawny/gaunt (--)\n• determined (+) → firm (0) → stubborn/pig-headed (-)\n• thrifty (+) → economical (0) → stingy/tight-fisted (-)\n• confident (+) → assertive (0) → arrogant (-)",
-    "formation": "thin/slim/slender/skinny/gaunt: positive→neutral→negative",
+    "formation": "Positive (slender/slim) ↔ Neutral (thin) ↔ Negative (skinny/gaunt)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2773,9 +2772,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Rhetorical devices",
     "title": "Rhetorical devices: anaphora, chiasmus, tricolon",
-    "shortExplanation": "\"We shall fight on the beaches, we shall fight on the landing grounds...\" - anaphora",
+    "shortExplanation": "Classical rhetorical structures—anaphora (repeated openings), chiasmus (mirrored clauses), and tricolon (sets of three)—for persuasive impact.",
     "longExplanation": "Anaphora: repetition of words at the beginning of successive sentences. \"I have a dream... I have a dream...\"\nChiasmus: AB-BA cross structure. \"Ask not what your country can do for you, but what you can do for your country.\"\nTricolon: three parallel elements. \"Veni, vidi, vici.\" / \"Government of the people, by the people, for the people.\"\nThese techniques are used in oratory, essays and journalism.",
-    "formation": "\"We shall fight on the beaches, we shall fight on the landing grounds...\" - anaphora",
+    "formation": "Anaphora (X..., X...)  |  Chiasmus (A-B, B-A)  |  Tricolon (A, B, and C)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2793,9 +2792,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Precise collocations in academic text",
     "title": "Precise collocations in academic text",
-    "shortExplanation": "conduct research, draw conclusions, reach a consensus, address an issue",
+    "shortExplanation": "Natural verb-noun pairings preferred in academic and professional English (conduct research, draw conclusions, reach a consensus).",
     "longExplanation": "In C2 it is important to use the 'correct' verb with each noun.\nAcademic collocations:\n• conduct/carry out research (not make/do)\n• draw/reach a conclusion\n• raise/address/tackle an issue\n• reach/achieve a consensus\n• make significant progress\n• pose/present a challenge",
-    "formation": "conduct research, draw conclusions, reach a consensus, address an issue",
+    "formation": "Academic Verb + Fixed Noun Collocation (e.g., address an issue, conduct research)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2813,9 +2812,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Absolute construction with participle",
     "title": "Absolute construction with participle",
-    "shortExplanation": "Weather permitting, we'll have a picnic. Her eyes filled with tears, she left the room.",
+    "shortExplanation": "Detached noun + participle modifier with its own subject that adds vivid background circumstance without a conjunction.",
     "longExplanation": "Absolute construction = noun/pronoun + participle (independent subject).\nUsed in written and formal style - adds a circumstance without a conjunction.\nTypes:\n• Weather permitting = If the weather permits\n• All things considered = If you consider everything\n• Her work finished = When/After her work was finished\n• This done = When/After this was done",
-    "formation": "Weather permitting, we'll have a picnic. Her eyes filled with tears, she left the room.",
+    "formation": "Noun + V-ing / V3 / Adj, + Main Clause (different subject)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2833,9 +2832,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Ellipsis and substitution in connected text",
     "title": "Ellipsis and substitution in connected text",
-    "shortExplanation": "I wanted to go but didn't (want to). She said she'd call and she did.",
+    "shortExplanation": "Avoids awkward repetition by omitting recoverable words (ellipsis) or replacing them with do/so/one (substitution).",
     "longExplanation": "Ellipsis is the omission of already known elements.\nSubstitution - using do/so/one/it instead of repeating.\nEllipse types:\n• A: Are you coming? B: Might (do).\n• She speaks French and he does too / so does he.\n• I wanted to leave, but wasn't allowed to. (leave omitted)\nSubstitution: I thought he'd pass. He did. / The big one? I prefer the small one",
-    "formation": "I wanted to go but didn't (want to). She said she'd call and she did.",
+    "formation": "Auxiliary alone (wanted to go, but didn't)  |  so / do / one substitution",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2853,9 +2852,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Infinitive phrases instead of subordinate clauses",
     "title": "Infinitive phrases instead of subordinate clauses",
-    "shortExplanation": "I want you to explain. She asked me to help. He doesn't seem to be happy.",
+    "shortExplanation": "Replaces wordy that-clauses with sleek infinitive structures (Verb + Object + to + V, or 'seem/happen to + V').",
     "longExplanation": "Complex infinitive (Complex Object) replaces the subordinate clause:\nI want + object + to-infinitive: I want her to stay.\nAfter see, hear, watch, let, make, have - infinitive without to:\nI saw her leave. / She made him cry. / Let me help.\nIn the passive - with to: He was made to pay.\nConstructions with seem, appear, happen, prove + to-inf:\nShe seems to know. / He happened to be there.",
-    "formation": "I want you to explain. She asked me to help. He doesn't seem to be happy.",
+    "formation": "Subject + Verb (+ Object) + to + Base Verb",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2877,9 +2876,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Future Perfect Continuous",
     "title": "Future Perfect Continuous: will have been + V-ing",
-    "shortExplanation": "By next year, I will have been studying English for five years.",
+    "shortExplanation": "Measures the total duration an ongoing activity will have reached by a specific future point.",
     "longExplanation": "Future Perfect Continuous = will have been + V-ing\nEmphasis on the duration of an action that will last until a certain point in the future. Often answers the question “How long by then?”\nOften used with by (the time), for, when: By Monday, she will have been working on this project for three weeks.",
-    "formation": "By next year, I will have been studying English for five years.",
+    "formation": "Subject + will + have + been + V-ing (+ for + Duration)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2896,10 +2895,10 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "id": "en_c2_15",
     "language": "en",
     "pattern": "Coordination of tenses",
-    "title": "Coordination of tenses - sequence of tenses",
-    "shortExplanation": "She said she had been working. He thought it would be difficult.",
+    "title": "Sequence of tenses",
+    "shortExplanation": "Aligns subordinate-clause tenses with a past main verb (sequence of tenses) in complex indirect reporting.",
     "longExplanation": "In complex sentences, the verb of the subordinate clause agrees in time with the main one.\nIf the main verb is in the past:\n• Present Simple → Past Simple: he said it was true\n• Past Simple → Past Perfect: she said she had seen it\n• Present Perfect → Past Perfect: he said he had finished\n• will → would; can → could; may → might; is → was",
-    "formation": "She said she had been working. He thought it would be difficult.",
+    "formation": "Past Main Verb + Backshifted Subordinate Clause (had been V-ing / would + V)",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2917,9 +2916,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Coordinating conjunctions",
     "title": "Coordinating conjunctions: and, but, or, nor, for, yet, so",
-    "shortExplanation": "FANBOYS: For, And, Nor, But, Or, Yet, So",
+    "shortExplanation": "Links grammatically equal words, phrases, or independent clauses using FANBOYS (for, and, nor, but, or, yet, so).",
     "longExplanation": "Coordinating conjunctions connect equivalent parts of a sentence.\nSeven Basic (acronym FANBOYS):\n• for = because (formal): She left, for she was tired.\n• and = and (adding)\n• nor = and not (Neither/Nor... inversion!): She didn't call, nor did she write.\n• but = but (contrast)\n• or = or (alternative)\n• yet = however (contrast, more formal but)\n• so = therefore (consequence)",
-    "formation": "FANBOYS: For, And, Nor, But, Or, Yet, So",
+    "formation": "Clause 1, + for / and / nor / but / or / yet / so + Clause 2",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2937,9 +2936,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Subordinating conjunctions",
     "title": "Subordinating conjunctions: although, whereas, provided, unless...",
-    "shortExplanation": "although, as though, whereas, provided that, unless, given that, in case",
+    "shortExplanation": "Connects dependent clauses of contrast, condition, or cause (although, whereas, provided that, unless, given that, in case).",
     "longExplanation": "Subordinating conjunctions introduce subordinate clauses.\nBy value:\n• Time: when, while, as, after, before, until, once, as soon as, whenever\n• Reasons: because, since, as, given that, seeing that\n• Conditions: if, unless, provided, as long as, in case, supposing\n• Goals: so that, in order that, best\n• Concessions: although, even though, whereas, while, however",
-    "formation": "although, as though, whereas, provided that, unless, given that, in case",
+    "formation": "Main Clause + Subordinating Conjunction + Dependent Clause",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2957,9 +2956,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Comma, semicolon and colon",
     "title": "Comma, semicolon and colon",
-    "shortExplanation": "Use a comma before FANBOYS. Use a semicolon to link related clauses.",
+    "shortExplanation": "Clarifies sentence structure with commas (clause/list separation), semicolons (closely linked clauses), and colons (explanations/lists).",
     "longExplanation": "Comma:\n• Before coordinating conjunctions FANBOYS between independent clauses.\n• After introductory words/turns of phrase: However, she decided to stay.\n• In the enumerations (Oxford comma - before the last and): apples, oranges, and bananas.\nSemicolon (;): connects two independent clauses without a conjunction.\nShe was tired; she went to bed\nColon (:): introduces a list, explanation, quotation.",
-    "formation": "Use a comma before FANBOYS. Use a semicolon to link related clauses.",
+    "formation": "Clause 1, + FANBOYS + Clause 2  |  Clause 1; Clause 2  |  Intro: Explanation/List",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2977,9 +2976,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Dash, apostrophe and quotation marks",
     "title": "Dash, apostrophe and quotation marks",
-    "shortExplanation": "Em dash - for emphasis - sets off a phrase. It's vs its. \"Direct speech\"",
+    "shortExplanation": "Uses em dashes for emphatic asides, apostrophes for possession/contraction (it's vs. its), and quotation marks for direct speech.",
     "longExplanation": "Dash (—): highlights a plug-in construction (stronger than a comma): The solution - though expensive - proven effective.\nApostrophe:\n• Abbreviations: it's = it is; don't; they're\n• Possessive case: John's book; the students' results\n• \nQuotes: AmE - double (\"text\"), BrE - single ('text').",
-    "formation": "Em dash - for emphasis - sets off a phrase. It's vs its. \"Direct speech\"",
+    "formation": "Em dash (— aside —)  |  Apostrophe (it's vs. its)  |  \"Direct quote\"",
     "level": "CEFR C2",
     "examples": [
       {
@@ -2997,9 +2996,9 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "language": "en",
     "pattern": "Special and indirect questions in academic text",
     "title": "Special and indirect questions in academic text",
-    "shortExplanation": "The question is whether... / I wonder what the data shows.",
+    "shortExplanation": "Embeds research or analytical questions smoothly into formal statements using statement word order and 'whether/what/how'.",
     "longExplanation": "In academic texts, direct questions are replaced by indirect ones (interrogative clauses).\nAn indirect question is a subordinate clause with the usual word order (without inversion, without do).\nIntroductory words: whether, if (yes/no), what, where, when, how, why, which.\nExample: What does this data show? → The question is what this data shows.",
-    "formation": "The question is whether... / I wonder what the data shows.",
+    "formation": "The question is whether + S + V  |  I wonder what / how + S + V",
     "level": "CEFR C2",
     "examples": [
       {
@@ -4000,7 +3999,7 @@ export const GRAMMAR_EN: GrammarPattern[] = [
     "shortExplanation": "Continue doing something, happen (\"What's going on?\"), or move on to the next stage.",
     "longExplanation": "Distinguish \"go on V-ing\" (continue the SAME task) vs \"go on to + Verb\" (finish step A and shift to step B).",
     "formation": "Subject + go on (+ V-ing / to + Verb)",
-    "level": "CEFR A2",
+    "level": "CEFR B1",
     "examples": [
       {
         "sentence": "What's going on in the courtyard right now?",
@@ -5209,6 +5208,506 @@ export const GRAMMAR_EN: GrammarPattern[] = [
       {
         "sentence": "Feel free to step out—I'll take over moderating the chat.",
         "translation": "You can leave now since I'll handle chat moderation from here."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_48",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "gonna",
+    "title": "gonna — Informal 'going to' (Future Plans)",
+    "shortExplanation": "Everyday spoken contraction of 'going to' before a base verb for plans and predictions.",
+    "longExplanation": "In natural spoken English, 'going to + Verb' is frequently pronounced and transcribed as 'gonna + Verb' (e.g. 'I'm gonna call him'). Never use 'gonna' before a place noun ('I'm going to school', never 'gonna school') or in formal writing.",
+    "formation": "Subject + am / is / are + gonna + Base Verb",
+    "examples": [
+      {
+        "sentence": "I'm gonna grab some coffee before the meeting.",
+        "translation": "I am going to get some coffee before the meeting."
+      },
+      {
+        "sentence": "It's gonna rain if those clouds keep coming.",
+        "translation": "It is going to rain if those clouds keep coming."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_49",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "wanna",
+    "title": "wanna — Informal 'want to' (Desire)",
+    "shortExplanation": "Everyday spoken contraction of 'want to' (or 'want a') used in casual conversation.",
+    "longExplanation": "'Wanna' replaces 'want to' with I, you, we, they, or after auxiliaries ('Do you wanna come?'). It is not used for third-person singular 'wants to' (keep 'He wants to go') or in formal writing.",
+    "formation": "I / You / We / They + wanna + Base Verb",
+    "examples": [
+      {
+        "sentence": "Do you wanna watch a movie tonight?",
+        "translation": "Do you want to watch a movie tonight?"
+      },
+      {
+        "sentence": "I don't wanna miss the last train.",
+        "translation": "I do not want to miss the last train."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_50",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "gotta",
+    "title": "gotta — Informal 'have got to' (Need / Must)",
+    "shortExplanation": "Casual spoken contraction of '(have) got to', meaning 'have to' or 'must'.",
+    "longExplanation": "Common in everyday speech to express urgency or necessity ('I gotta go', 'You've gotta see this'). In rapid speech, the auxiliary 'have/has' is often dropped before 'gotta'.",
+    "formation": "Subject (+ 've / 's) + gotta + Base Verb",
+    "examples": [
+      {
+        "sentence": "Sorry, I gotta run or I'll be late.",
+        "translation": "Sorry, I have to leave now or I will be late."
+      },
+      {
+        "sentence": "You've gotta try this noodle soup.",
+        "translation": "You really must try this noodle soup."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_51",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "turn off",
+    "title": "turn off (Phrasal Verb)",
+    "shortExplanation": "Stop a machine, light, or water flow; informally, make someone lose interest.",
+    "longExplanation": "Separable phrasal verb: you can say 'turn off the light' or 'turn the light off' (pronouns must go in the middle: 'turn it off').",
+    "formation": "Subject + turn off + Device  |  turn + Device + off",
+    "examples": [
+      {
+        "sentence": "Please turn off the lights before leaving.",
+        "translation": "Please switch the lights off before you leave."
+      },
+      {
+        "sentence": "Could you turn it off for a minute?",
+        "translation": "Could you shut it off for a minute?"
+      }
+    ]
+  },
+  {
+    "id": "en_a2_52",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "turn up",
+    "title": "turn up (Phrasal Verb)",
+    "shortExplanation": "Increase volume/heat, arrive unexpectedly, or be found after being lost.",
+    "longExplanation": "Separable when increasing volume/heat ('turn the music up'). Inseparable when meaning 'arrive' or 'reappear' ('My keys finally turned up').",
+    "formation": "Subject + turn (+ Noun) + up",
+    "examples": [
+      {
+        "sentence": "Can you turn up the volume a bit?",
+        "translation": "Can you make the sound a little louder?"
+      },
+      {
+        "sentence": "He turned up twenty minutes late.",
+        "translation": "He arrived twenty minutes late."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_53",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "turn down",
+    "title": "turn down (Phrasal Verb)",
+    "shortExplanation": "Lower volume/heat, or politely refuse an offer, invitation, or request.",
+    "longExplanation": "Separable in both senses: 'turn down the offer' / 'turn it down'. Very common in workplace and everyday dialogue.",
+    "formation": "Subject + turn down + Offer/Volume  |  turn + Noun + down",
+    "examples": [
+      {
+        "sentence": "She turned down the job offer.",
+        "translation": "She declined the job offer."
+      },
+      {
+        "sentence": "Please turn the music down after ten.",
+        "translation": "Please lower the music volume after ten o'clock."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_54",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "give back",
+    "title": "give back (Phrasal Verb)",
+    "shortExplanation": "Return something borrowed to its owner, or contribute positively to a community.",
+    "longExplanation": "Separable when returning an object ('give the book back' / 'give it back'). Can also be used without an object for charity or gratitude ('give back to the community').",
+    "formation": "Subject + give (+ Object) + back (+ to + Person)",
+    "examples": [
+      {
+        "sentence": "Don't forget to give back my charger.",
+        "translation": "Remember to return my charger to me."
+      },
+      {
+        "sentence": "He wants to give back to his hometown.",
+        "translation": "He wants to contribute something helpful to his hometown."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_55",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "hang out",
+    "title": "hang out (Phrasal Verb)",
+    "shortExplanation": "Spend relaxed, unstructured time with friends or at a favorite place.",
+    "longExplanation": "Inseparable casual verb very common in vlogs and everyday speech. Use 'with + Person' or 'at/in + Place'.",
+    "formation": "Subject + hang out (+ with + Person / at + Place)",
+    "examples": [
+      {
+        "sentence": "We usually hang out at the park on Sundays.",
+        "translation": "We usually spend relaxed time together at the park on Sundays."
+      },
+      {
+        "sentence": "Do you want to hang out after class?",
+        "translation": "Would you like to spend time together after class?"
+      }
+    ]
+  },
+  {
+    "id": "en_a2_56",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "check out",
+    "title": "check out (Phrasal Verb)",
+    "shortExplanation": "Look closely at something interesting, pay and leave a hotel, or borrow from a library.",
+    "longExplanation": "Separable when recommending or inspecting something ('Check this out!' / 'check out that channel'). Inseparable when leaving a hotel ('check out by noon').",
+    "formation": "Subject + check out + Noun  |  check + Noun + out",
+    "examples": [
+      {
+        "sentence": "Check out this view from the roof!",
+        "translation": "Take a look at this view from the roof!"
+      },
+      {
+        "sentence": "We have to check out of the hotel by eleven.",
+        "translation": "We must leave and settle our hotel room by eleven o'clock."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_57",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "set up",
+    "title": "set up (Phrasal Verb)",
+    "shortExplanation": "Arrange, install, organize an event/meeting, or start a business/system.",
+    "longExplanation": "Separable phrasal verb widely used in tech, work, and daily life ('set up a meeting', 'set it up').",
+    "formation": "Subject + set up + System/Event  |  set + Noun + up",
+    "examples": [
+      {
+        "sentence": "Let me set up the projector before we begin.",
+        "translation": "Let me get the projector ready before we start."
+      },
+      {
+        "sentence": "They set up a small bakery last year.",
+        "translation": "They started a small bakery last year."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_58",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "sign up",
+    "title": "sign up (Phrasal Verb)",
+    "shortExplanation": "Register or enroll for a course, service, event, or membership.",
+    "longExplanation": "Inseparable when registering yourself ('sign up for a class'); separable when registering someone else ('sign him up').",
+    "formation": "Subject + sign up (+ for + Course/Event)",
+    "examples": [
+      {
+        "sentence": "I signed up for a weekend pottery class.",
+        "translation": "I registered for a weekend pottery class."
+      },
+      {
+        "sentence": "You can sign up online in two minutes.",
+        "translation": "You can create an account or register online in two minutes."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_59",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "calm down",
+    "title": "calm down (Phrasal Verb)",
+    "shortExplanation": "Become less angry, anxious, or excited — or help someone else relax.",
+    "longExplanation": "Works both intransitively ('Calm down!') and transitively/separably ('calm him down').",
+    "formation": "Subject + calm (+ Person) + down",
+    "examples": [
+      {
+        "sentence": "Take a deep breath and calm down.",
+        "translation": "Breathe deeply and relax."
+      },
+      {
+        "sentence": "Soft music helped calm the baby down.",
+        "translation": "Gentle music helped soothe the baby."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_60",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "slow down",
+    "title": "slow down (Phrasal Verb)",
+    "shortExplanation": "Reduce speed or pace, or live/work less frantically.",
+    "longExplanation": "Used literally for vehicles/walking/speech and figuratively for pacing work or life. Separable when causing something else to slow ('slow it down').",
+    "formation": "Subject + slow (+ Noun) + down",
+    "examples": [
+      {
+        "sentence": "Could you slow down a little when you speak?",
+        "translation": "Could you speak a bit more slowly?"
+      },
+      {
+        "sentence": "Traffic slowed down near the bridge.",
+        "translation": "Cars began moving more slowly near the bridge."
+      }
+    ]
+  },
+  {
+    "id": "en_a2_61",
+    "language": "en",
+    "level": "CEFR A2",
+    "pattern": "make sure",
+    "title": "make sure — Ensuring Something Happens",
+    "shortExplanation": "Check or take action to be completely certain that something happens or is true.",
+    "longExplanation": "Followed by a '(that) + Clause' (present tense even for future reference) or 'of + Noun'. Extremely common in instructions, advice, and tutorials.",
+    "formation": "make sure + (that) + Subject + Verb  |  make sure of + Noun",
+    "examples": [
+      {
+        "sentence": "Make sure you lock the door before bed.",
+        "translation": "Be certain that you lock the door before going to sleep."
+      },
+      {
+        "sentence": "I checked twice to make sure everything was packed.",
+        "translation": "I verified twice so I was certain nothing was forgotten."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_73",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "get + Past Participle (V3)",
+    "title": "get + V3 — Conversational Get-Passive",
+    "shortExplanation": "Informal passive highlighting an event, change of state, or unexpected outcome ('got fired', 'get married', 'got stuck').",
+    "longExplanation": "In spoken English, 'get + V3' often replaces 'be + V3' to emphasize action, suddenness, or personal impact (e.g., 'He got promoted', 'My bike got stolen'). Rarely used with stative verbs like 'know' or 'believe'.",
+    "formation": "Subject + get / gets / got / getting + Past Participle (V3)",
+    "examples": [
+      {
+        "sentence": "We got stuck in traffic for an hour.",
+        "translation": "We were trapped in traffic for an hour."
+      },
+      {
+        "sentence": "She got promoted to senior designer.",
+        "translation": "She was promoted to senior designer."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_74",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "take care of",
+    "title": "take care of (Phrasal Verb)",
+    "shortExplanation": "Look after someone/something, or handle a task or responsibility.",
+    "longExplanation": "Inseparable three-word phrasal verb: always place the object after 'of' ('take care of the kids', 'take care of the bill').",
+    "formation": "Subject + take care of + Person / Task / Thing",
+    "examples": [
+      {
+        "sentence": "She takes care of her younger brother after school.",
+        "translation": "She looks after her younger brother after school."
+      },
+      {
+        "sentence": "Don't worry, I'll take care of the booking.",
+        "translation": "Don't worry, I will handle the reservation."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_75",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "look forward to",
+    "title": "look forward to (Phrasal Verb)",
+    "shortExplanation": "Feel excited and eager about something that will happen in the future.",
+    "longExplanation": "Because 'to' is a preposition here (not an infinitive marker), it MUST be followed by a noun or gerund (V-ing): 'look forward to seeing you', never 'look forward to see you'.",
+    "formation": "Subject + look forward to + Noun / V-ing",
+    "examples": [
+      {
+        "sentence": "I'm really looking forward to seeing you next week.",
+        "translation": "I am very excited to see you next week."
+      },
+      {
+        "sentence": "We look forward to your reply.",
+        "translation": "We eagerly await your response."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_76",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "put up with",
+    "title": "put up with (Phrasal Verb)",
+    "shortExplanation": "Tolerate or endure an unpleasant person, habit, or situation without complaining.",
+    "longExplanation": "Inseparable three-word phrasal verb: 'I can't put up with this noise anymore.' Common in both spoken and semi-formal English.",
+    "formation": "Subject + put up with + Noun / V-ing",
+    "examples": [
+      {
+        "sentence": "I don't know how you put up with that noise.",
+        "translation": "I don't understand how you tolerate that noise."
+      },
+      {
+        "sentence": "She refused to put up with rude behavior.",
+        "translation": "She refused to endure impolite treatment."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_77",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "get along with",
+    "title": "get along with (Phrasal Verb)",
+    "shortExplanation": "Have a friendly, harmonious relationship with someone (British equivalent: 'get on with').",
+    "longExplanation": "Inseparable three-word phrasal verb. Can also drop 'with' when the subject is plural ('They get along great').",
+    "formation": "Subject + get along (+ with + Person)",
+    "examples": [
+      {
+        "sentence": "She gets along really well with her coworkers.",
+        "translation": "She has a very friendly relationship with her colleagues."
+      },
+      {
+        "sentence": "Do you and your roommate get along?",
+        "translation": "Do you and your roommate have a good relationship?"
+      }
+    ]
+  },
+  {
+    "id": "en_b1_78",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "come up with",
+    "title": "come up with (Phrasal Verb)",
+    "shortExplanation": "Think of, invent, or produce an idea, plan, answer, or needed amount of money.",
+    "longExplanation": "Inseparable three-word phrasal verb. Much more natural in spoken English than 'invent' when talking about ideas or solutions.",
+    "formation": "Subject + come up with + Idea / Plan / Solution",
+    "examples": [
+      {
+        "sentence": "We need to come up with a simpler design.",
+        "translation": "We need to think of a simpler design."
+      },
+      {
+        "sentence": "She came up with a clever excuse.",
+        "translation": "She invented a clever excuse."
+      }
+    ]
+  },
+  {
+    "id": "en_b1_79",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "feel like + V-ing / Noun",
+    "title": "feel like + V-ing / Noun — Being in the Mood",
+    "shortExplanation": "Expresses a present desire or mood to do or have something ('in the mood for').",
+    "longExplanation": "Followed by a gerund (V-ing) or a noun: 'I feel like eating ramen' / 'I don't feel like going out'. Can also mean 'seem like' ('It feels like summer').",
+    "formation": "Subject + (don't/doesn't) feel like + V-ing / Noun",
+    "examples": [
+      {
+        "sentence": "I don't feel like cooking tonight.",
+        "translation": "I am not in the mood to cook tonight."
+      },
+      {
+        "sentence": "Do you feel like going for a walk?",
+        "translation": "Would you like to go for a walk?"
+      }
+    ]
+  },
+  {
+    "id": "en_b1_80",
+    "language": "en",
+    "level": "CEFR B1",
+    "pattern": "It takes + Time + to + Verb",
+    "title": "It takes + Time + to + Verb — Duration Required",
+    "shortExplanation": "States how much time or effort is required to complete an action.",
+    "longExplanation": "Use dummy subject 'It' + take (any tense: takes/took/will take) + optional person + time duration + to-infinitive.",
+    "formation": "It + takes / took / will take (+ Person) + Time + to + Base Verb",
+    "examples": [
+      {
+        "sentence": "It takes about twenty minutes to walk there.",
+        "translation": "Walking there requires about twenty minutes."
+      },
+      {
+        "sentence": "It took me two weeks to finish the project.",
+        "translation": "I needed two weeks to complete the project."
+      }
+    ]
+  },
+  {
+    "id": "en_b2_63",
+    "language": "en",
+    "level": "CEFR B2",
+    "pattern": "might as well + Verb",
+    "title": "might as well + Verb — Pragmatic Suggestion",
+    "shortExplanation": "Suggests doing something because there is no better option or nothing to lose ('may as well').",
+    "longExplanation": "'Might as well' (or 'may as well') + Base Verb conveys a relaxed, practical attitude: doing X makes sense given the current circumstances.",
+    "formation": "Subject + might / may + as well + Base Verb",
+    "examples": [
+      {
+        "sentence": "Since the bus is delayed, we might as well walk.",
+        "translation": "Because the bus is late, walking is the best option."
+      },
+      {
+        "sentence": "We're already downtown, so we may as well grab lunch.",
+        "translation": "Since we are already downtown, we should just have lunch too."
+      }
+    ]
+  },
+  {
+    "id": "en_b2_64",
+    "language": "en",
+    "level": "CEFR B2",
+    "pattern": "even if",
+    "title": "even if — Hypothetical Concession",
+    "shortExplanation": "Introduces an extreme or hypothetical condition that will NOT change the main outcome.",
+    "longExplanation": "Unlike 'even though' (which introduces a known fact), 'even if' introduces an imagined or uncertain condition: 'Even if it rains tomorrow, we'll still hike.'",
+    "formation": "Even if + Condition Clause, Main Clause",
+    "examples": [
+      {
+        "sentence": "Even if it rains tomorrow, we'll still go hiking.",
+        "translation": "Whether or not it rains tomorrow, we will still go hiking."
+      },
+      {
+        "sentence": "I wouldn't buy it even if it were half price.",
+        "translation": "Even at a 50% discount, I would still not buy it."
+      }
+    ]
+  },
+  {
+    "id": "en_b2_65",
+    "language": "en",
+    "level": "CEFR B2",
+    "pattern": "as far as ... know / concerned",
+    "title": "as far as ... — Limiting Scope or Perspective",
+    "shortExplanation": "Frames a statement within the limits of one's knowledge or personal viewpoint.",
+    "longExplanation": "Common idiomatic frames: 'As far as I know' (to the best of my knowledge) and 'As far as I'm concerned' (from my point of view). Great for natural hedging in discussions.",
+    "formation": "As far as + Subject + know(s) / be concerned, + Main Clause",
+    "examples": [
+      {
+        "sentence": "As far as I know, the shop is still open.",
+        "translation": "To the best of my knowledge, the shop is still open."
+      },
+      {
+        "sentence": "As far as I'm concerned, the plan looks solid.",
+        "translation": "From my perspective, the plan looks reliable."
       }
     ]
   }

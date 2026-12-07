@@ -31,8 +31,10 @@ export function buildGrammarRules(outDir = GRAMMAR_OUT_DIR) {
 
         for (const r of ruleSet.nlpRules || []) validateRuleId(r.id, 'nlpRules');
         for (const r of ruleSet.sequenceRules || []) validateRuleId(r.id, 'sequenceRules');
+        for (const r of ruleSet.templates || []) validateRuleId(r.id, 'templates');
         for (const r of ruleSet.splitRules || []) validateRuleId(r.id, 'splitRules');
         for (const r of ruleSet.phrasalVerbs || []) validateRuleId(r.id, 'phrasalVerbs');
+        for (const id of Object.values(ruleSet.legacyPatternAliases || {})) validateRuleId(id, 'legacyPatternAliases');
 
         const outPath = path.join(rulesDir, `${lang}.json`);
         fs.writeFileSync(outPath, JSON.stringify(ruleSet));

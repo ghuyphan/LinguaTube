@@ -11,7 +11,12 @@ import { tokenizeEnglish, tokenizeVietnamese } from '../utils/tokenizer.js';
 let nlpPromise = null;
 async function getCompromise() {
     if (!nlpPromise) {
-        nlpPromise = import('compromise').then(mod => mod.default || mod);
+        nlpPromise = import('compromise')
+            .then(mod => mod.default || mod)
+            .catch(err => {
+                nlpPromise = null;
+                throw err;
+            });
     }
     return nlpPromise;
 }
@@ -20,6 +25,11 @@ const CLAUSE_BREAK_RE = /[.?!;]/;
 const PHRASAL_STOP_PUNCT_RE = /[.?!;:,]/;
 const EN_VERB_TAGS = new Set(['Verb', 'Infinitive', 'Imperative', 'Gerund', 'PastTense', 'Participle']);
 const EN_AUX_PHRASAL_ALLOWED = new Set(['get', 'be', 'have']);
+const VI_MODAL_VERBS = new Set([
+    'muốn', 'cần', 'phải', 'nên', 'định', 'thích', 'biết',
+    'dám', 'sợ', 'ngại', 'thử', 'cho', 'bảo', 'rủ', 'mời',
+    'giúp', 'bắt đầu', 'tiếp tục', 'ngừng', 'quyết định'
+]);
 
 function compileSplitRules(rules) {
     return rules.map(rule => ({
@@ -189,6 +199,9 @@ function findSplitRuleMatches(text, wordSpans, wordsLower, compiledRules, hasBre
                 if (rule.sameClauseOnly && CLAUSE_BREAK_RE.test(text.slice(leftCharEnd, rightCharStart))) {
                     break;
                 }
+                if (rule.forbidComma && text.slice(leftCharEnd, rightCharStart).includes(',')) {
+                    break;
+                }
 
                 const tokenIndices = [];
                 for (let k = leftHit.start; k <= leftHit.end; k++) tokenIndices.push(wordSpans[k].index);
@@ -346,6 +359,22 @@ async function detectVietnamese(text, providedTokens = null) {
     const hasClauseBreakAfterWord = wordIdx =>
         wordIdx >= wordSpans.length - 1 || hasBreakBetween(wordIdx, wordIdx + 1, true);
 
+    const hasQuestionEndAfterWord = wordIdx => {
+        if (wordIdx >= wordSpans.length - 1) {
+            const curTokIdx = wordSpans[wordIdx].index;
+            if (curTokIdx + 1 >= tokens.length) return true;
+            const nextSurf = (tokens[curTokIdx + 1]?.surface || '').trim();
+            return nextSurf === '?' || nextSurf === '？';
+        }
+        const curTokIdx = wordSpans[wordIdx].index;
+        const nextTokIdx = wordSpans[wordIdx + 1].index;
+        for (let t = curTokIdx + 1; t < nextTokIdx; t++) {
+            const surf = (tokens[t]?.surface || '').trim();
+            if (surf === '?' || surf === '？') return true;
+        }
+        return false;
+    };
+
     const hasBreakBeforeWord = wordIdx =>
         wordIdx > 0 && hasBreakBetween(wordIdx - 1, wordIdx, true);
 
@@ -365,11 +394,15 @@ async function detectVietnamese(text, providedTokens = null) {
             if (rule.prevPosSet) {
                 if (i === 0 || hasBreakBetween(i - 1, i)) continue;
                 if (!rule.prevPosSet.has(wordSpans[i - 1].token?.partOfSpeech)) continue;
+                if (!rule.sentenceEnd && !rule.questionEnd && rule.prevPosSet.has('Verb') && VI_MODAL_VERBS.has(wordsLower[i - 1])) {
+                    continue;
+                }
             }
             if (rule.nextPosSet) {
                 if (endWordIdx + 1 >= wordSpans.length || hasBreakBetween(endWordIdx, endWordIdx + 1)) continue;
                 if (!rule.nextPosSet.has(wordSpans[endWordIdx + 1].token?.partOfSpeech)) continue;
             }
+            if (rule.questionEnd && !hasQuestionEndAfterWord(endWordIdx)) continue;
             if (rule.sentenceEnd && !hasClauseBreakAfterWord(endWordIdx)) continue;
 
             const startChar = wordSpans[i].start;

@@ -3653,5 +3653,355 @@ export const GRAMMAR_EN_ZH: Record<string, GrammarTranslation> = {
         "translation": "你放心出去休息吧——聊天区管理我来接手。"
       }
     ]
+  },
+  "en_a2_48": {
+    "title": "gonna — 口语化的 going to（打算 / 将要）",
+    "shortExplanation": "日常口语中 'going to + 动词原形' 的缩略形式，用来表达计划或预测。",
+    "longExplanation": "在自然对话和视频字幕中极常见，但不能用在地点名词前，也不适合正式书面语。",
+    "formation": "主语 + be + gonna + 动词原形",
+    "examples": [
+      {
+        "translation": "开会前我打算去买杯咖啡。"
+      },
+      {
+        "translation": "要是那些云继续飘过来，天就要下雨了。"
+      }
+    ]
+  },
+  "en_a2_49": {
+    "title": "wanna — 口语化的 want to（想要）",
+    "shortExplanation": "日常口语中 'want to' 的常见缩略说法。",
+    "longExplanation": "用于 I/you/we/they 或助动词之后，不替代第三人称单数 wants to，也不用于正式写作。",
+    "formation": "I/You/We/They + wanna + 动词原形",
+    "examples": [
+      {
+        "translation": "今晚你想看电影吗？"
+      },
+      {
+        "translation": "我不想错过末班车。"
+      }
+    ]
+  },
+  "en_a2_50": {
+    "title": "gotta — 口语化的 (have) got to（必须 / 得）",
+    "shortExplanation": "口语中 '(have) got to' 的缩略，表示“必须、得”。",
+    "longExplanation": "常用来表达紧急需要或强烈推荐，快速说话时常省略 have/has。",
+    "formation": "主语 (+ 've/'s) + gotta + 动词原形",
+    "examples": [
+      {
+        "translation": "抱歉，我得赶紧走了，不然要迟到了。"
+      },
+      {
+        "translation": "你一定要尝尝这碗汤面。"
+      }
+    ]
+  },
+  "en_a2_51": {
+    "title": "turn off（短语动词）— 关闭 / 使扫兴",
+    "shortExplanation": "关闭电器、灯光或水流；引申为让人失去兴趣。",
+    "longExplanation": "可分离短语动词，代词必须放在中间（turn it off）。",
+    "formation": "主语 + turn off + 设备 / turn + 设备 + off",
+    "examples": [
+      {
+        "translation": "离开前请把灯关掉。"
+      },
+      {
+        "translation": "你能把它关一会儿吗？"
+      }
+    ]
+  },
+  "en_a2_52": {
+    "title": "turn up（短语动词）— 调大 / 出现",
+    "shortExplanation": "调大音量或温度，或表示意外出现、失而复得。",
+    "longExplanation": "表示“调大”时可分离；表示“出现”时作不及物动词。",
+    "formation": "主语 + turn (+ 名词) + up",
+    "examples": [
+      {
+        "translation": "你能把音量调大一点吗？"
+      },
+      {
+        "translation": "他迟到了二十分钟才露面。"
+      }
+    ]
+  },
+  "en_a2_53": {
+    "title": "turn down（短语动词）— 拒绝 / 调小",
+    "shortExplanation": "拒绝提议或邀请，或者调低音量、温度。",
+    "longExplanation": "两种含义都可分离使用（turn it down）。",
+    "formation": "主语 + turn down + 宾语 / turn + 宾语 + down",
+    "examples": [
+      {
+        "translation": "她拒绝了那份工作邀请。"
+      },
+      {
+        "translation": "十点以后请把音乐声音调小。"
+      }
+    ]
+  },
+  "en_a2_54": {
+    "title": "give back（短语动词）— 归还 / 回馈",
+    "shortExplanation": "把借来的东西还给原主，或回馈社区、家乡。",
+    "longExplanation": "带宾语时可分离（give it back）。",
+    "formation": "主语 + give (+ 宾语) + back (+ to + 人)",
+    "examples": [
+      {
+        "translation": "别忘了把我的充电器还给我。"
+      },
+      {
+        "translation": "他想回馈自己的家乡。"
+      }
+    ]
+  },
+  "en_a2_55": {
+    "title": "hang out（短语动词）— 闲逛 / 一起玩",
+    "shortExplanation": "和朋友轻松聚在一起消磨时间，或在喜欢的地方待着。",
+    "longExplanation": "不可分离的日常高频短语动词，常见于播客与 vlog。",
+    "formation": "主语 + hang out (+ with + 人 / at + 地点)",
+    "examples": [
+      {
+        "translation": "我们周日通常在公园一起闲逛。"
+      },
+      {
+        "translation": "下课后想一起出去玩吗？"
+      }
+    ]
+  },
+  "en_a2_56": {
+    "title": "check out（短语动词）— 看看 / 退房结账",
+    "shortExplanation": "仔细看某样有趣的东西，或办理酒店退房、收银结账。",
+    "longExplanation": "表示“看看”时可分离（Check this out!）；表示退房时不可分离。",
+    "formation": "主语 + check out + 名词 / check + 名词 + out",
+    "examples": [
+      {
+        "translation": "快看看屋顶上的这片风景！"
+      },
+      {
+        "translation": "我们必须在十一点前办理退房。"
+      }
+    ]
+  },
+  "en_a2_57": {
+    "title": "set up（短语动词）— 设置 / 安排 / 创办",
+    "shortExplanation": "安装配置设备、安排会议，或创办公司与系统。",
+    "longExplanation": "可分离的高频短语动词，在职场与科技语境中极常用。",
+    "formation": "主语 + set up + 名词 / set + 名词 + up",
+    "examples": [
+      {
+        "translation": "开始前让我先调好投影仪。"
+      },
+      {
+        "translation": "他们去年创办了一家小面包店。"
+      }
+    ]
+  },
+  "en_a2_58": {
+    "title": "sign up（短语动词）— 报名 / 注册",
+    "shortExplanation": "报名参加课程、活动，或注册账号与会员。",
+    "longExplanation": "接具体项目时常搭配 for（sign up for...）。",
+    "formation": "主语 + sign up (+ for + 项目)",
+    "examples": [
+      {
+        "translation": "我报名了一个周末陶艺班。"
+      },
+      {
+        "translation": "你在网上两分钟就能注册好。"
+      }
+    ]
+  },
+  "en_a2_59": {
+    "title": "calm down（短语动词）— 冷静下来 / 使平静",
+    "shortExplanation": "平复愤怒、焦虑或激动的情绪，或安抚他人。",
+    "longExplanation": "既可单独使用（Calm down!），也可加宾语分离使用（calm him down）。",
+    "formation": "主语 + calm (+ 人) + down",
+    "examples": [
+      {
+        "translation": "深吸一口气，冷静下来。"
+      },
+      {
+        "translation": "轻柔的音乐帮宝宝平静了下来。"
+      }
+    ]
+  },
+  "en_a2_60": {
+    "title": "slow down（短语动词）— 放慢速度 / 慢下来",
+    "shortExplanation": "减慢车速、语速，或放缓工作与生活的节奏。",
+    "longExplanation": "可作不及物动词，也可接宾语分离使用（slow it down）。",
+    "formation": "主语 + slow (+ 名词) + down",
+    "examples": [
+      {
+        "translation": "你说话的时候能稍微慢一点吗？"
+      },
+      {
+        "translation": "桥附近的车流慢了下来。"
+      }
+    ]
+  },
+  "en_a2_61": {
+    "title": "make sure — 确保 / 务必确认",
+    "shortExplanation": "核实或采取行动，确保某事一定做到或属实。",
+    "longExplanation": "后接 (that) + 从句（表将来也用一般现在时）或 of + 名词。",
+    "formation": "make sure + (that) + 主语 + 动词",
+    "examples": [
+      {
+        "translation": "睡觉前务必确认门锁好了。"
+      },
+      {
+        "translation": "我检查了两遍，确保东西都收拾好了。"
+      }
+    ]
+  },
+  "en_b1_73": {
+    "title": "get + 过去分词（V3）— 口语被动语态",
+    "shortExplanation": "自然口语中常用的被动结构，强调状态变化或突发结果（如 got stuck、get married）。",
+    "longExplanation": "相比 be + V3，get + V3 更突出动作发生的过程与对主语的直接影响。",
+    "formation": "主语 + get / got / getting + 过去分词",
+    "examples": [
+      {
+        "translation": "我们在堵车里困了一个小时。"
+      },
+      {
+        "translation": "她升职成了高级设计师。"
+      }
+    ]
+  },
+  "en_b1_74": {
+    "title": "take care of（短语动词）— 照顾 / 处理",
+    "shortExplanation": "照看某人或某物，或负责处理某项事务。",
+    "longExplanation": "不可分离的三词短语动词，宾语必须放在 of 之后。",
+    "formation": "主语 + take care of + 人 / 事务",
+    "examples": [
+      {
+        "translation": "她放学后照顾弟弟。"
+      },
+      {
+        "translation": "别担心，预订的事交给我来办。"
+      }
+    ]
+  },
+  "en_b1_75": {
+    "title": "look forward to（短语动词）— 期待 / 盼望",
+    "shortExplanation": "满怀兴奋地期待即将发生的事情。",
+    "longExplanation": "注意这里的 to 是介词，后面必须接名词或动名词 V-ing（不可接动词原形）。",
+    "formation": "主语 + look forward to + 名词 / V-ing",
+    "examples": [
+      {
+        "translation": "我真的很期待下周见到你。"
+      },
+      {
+        "translation": "我们期待您的回复。"
+      }
+    ]
+  },
+  "en_b1_76": {
+    "title": "put up with（短语动词）— 忍受 / 容忍",
+    "shortExplanation": "容忍令人不快的人、习惯或处境。",
+    "longExplanation": "不可分离的三词短语动词，口语中极为常见。",
+    "formation": "主语 + put up with + 名词 / V-ing",
+    "examples": [
+      {
+        "translation": "我真不知道你是怎么忍受那种噪音的。"
+      },
+      {
+        "translation": "她拒绝再容忍粗鲁的行为。"
+      }
+    ]
+  },
+  "en_b1_77": {
+    "title": "get along with（短语动词）— 与……相处融洽",
+    "shortExplanation": "与某人关系友好、合得来（英式英语常说 get on with）。",
+    "longExplanation": "主语为复数时可省略 with（They get along well）。",
+    "formation": "主语 + get along (+ with + 人)",
+    "examples": [
+      {
+        "translation": "她和同事们相处得非常好。"
+      },
+      {
+        "translation": "你和室友相处得来吗？"
+      }
+    ]
+  },
+  "en_b1_78": {
+    "title": "come up with（短语动词）— 想出 / 提出",
+    "shortExplanation": "想出主意、计划、解决办法，或筹集所需资金。",
+    "longExplanation": "不可分离的三词短语动词，在讨论和日常交流中非常高频。",
+    "formation": "主语 + come up with + 主意 / 方案",
+    "examples": [
+      {
+        "translation": "我们需要想出一个更简洁的设计。"
+      },
+      {
+        "translation": "她想出了一个巧妙的借口。"
+      }
+    ]
+  },
+  "en_b1_79": {
+    "title": "feel like + V-ing / 名词 — 想要 / 有心情做某事",
+    "shortExplanation": "表达此刻想做某事或想吃某物的兴致。",
+    "longExplanation": "后面接动名词 V-ing 或名词（I don't feel like cooking）。",
+    "formation": "主语 + feel like + V-ing / 名词",
+    "examples": [
+      {
+        "translation": "今晚我不想做饭。"
+      },
+      {
+        "translation": "你想去散散步吗？"
+      }
+    ]
+  },
+  "en_b1_80": {
+    "title": "It takes + 时间 + to + 动词 — 做某事需要多长时间",
+    "shortExplanation": "表示完成某个动作需要花费多少时间或精力。",
+    "longExplanation": "以形式主语 It 开头，可根据时态变化为 takes/took/will take，并可加人称宾语。",
+    "formation": "It + takes / took (+ 人) + 时间 + to + 动词原形",
+    "examples": [
+      {
+        "translation": "走到那里大约需要二十分钟。"
+      },
+      {
+        "translation": "我花了两周时间才完成这个项目。"
+      }
+    ]
+  },
+  "en_b2_63": {
+    "title": "might as well + 动词 — 不妨 / 干脆……算了",
+    "shortExplanation": "在没有更好选择或不吃亏的情况下，提出务实的建议。",
+    "longExplanation": "语气轻松务实，也可说 may as well + 动词原形。",
+    "formation": "主语 + might / may + as well + 动词原形",
+    "examples": [
+      {
+        "translation": "既然公交晚点了，我们干脆走着去吧。"
+      },
+      {
+        "translation": "反正已经在市中心了，不如顺便吃个午饭。"
+      }
+    ]
+  },
+  "en_b2_64": {
+    "title": "even if — 即使 / 哪怕",
+    "shortExplanation": "引出假设性的条件，强调无论该条件是否发生都不会改变主句结果。",
+    "longExplanation": "与表示既定事实的 even though 不同，even if 用于假设或未确定的情况。",
+    "formation": "Even if + 条件从句, 主句",
+    "examples": [
+      {
+        "translation": "即使明天下雨，我们还是会去徒步。"
+      },
+      {
+        "translation": "哪怕打半价我也不会买。"
+      }
+    ]
+  },
+  "en_b2_65": {
+    "title": "as far as ... know / concerned — 据……所知 / 就……而言",
+    "shortExplanation": "将陈述限定在个人认知范围或立场的常用框架。",
+    "longExplanation": "最常见的搭配为 As far as I know（据我所知）和 As far as I'm concerned（就我而言）。",
+    "formation": "As far as + 主语 + know(s) / be concerned, 主句",
+    "examples": [
+      {
+        "translation": "据我所知，那家店还开着。"
+      },
+      {
+        "translation": "就我而言，这个计划看起来很稳妥。"
+      }
+    ]
   }
 };

@@ -3653,5 +3653,355 @@ export const GRAMMAR_EN_JA: Record<string, GrammarTranslation> = {
         "translation": "席を外して大丈夫ですよ。チャット管理は私が引き継ぎます。"
       }
     ]
+  },
+  "en_a2_48": {
+    "title": "gonna — 口語の going to（〜するつもりだ）",
+    "shortExplanation": "日常会話で「going to + 動詞原形」を短縮した表現で、予定や予測を表します。",
+    "longExplanation": "話し言葉で非常によく使われますが、場所名詞の前（going to school）やフォーマルな文章では使いません。",
+    "formation": "主語 + be動詞 + gonna + 動詞原形",
+    "examples": [
+      {
+        "translation": "会議の前にコーヒーを買ってくるつもりです。"
+      },
+      {
+        "translation": "あの雲が来続けたら雨が降りそうだ。"
+      }
+    ]
+  },
+  "en_a2_49": {
+    "title": "wanna — 口語の want to（〜したい）",
+    "shortExplanation": "日常会話で「want to」を短縮したカジュアルな表現です。",
+    "longExplanation": "主語が I/you/we/they や助動詞の後で使います。三人称単数の wants to には使えません。",
+    "formation": "I/You/We/They + wanna + 動詞原形",
+    "examples": [
+      {
+        "translation": "今夜映画を見たい？"
+      },
+      {
+        "translation": "終電を逃したくないんだ。"
+      }
+    ]
+  },
+  "en_a2_50": {
+    "title": "gotta — 口語の have got to（〜しなきゃ）",
+    "shortExplanation": "「have got to（〜しなければならない）」の口語短縮形です。",
+    "longExplanation": "急ぎの用事や強いおすすめを表す日常会話でよく使われ、have/has が省略されることも多いです。",
+    "formation": "主語 (+ 've/'s) + gotta + 動詞原形",
+    "examples": [
+      {
+        "translation": "ごめん、遅れるからもう行かなきゃ。"
+      },
+      {
+        "translation": "この麺スープは絶対食べてみて。"
+      }
+    ]
+  },
+  "en_a2_51": {
+    "title": "turn off（句動詞）— 消す・電源を切る",
+    "shortExplanation": "電気・機械・水道などを止める、または人の興味を失わせる意味です。",
+    "longExplanation": "分離可能な句動詞で、代名詞は間に挟みます（turn it off）。",
+    "formation": "主語 + turn off + 機器 / turn + 機器 + off",
+    "examples": [
+      {
+        "translation": "出る前に電気を消してください。"
+      },
+      {
+        "translation": "少しの間それを消してもらえますか？"
+      }
+    ]
+  },
+  "en_a2_52": {
+    "title": "turn up（句動詞）— 音量を上げる・現れる",
+    "shortExplanation": "音量や温度を上げる、あるいは予想外に姿を見せる・見つかるという意味です。",
+    "longExplanation": "音量を上げる意味では分離可能、現れる意味では自動詞として使います。",
+    "formation": "主語 + turn (+ 名詞) + up",
+    "examples": [
+      {
+        "translation": "音量を少し上げてもらえますか？"
+      },
+      {
+        "translation": "彼は20分遅れて現れた。"
+      }
+    ]
+  },
+  "en_a2_53": {
+    "title": "turn down（句動詞）— 断る・音量を下げる",
+    "shortExplanation": "申し出や招待を断る、または音量や温度を下げるという意味です。",
+    "longExplanation": "どちらの意味でも分離可能で、代名詞は間に置きます。",
+    "formation": "主語 + turn down + 目的語 / turn + 目的語 + down",
+    "examples": [
+      {
+        "translation": "彼女はその仕事のオファーを断った。"
+      },
+      {
+        "translation": "10時以降は音楽の音量を下げてください。"
+      }
+    ]
+  },
+  "en_a2_54": {
+    "title": "give back（句動詞）— 返す・恩返しする",
+    "shortExplanation": "借りた物を持ち主に返す、または地域社会などに還元するという意味です。",
+    "longExplanation": "物を返すときは分離可能です（give it back）。",
+    "formation": "主語 + give (+ 目的語) + back (+ to + 人)",
+    "examples": [
+      {
+        "translation": "私の充電器を返すのを忘れないでね。"
+      },
+      {
+        "translation": "彼は故郷に恩返しをしたいと思っている。"
+      }
+    ]
+  },
+  "en_a2_55": {
+    "title": "hang out（句動詞）— のんびり過ごす・遊ぶ",
+    "shortExplanation": "友達と気軽に遊んだり、お気に入りの場所でのんびり過ごすことを表します。",
+    "longExplanation": "日常会話やVlogで非常によく使われる非分離の句動詞です。",
+    "formation": "主語 + hang out (+ with + 人 / at + 場所)",
+    "examples": [
+      {
+        "translation": "日曜日はたいてい公園でのんびり過ごします。"
+      },
+      {
+        "translation": "授業のあと一緒に遊ばない？"
+      }
+    ]
+  },
+  "en_a2_56": {
+    "title": "check out（句動詞）— チェックする・チェックアウトする",
+    "shortExplanation": "面白いものを見てみる、ホテルをチェックアウトする、レジで会計する意味です。",
+    "longExplanation": "「見てみて」の意味では分離可能（Check this out!）です。",
+    "formation": "主語 + check out + 名詞 / check + 名詞 + out",
+    "examples": [
+      {
+        "translation": "屋上からのこの景色を見てみて！"
+      },
+      {
+        "translation": "11時までにホテルをチェックアウトしなければなりません。"
+      }
+    ]
+  },
+  "en_a2_57": {
+    "title": "set up（句動詞）— 設定する・設立する・準備する",
+    "shortExplanation": "機器をセットアップする、会議を手配する、会社を立ち上げるといった意味です。",
+    "longExplanation": "仕事・IT・日常で幅広く使われる分離可能な句動詞です。",
+    "formation": "主語 + set up + 名詞 / set + 名詞 + up",
+    "examples": [
+      {
+        "translation": "始める前にプロジェクターを準備させてください。"
+      },
+      {
+        "translation": "彼らは去年小さなパン屋を立ち上げた。"
+      }
+    ]
+  },
+  "en_a2_58": {
+    "title": "sign up（句動詞）— 申し込む・登録する",
+    "shortExplanation": "講座・サービス・イベント・会員などに申し込んだり登録したりする意味です。",
+    "longExplanation": "対象を示すときは for を続けます（sign up for 〜）。",
+    "formation": "主語 + sign up (+ for + 名詞)",
+    "examples": [
+      {
+        "translation": "週末の陶芸教室に申し込みました。"
+      },
+      {
+        "translation": "オンラインで2分ほどで登録できます。"
+      }
+    ]
+  },
+  "en_a2_59": {
+    "title": "calm down（句動詞）— 落ち着く・落ち着かせる",
+    "shortExplanation": "怒りや不安・興奮を静める、または相手を落ち着かせる表現です。",
+    "longExplanation": "自動詞としても、人を挟む分離型（calm him down）としても使えます。",
+    "formation": "主語 + calm (+ 人) + down",
+    "examples": [
+      {
+        "translation": "深呼吸して落ち着いて。"
+      },
+      {
+        "translation": "穏やかな音楽で赤ちゃんが落ち着いた。"
+      }
+    ]
+  },
+  "en_a2_60": {
+    "title": "slow down（句動詞）— 速度を落とす・ペースを緩める",
+    "shortExplanation": "スピードや話す速さを落とす、あるいは生活や仕事のペースを緩める意味です。",
+    "longExplanation": "自動詞としても、目的語を挟む他動詞（slow it down）としても使えます。",
+    "formation": "主語 + slow (+ 名詞) + down",
+    "examples": [
+      {
+        "translation": "話すときもう少しゆっくりにしてもらえますか？"
+      },
+      {
+        "translation": "橋の近くで交通の流れが遅くなった。"
+      }
+    ]
+  },
+  "en_a2_61": {
+    "title": "make sure — 必ず〜する・確かめる",
+    "shortExplanation": "物事が確実に行われるよう確認したり念を押したりする表現です。",
+    "longExplanation": "後ろに (that) + 節（未来のことでも現在形）を続けるのが定番です。",
+    "formation": "make sure + (that) + 主語 + 動詞",
+    "examples": [
+      {
+        "translation": "寝る前に必ずドアに鍵をかけてね。"
+      },
+      {
+        "translation": "全部詰めたか確かめるために二度確認した。"
+      }
+    ]
+  },
+  "en_b1_73": {
+    "title": "get + 過去分詞（V3）— 口語の受動態",
+    "shortExplanation": "状態の変化や思いがけない出来事を強調する、話し言葉の受動態です。",
+    "longExplanation": "be + 過去分詞の代わりに get を使うことで、動作の起こりや影響の大きさが生き生き伝わります。",
+    "formation": "主語 + get / got / getting + 過去分詞",
+    "examples": [
+      {
+        "translation": "1時間も渋滞にはまってしまった。"
+      },
+      {
+        "translation": "彼女はシニアデザイナーに昇進した。"
+      }
+    ]
+  },
+  "en_b1_74": {
+    "title": "take care of（句動詞）— 世話をする・対応する",
+    "shortExplanation": "人やペットの世話をする、または仕事や手続きをきちんと処理するという意味です。",
+    "longExplanation": "非分離の3語句動詞で、目的語は必ず of の後ろに置きます。",
+    "formation": "主語 + take care of + 人 / 事柄",
+    "examples": [
+      {
+        "translation": "彼女は放課後、弟の世話をしている。"
+      },
+      {
+        "translation": "心配しないで、予約は私が手配するよ。"
+      }
+    ]
+  },
+  "en_b1_75": {
+    "title": "look forward to（句動詞）— 〜を楽しみに待つ",
+    "shortExplanation": "これから起こる出来事をワクワクしながら心待ちにする表現です。",
+    "longExplanation": "ここの to は前置詞なので、後ろには必ず名詞か動名詞（V-ing）を置きます。",
+    "formation": "主語 + look forward to + 名詞 / V-ing",
+    "examples": [
+      {
+        "translation": "来週あなたに会えるのを本当に楽しみにしています。"
+      },
+      {
+        "translation": "お返事をお待ちしております。"
+      }
+    ]
+  },
+  "en_b1_76": {
+    "title": "put up with（句動詞）— 〜を我慢する・耐える",
+    "shortExplanation": "不快な状況や人の態度などを我慢して受け入れる意味です。",
+    "longExplanation": "非分離の3語句動詞で、会話で非常によく使われます。",
+    "formation": "主語 + put up with + 名詞 / V-ing",
+    "examples": [
+      {
+        "translation": "あの騒音によく耐えられるね。"
+      },
+      {
+        "translation": "彼女は失礼な態度を我慢するのを拒んだ。"
+      }
+    ]
+  },
+  "en_b1_77": {
+    "title": "get along with（句動詞）— 〜と仲良くやる",
+    "shortExplanation": "誰かと良好な関係を築く・うまくやっていく意味です（英英語では get on with）。",
+    "longExplanation": "主語が複数のときは with を省いて get along だけでも使えます。",
+    "formation": "主語 + get along (+ with + 人)",
+    "examples": [
+      {
+        "translation": "彼女は同僚ととてもうまくやっている。"
+      },
+      {
+        "translation": "ルームメイトとは仲良くやってる？"
+      }
+    ]
+  },
+  "en_b1_78": {
+    "title": "come up with（句動詞）— 〜を思いつく・考え出す",
+    "shortExplanation": "アイデア・計画・解決策などを思いつく、または必要なお金を工面する意味です。",
+    "longExplanation": "会議や日常会話で頻繁に使われる非分離の3語句動詞です。",
+    "formation": "主語 + come up with + 名詞",
+    "examples": [
+      {
+        "translation": "もっとシンプルなデザインを考え出す必要がある。"
+      },
+      {
+        "translation": "彼女はうまい言い訳を思いついた。"
+      }
+    ]
+  },
+  "en_b1_79": {
+    "title": "feel like + V-ing / 名詞 — 〜したい気分だ",
+    "shortExplanation": "何かをする気分・食べたい気分であることを自然に伝える表現です。",
+    "longExplanation": "後ろには動名詞（V-ing）または名詞を置きます。",
+    "formation": "主語 + feel like + V-ing / 名詞",
+    "examples": [
+      {
+        "translation": "今夜は料理する気分じゃないんだ。"
+      },
+      {
+        "translation": "散歩に行きたい気分？"
+      }
+    ]
+  },
+  "en_b1_80": {
+    "title": "It takes + 時間 + to + 動詞 — 〜するのに（時間）がかかる",
+    "shortExplanation": "ある動作を終えるのにどれくらいの時間や労力が必要かを表します。",
+    "longExplanation": "形式主語 It を使い、人を入れる場合は take の直後に置きます。",
+    "formation": "It + takes / took (+ 人) + 時間 + to + 動詞原形",
+    "examples": [
+      {
+        "translation": "そこまで歩くのに約20分かかります。"
+      },
+      {
+        "translation": "そのプロジェクトを終えるのに2週間かかった。"
+      }
+    ]
+  },
+  "en_b2_63": {
+    "title": "might as well + 動詞 — 〜したほうがましだ・ついでに〜しよう",
+    "shortExplanation": "他に良い選択肢がない、あるいは損はないので「いっそ〜しよう」と提案する表現です。",
+    "longExplanation": "現実的で肩の力が抜けたニュアンスがあり、may as well でも同じ意味になります。",
+    "formation": "主語 + might / may + as well + 動詞原形",
+    "examples": [
+      {
+        "translation": "バスが遅れているし、歩いたほうがよさそうだね。"
+      },
+      {
+        "translation": "もう中心街にいるんだから、ついでにランチも食べよう。"
+      }
+    ]
+  },
+  "en_b2_64": {
+    "title": "even if — たとえ〜だとしても",
+    "shortExplanation": "仮に極端な条件が起きても主節の結果は変わらないという仮定の譲歩を表します。",
+    "longExplanation": "事実を述べる even though とは異なり、未確定・仮定の条件に使います。",
+    "formation": "Even if + 条件節, 主節",
+    "examples": [
+      {
+        "translation": "たとえ明日雨が降っても、ハイキングには行きます。"
+      },
+      {
+        "translation": "たとえ半額だったとしても買わないよ。"
+      }
+    ]
+  },
+  "en_b2_65": {
+    "title": "as far as ... know / concerned — 〜の知る限り・〜に関する限り",
+    "shortExplanation": "自分の知識の範囲や立場を限定して述べる丁寧で自然な表現です。",
+    "longExplanation": "「As far as I know（私の知る限り）」「As far as I'm concerned（私としては）」が定番です。",
+    "formation": "As far as + 主語 + know(s) / be concerned, 主節",
+    "examples": [
+      {
+        "translation": "私の知る限り、その店はまだ開いています。"
+      },
+      {
+        "translation": "私としては、その計画はしっかりしていると思います。"
+      }
+    ]
   }
 };

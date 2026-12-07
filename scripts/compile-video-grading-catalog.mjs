@@ -27,27 +27,40 @@ for (const lang of compiledLangs) {
     const known = list => (list || []).filter(item => Object.hasOwn(ids, item.patternId));
 
     const phrasalVerbs = known(index.phrasalVerbs).reduce((map, p) => {
-        (map[p.verb] ??= []).push([p.particle, Boolean(p.separable), byId(p.patternId)]);
+        (map[p.verb] ??= []).push([p.particle, Boolean(p.separable), byId(p.patternId), p.priority ?? 88]);
         return map;
     }, Object.create(null));
 
     const guardedSequences = known(index.guardedSequences).map(g => ({
         key: g.key,
         pattern: byId(g.patternId),
+        priority: g.priority ?? 85,
         ...(g.prevPos ? { prevPos: g.prevPos } : {}),
         ...(g.nextPos ? { nextPos: g.nextPos } : {}),
         ...(g.excludePrev ? { excludePrev: g.excludePrev } : {}),
         ...(g.excludeNext ? { excludeNext: g.excludeNext } : {}),
         ...(g.sentenceEnd ? { sentenceEnd: true } : {}),
+        ...(g.questionEnd ? { questionEnd: true } : {}),
+    }));
+
+    const correlatives = known(index.correlatives).map(p => ({
+        head: p.head,
+        tail: p.tail,
+        pattern: byId(p.patternId),
+        priority: p.priority ?? 88,
+        ...(p.maxSpanChars ? { maxSpanChars: p.maxSpanChars } : {}),
+        ...(p.forbidComma ? { forbidComma: true } : {}),
+        ...(p.requireMiddleWords ? { requireMiddleWords: true } : {}),
     }));
 
     catalog[lang] = {
+        ...(index.maxSequenceTokens && index.maxSequenceTokens > 5 ? { maxSequenceTokens: index.maxSequenceTokens } : {}),
         sequences: Object.fromEntries(Object.entries(index.sequences)
             .map(([key, matches]) => [key, byId(matches.find(id => Object.hasOwn(ids, id)))])
             .filter(([, pattern]) => pattern)),
         endings: known(index.verbEndings).map(p => [p.suffix, byId(p.patternId)]).sort((a, b) => b[0].length - a[0].length),
         auxiliaries: known(index.auxPhrases).map(p => [p.connective, p.auxStem, byId(p.patternId)]),
-        correlatives: known(index.correlatives).map(p => [p.head, p.tail, byId(p.patternId)]),
+        correlatives,
         templates: known(index.templates).reduce((templates, p) => {
             (templates[p.anchor] ??= []).push({ ...p, pattern: byId(p.patternId) });
             return templates;

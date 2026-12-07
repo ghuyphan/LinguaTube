@@ -3653,5 +3653,355 @@ export const GRAMMAR_EN_VI: Record<string, GrammarTranslation> = {
         "translation": "Bạn cứ ra ngoài giải lao đi — tôi sẽ tiếp quản việc điều phối khung chat."
       }
     ]
+  },
+  "en_a2_48": {
+    "title": "gonna — Dạng nói thân mật của 'going to'",
+    "shortExplanation": "Cách rút gọn thông dụng trong văn nói của 'going to' trước động từ nguyên thể để chỉ dự định hoặc dự đoán.",
+    "longExplanation": "Trong giao tiếp tự nhiên, 'going to + Động từ' thường nói thành 'gonna + Động từ'. Không dùng 'gonna' trước danh từ chỉ nơi chốn và tránh dùng trong văn viết trang trọng.",
+    "formation": "Chủ ngữ + am/is/are + gonna + Động từ nguyên thể",
+    "examples": [
+      {
+        "translation": "Tôi sắp đi mua chút cà phê trước cuộc họp."
+      },
+      {
+        "translation": "Trời sắp mưa nếu mây kia cứ kéo tới."
+      }
+    ]
+  },
+  "en_a2_49": {
+    "title": "wanna — Dạng nói thân mật của 'want to'",
+    "shortExplanation": "Cách rút gọn phổ biến trong văn nói của 'want to' để diễn đạt mong muốn.",
+    "longExplanation": "Dùng với I/you/we/they hoặc sau trợ động từ ('Do you wanna...?'). Không thay cho 'wants to' ở ngôi thứ ba số ít và không dùng trong văn viết trang trọng.",
+    "formation": "I/You/We/They + wanna + Động từ nguyên thể",
+    "examples": [
+      {
+        "translation": "Tối nay bạn có muốn xem phim không?"
+      },
+      {
+        "translation": "Tôi không muốn lỡ chuyến tàu cuối đâu."
+      }
+    ]
+  },
+  "en_a2_50": {
+    "title": "gotta — Dạng nói thân mật của '(have) got to'",
+    "shortExplanation": "Cách rút gọn văn nói mang nghĩa 'phải / cần phải', thường dùng khi cần làm gấp.",
+    "longExplanation": "Rất phổ biến trong giao tiếp hằng ngày ('I gotta go' = tôi phải đi đây). Trợ động từ have/has thường được lược bỏ khi nói nhanh.",
+    "formation": "Chủ ngữ (+ 've/'s) + gotta + Động từ nguyên thể",
+    "examples": [
+      {
+        "translation": "Xin lỗi, tôi phải đi ngay kẻo muộn."
+      },
+      {
+        "translation": "Bạn nhất định phải thử món mì nước này."
+      }
+    ]
+  },
+  "en_a2_51": {
+    "title": "turn off (Cụm động từ) — Tắt thiết bị / làm mất hứng",
+    "shortExplanation": "Tắt đèn, máy móc hoặc khóa vòi nước; nghĩa bóng là làm ai đó mất hứng.",
+    "longExplanation": "Cụm động từ tách được: có thể nói 'turn off the light' hoặc 'turn the light off' (đại từ đặt ở giữa: 'turn it off').",
+    "formation": "Chủ ngữ + turn off + Thiết bị  |  turn + Thiết bị + off",
+    "examples": [
+      {
+        "translation": "Làm ơn tắt đèn trước khi rời đi."
+      },
+      {
+        "translation": "Bạn tắt nó một lát được không?"
+      }
+    ]
+  },
+  "en_a2_52": {
+    "title": "turn up (Cụm động từ) — Vặn to lên / bất ngờ xuất hiện",
+    "shortExplanation": "Tăng âm lượng/nhiệt độ, bất ngờ có mặt, hoặc tìm lại được đồ bị thất lạc.",
+    "longExplanation": "Tách được khi mang nghĩa vặn to ('turn the volume up'); không tách khi mang nghĩa xuất hiện.",
+    "formation": "Chủ ngữ + turn (+ Danh từ) + up",
+    "examples": [
+      {
+        "translation": "Bạn vặn to âm lượng lên một chút được không?"
+      },
+      {
+        "translation": "Anh ấy xuất hiện muộn hai mươi phút."
+      }
+    ]
+  },
+  "en_a2_53": {
+    "title": "turn down (Cụm động từ) — Từ chối / vặn nhỏ xuống",
+    "shortExplanation": "Từ chối một lời mời/đề nghị, hoặc giảm âm lượng/nhiệt độ xuống.",
+    "longExplanation": "Cụm động từ tách được ở cả hai nghĩa ('turn it down').",
+    "formation": "Chủ ngữ + turn down + Đề nghị/Âm lượng  |  turn + Danh từ + down",
+    "examples": [
+      {
+        "translation": "Cô ấy đã từ chối lời mời làm việc."
+      },
+      {
+        "translation": "Làm ơn vặn nhỏ nhạc lại sau mười giờ."
+      }
+    ]
+  },
+  "en_a2_54": {
+    "title": "give back (Cụm động từ) — Trả lại / đóng góp lại cho cộng đồng",
+    "shortExplanation": "Trả lại đồ đã mượn cho chủ cũ, hoặc cống hiến ngược lại cho cộng đồng.",
+    "longExplanation": "Tách được khi có tân ngữ ('give it back').",
+    "formation": "Chủ ngữ + give (+ Tân ngữ) + back (+ to + Người)",
+    "examples": [
+      {
+        "translation": "Đừng quên trả lại cục sạc cho mình nhé."
+      },
+      {
+        "translation": "Anh ấy muốn đóng góp lại cho quê hương."
+      }
+    ]
+  },
+  "en_a2_55": {
+    "title": "hang out (Cụm động từ) — Đi chơi, tụ tập thư giãn",
+    "shortExplanation": "Dành thời gian rảnh rỗi, thoải mái bên bạn bè hoặc ở một quán quen.",
+    "longExplanation": "Cụm động từ không tách, rất phổ biến trong vlog và hội thoại thường ngày.",
+    "formation": "Chủ ngữ + hang out (+ with + Người / at + Nơi chốn)",
+    "examples": [
+      {
+        "translation": "Chủ nhật bọn mình thường tụ tập ở công viên."
+      },
+      {
+        "translation": "Tan học cậu có muốn đi chơi không?"
+      }
+    ]
+  },
+  "en_a2_56": {
+    "title": "check out (Cụm động từ) — Xem thử / trả phòng khách sạn",
+    "shortExplanation": "Xem thử thứ gì đó thú vị, thanh toán ở quầy, hoặc làm thủ tục trả phòng khách sạn.",
+    "longExplanation": "Tách được khi mang nghĩa xem thử ('Check this out!'); không tách khi mang nghĩa trả phòng.",
+    "formation": "Chủ ngữ + check out + Danh từ  |  check + Danh từ + out",
+    "examples": [
+      {
+        "translation": "Xem thử khung cảnh từ sân thượng này đi!"
+      },
+      {
+        "translation": "Chúng tôi phải trả phòng khách sạn trước mười một giờ."
+      }
+    ]
+  },
+  "en_a2_57": {
+    "title": "set up (Cụm động từ) — Thiết lập, cài đặt / thành lập",
+    "shortExplanation": "Lắp đặt thiết bị, sắp xếp cuộc hẹn, hoặc gây dựng một doanh nghiệp/hệ thống.",
+    "longExplanation": "Cụm động từ tách được, rất phổ biến trong công việc và công nghệ ('set it up').",
+    "formation": "Chủ ngữ + set up + Hệ thống/Sự kiện  |  set + Danh từ + up",
+    "examples": [
+      {
+        "translation": "Để tôi lắp đặt máy chiếu trước khi bắt đầu."
+      },
+      {
+        "translation": "Năm ngoái họ đã mở một tiệm bánh nhỏ."
+      }
+    ]
+  },
+  "en_a2_58": {
+    "title": "sign up (Cụm động từ) — Đăng ký tham gia",
+    "shortExplanation": "Đăng ký khóa học, dịch vụ, tài khoản hoặc sự kiện.",
+    "longExplanation": "Thường đi với giới từ 'for' ('sign up for a class').",
+    "formation": "Chủ ngữ + sign up (+ for + Khóa học/Sự kiện)",
+    "examples": [
+      {
+        "translation": "Tôi đã đăng ký một lớp làm gốm cuối tuần."
+      },
+      {
+        "translation": "Bạn có thể đăng ký trực tuyến chỉ trong hai phút."
+      }
+    ]
+  },
+  "en_a2_59": {
+    "title": "calm down (Cụm động từ) — Bình tĩnh lại / trấn an ai đó",
+    "shortExplanation": "Bớt giận dữ, lo lắng hay kích động, hoặc giúp ai đó dịu xuống.",
+    "longExplanation": "Dùng được cả không có tân ngữ ('Calm down!') lẫn có tân ngữ ở giữa ('calm him down').",
+    "formation": "Chủ ngữ + calm (+ Người) + down",
+    "examples": [
+      {
+        "translation": "Hít thở sâu và bình tĩnh lại nào."
+      },
+      {
+        "translation": "Nhạc nhẹ đã giúp dỗ em bé dịu xuống."
+      }
+    ]
+  },
+  "en_a2_60": {
+    "title": "slow down (Cụm động từ) — Chậm lại / giảm tốc độ",
+    "shortExplanation": "Giảm tốc độ di chuyển, nói chậm lại, hoặc sống/làm việc bớt vội vã.",
+    "longExplanation": "Dùng được cả nội động từ lẫn tách được khi tác động lên đối tượng khác ('slow it down').",
+    "formation": "Chủ ngữ + slow (+ Danh từ) + down",
+    "examples": [
+      {
+        "translation": "Bạn nói chậm lại một chút được không?"
+      },
+      {
+        "translation": "Giao thông chậm lại ở gần cây cầu."
+      }
+    ]
+  },
+  "en_a2_61": {
+    "title": "make sure — Đảm bảo, chắc chắn rằng",
+    "shortExplanation": "Kiểm tra hoặc hành động để chắc chắn điều gì đó được thực hiện đúng.",
+    "longExplanation": "Theo sau bởi '(that) + Mệnh đề' (dùng thì hiện tại ngay cả khi nói về tương lai) hoặc 'of + Danh từ'.",
+    "formation": "make sure + (that) + Chủ ngữ + Động từ",
+    "examples": [
+      {
+        "translation": "Nhớ đảm bảo bạn đã khóa cửa trước khi ngủ nhé."
+      },
+      {
+        "translation": "Tôi kiểm tra hai lần để chắc chắn mọi thứ đã được xếp gọn."
+      }
+    ]
+  },
+  "en_b1_73": {
+    "title": "get + V3 — Thể bị động văn nói (Get-passive)",
+    "shortExplanation": "Cách nói bị động tự nhiên nhấn mạnh sự thay đổi trạng thái hoặc kết quả bất ngờ ('got stuck', 'get married').",
+    "longExplanation": "Trong giao tiếp hằng ngày, 'get + V3' thường thay cho 'be + V3' để nhấn mạnh hành động xảy ra đột ngột hoặc tác động trực tiếp đến chủ ngữ.",
+    "formation": "Chủ ngữ + get / got / getting + Quá khứ phân từ (V3)",
+    "examples": [
+      {
+        "translation": "Chúng tôi bị kẹt xe suốt một tiếng đồng hồ."
+      },
+      {
+        "translation": "Cô ấy vừa được thăng chức lên nhà thiết kế cao cấp."
+      }
+    ]
+  },
+  "en_b1_74": {
+    "title": "take care of (Cụm động từ) — Chăm sóc / lo liệu",
+    "shortExplanation": "Chăm sóc ai đó/thú cưng, hoặc đứng ra xử lý, lo liệu một công việc.",
+    "longExplanation": "Cụm động từ ba từ không tách; tân ngữ luôn đứng sau 'of'.",
+    "formation": "Chủ ngữ + take care of + Người / Công việc",
+    "examples": [
+      {
+        "translation": "Cô ấy chăm sóc em trai sau giờ học."
+      },
+      {
+        "translation": "Đừng lo, tôi sẽ lo liệu việc đặt chỗ."
+      }
+    ]
+  },
+  "en_b1_75": {
+    "title": "look forward to (Cụm động từ) — Mong chờ, háo hức",
+    "shortExplanation": "Cảm thấy vui và háo hức chờ đợi một sự kiện sắp diễn ra.",
+    "longExplanation": "Lưu ý 'to' ở đây là giới từ nên theo sau BẮT BUỘC là danh từ hoặc V-ing ('looking forward to seeing you', không dùng 'to see').",
+    "formation": "Chủ ngữ + look forward to + Danh từ / V-ing",
+    "examples": [
+      {
+        "translation": "Tôi thực sự rất mong được gặp bạn vào tuần tới."
+      },
+      {
+        "translation": "Chúng tôi mong nhận được phản hồi từ bạn."
+      }
+    ]
+  },
+  "en_b1_76": {
+    "title": "put up with (Cụm động từ) — Chịu đựng, nhẫn nhịn",
+    "shortExplanation": "Chấp nhận chịu đựng một người, thói quen hay hoàn cảnh khó chịu.",
+    "longExplanation": "Cụm động từ ba từ không tách, thường dùng trong câu phủ định hoặc than phiền.",
+    "formation": "Chủ ngữ + put up with + Danh từ / V-ing",
+    "examples": [
+      {
+        "translation": "Tôi không hiểu sao bạn chịu được tiếng ồn đó."
+      },
+      {
+        "translation": "Cô ấy từ chối chịu đựng thái độ thô lỗ."
+      }
+    ]
+  },
+  "en_b1_77": {
+    "title": "get along with (Cụm động từ) — Hòa thuận, hợp nhau với ai",
+    "shortExplanation": "Có mối quan hệ thân thiện, hòa hợp với ai đó (Anh-Anh thường dùng 'get on with').",
+    "longExplanation": "Có thể lược bỏ 'with' khi chủ ngữ ở số nhiều ('They get along well').",
+    "formation": "Chủ ngữ + get along (+ with + Người)",
+    "examples": [
+      {
+        "translation": "Cô ấy rất hòa thuận với đồng nghiệp."
+      },
+      {
+        "translation": "Bạn và bạn cùng phòng có hợp nhau không?"
+      }
+    ]
+  },
+  "en_b1_78": {
+    "title": "come up with (Cụm động từ) — Nghĩ ra, nảy ra ý tưởng",
+    "shortExplanation": "Nghĩ ra một ý tưởng, kế hoạch, giải pháp hoặc xoay xở được khoản tiền.",
+    "longExplanation": "Cụm động từ ba từ không tách, rất phổ biến trong thảo luận và công việc.",
+    "formation": "Chủ ngữ + come up with + Ý tưởng / Giải pháp",
+    "examples": [
+      {
+        "translation": "Chúng ta cần nghĩ ra một thiết kế đơn giản hơn."
+      },
+      {
+        "translation": "Cô ấy đã nghĩ ra một cái cớ rất khéo."
+      }
+    ]
+  },
+  "en_b1_79": {
+    "title": "feel like + V-ing / Danh từ — Có hứng, cảm thấy muốn",
+    "shortExplanation": "Diễn tả tâm trạng đang muốn làm gì hoặc ăn/uống món gì đó.",
+    "longExplanation": "Theo sau bởi động từ thêm -ing hoặc danh từ ('I don't feel like going out').",
+    "formation": "Chủ ngữ + feel like + V-ing / Danh từ",
+    "examples": [
+      {
+        "translation": "Tối nay tôi không có hứng nấu ăn."
+      },
+      {
+        "translation": "Bạn có muốn đi dạo một vòng không?"
+      }
+    ]
+  },
+  "en_b1_80": {
+    "title": "It takes + Thời gian + to + V — Mất bao lâu để làm gì",
+    "shortExplanation": "Nói rõ cần bao nhiêu thời gian hoặc công sức để hoàn thành một việc.",
+    "longExplanation": "Dùng chủ ngữ giả 'It' + take (chia theo thì) + (ai đó) + thời gian + to + Động từ nguyên thể.",
+    "formation": "It + takes / took / will take (+ Người) + Thời gian + to + Động từ",
+    "examples": [
+      {
+        "translation": "Đi bộ tới đó mất khoảng hai mươi phút."
+      },
+      {
+        "translation": "Tôi đã mất hai tuần để hoàn thành dự án."
+      }
+    ]
+  },
+  "en_b2_63": {
+    "title": "might as well + V — Đằng nào cũng... thì thôi cứ...",
+    "shortExplanation": "Gợi ý làm một việc vì không có lựa chọn nào tốt hơn hoặc chẳng mất gì.",
+    "longExplanation": "Diễn tả thái độ thực tế, thoải mái trước hoàn cảnh hiện tại (dùng được cả 'may as well').",
+    "formation": "Chủ ngữ + might / may + as well + Động từ nguyên thể",
+    "examples": [
+      {
+        "translation": "Xe buýt trễ rồi, đằng nào bọn mình cũng đi bộ luôn đi."
+      },
+      {
+        "translation": "Đã ở trung tâm rồi thì tiện thể ăn trưa luôn nhé."
+      }
+    ]
+  },
+  "en_b2_64": {
+    "title": "even if — Cho dù, ngay cả nếu",
+    "shortExplanation": "Đưa ra một điều kiện giả định dù có xảy ra cũng không làm thay đổi kết quả chính.",
+    "longExplanation": "Khác với 'even though' (nói sự thật đã biết), 'even if' dùng cho giả thuyết chưa chắc xảy ra.",
+    "formation": "Even if + Mệnh đề giả định, Mệnh đề chính",
+    "examples": [
+      {
+        "translation": "Cho dù ngày mai trời mưa, chúng tôi vẫn đi leo núi."
+      },
+      {
+        "translation": "Ngay cả nếu nó giảm nửa giá tôi cũng không mua."
+      }
+    ]
+  },
+  "en_b2_65": {
+    "title": "as far as ... know / concerned — Theo như tôi biết / Xét theo quan điểm của tôi",
+    "shortExplanation": "Giới hạn nhận định trong phạm vi hiểu biết hoặc góc nhìn cá nhân.",
+    "longExplanation": "Hai cụm cực kỳ tự nhiên trong giao tiếp: 'As far as I know' (theo như tôi biết) và 'As far as I'm concerned' (theo quan điểm của tôi).",
+    "formation": "As far as + Chủ ngữ + know(s) / be concerned, + Mệnh đề",
+    "examples": [
+      {
+        "translation": "Theo như tôi biết thì cửa hàng vẫn còn mở."
+      },
+      {
+        "translation": "Theo quan điểm của tôi, kế hoạch này rất chắc chắn."
+      }
+    ]
   }
 };

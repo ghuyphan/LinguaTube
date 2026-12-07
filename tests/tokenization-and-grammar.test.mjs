@@ -691,8 +691,8 @@ test('GET /api/grammar serves manifest, patterns, translations, combined packs, 
     assert.equal(manifestRes.status, 200);
     assert.ok(manifestRes.headers.get('Cache-Control')?.includes('s-maxage=604800'));
     const manifest = await manifestRes.json();
-    assert.equal(manifest.patterns.vi, 180);
-    assert.equal(manifest.patterns.en, 253);
+    assert.equal(manifest.patterns.vi, 200);
+    assert.equal(manifest.patterns.en, 278);
     assert.deepEqual(manifest.languages.includes('vi'), true);
     assert.deepEqual(manifest.rules, ['en', 'vi']);
 
@@ -700,7 +700,7 @@ test('GET /api/grammar serves manifest, patterns, translations, combined packs, 
     assert.equal(patternsRes.status, 200);
     assert.equal(patternsRes.headers.get('X-Cache'), 'MISS');
     const patterns = await patternsRes.json();
-    assert.equal(patterns.length, 180);
+    assert.equal(patterns.length, 200);
 
     // Warm isolate hit skips rate limit & returns HIT-MEMORY
     const cachedPatternsRes = await grammarGet({ request: new Request('https://voca.study/api/grammar?lang=vi'), env: envWithGuard });
@@ -736,7 +736,7 @@ test('GET /api/grammar serves manifest, patterns, translations, combined packs, 
     const allRes = await grammarGet({ request: new Request('https://voca.study/api/grammar?lang=vi&ui=ko&type=all'), env: envWithGuard });
     assert.equal(allRes.status, 200);
     const allBody = await allRes.json();
-    assert.equal(allBody.patterns.length, 180);
+    assert.equal(allBody.patterns.length, 200);
     assert.ok(allBody.translations.vi_a1_01?.title);
 
     const singleRes = await grammarGet({ request: new Request('https://voca.study/api/grammar?lang=vi&id=vi_a1_01&ui=ja'), env: envWithGuard });
@@ -775,8 +775,8 @@ test('GET /api/grammar serves manifest, patterns, translations, combined packs, 
 test('EN & VI pack translations have full ID parity across vi, ja, ko, and zh', async () => {
     clearGrammarStoreCache();
     const checks = [
-        { lang: 'en', expectedCount: 253 },
-        { lang: 'vi', expectedCount: 180 }
+        { lang: 'en', expectedCount: 278 },
+        { lang: 'vi', expectedCount: 200 }
     ];
     for (const { lang, expectedCount } of checks) {
         const pRes = await grammarGet({ request: new Request(`https://voca.study/api/grammar?lang=${lang}&type=patterns`), env: {} });
@@ -956,4 +956,59 @@ test('Japanese transcript response corrects stored readings without changing cue
     assert.equal(cues[0].tokens[1].romanization, 'ha');
     assert.deepEqual(correctTranscriptPronunciation([cue], 'ja'), [cue]);
     assert.strictEqual(correctTranscriptPronunciation(cues, 'zh'), cues);
+});
+
+test('EN & VI catalogs pass quality gates and detector respects questionEnd/forbidComma guards', async () => {
+    clearGrammarStoreCache();
+    const enRes = await grammarGet({ request: new Request('https://voca.study/api/grammar?lang=en&type=patterns'), env: {} });
+    const enPatterns = await enRes.json();
+    for (const p of enPatterns) {
+        assert.notEqual(p.shortExplanation.trim(), p.formation.trim(), `EN ${p.id} has shortExplanation == formation`);
+        assert.ok(!/Russian|after tell you need a face|skill and resolution|units\. number|all faces/i.test(p.shortExplanation + ' ' + p.longExplanation), `EN ${p.id} contains legacy translation artifact`);
+    }
+
+    const viRes = await grammarGet({ request: new Request('https://voca.study/api/grammar?lang=vi&type=patterns'), env: {} });
+    const viPatterns = await viRes.json();
+    for (const p of viPatterns) {
+        assert.ok(!/\b(Chủ ngữ|Động từ|Danh từ|Tính từ|Mệnh đề|Số từ)\b/.test(p.formation), `VI ${p.id} base formation still has Vietnamese labels: ${p.formation}`);
+    }
+
+    // Declarative sentence ending with "không." must not trigger yes/no question vi_a1_21,
+    // while interrogative "không?" must trigger vi_a1_21.
+    const viDetectReq = new Request('https://voca.study/api/grammar-detect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            language: 'vi',
+            cues: [
+                { index: 0, text: 'Tôi cũng không.' },
+                { index: 1, text: 'Bạn có thể giúp tôi không?' }
+            ]
+        })
+    });
+    const viDetectRes = await grammarDetectPost({ request: viDetectReq, env: {}, waitUntil: () => {} });
+    assert.equal(viDetectRes.status, 200);
+    const viDetectBody = await viDetectRes.json();
+    assert.equal(
+        viDetectBody.results[0].matches.some(m => m.patternId === 'vi_a1_21'),
+        false,
+        'Declarative "Tôi cũng không." must not trigger vi_a1_21'
+    );
+    assert.equal(
+        viDetectBody.results[1].matches.some(m => m.patternId === 'vi_a1_21'),
+        true,
+        'Question "Bạn có thể giúp tôi không?" should trigger vi_a1_21'
+    );
+
+    // Video grader scores EN contractions & templates via synced video-grading-catalog
+    const enCues = [
+        { text: "She's been learning English and we've finished the project.", duration: 5 },
+        { text: 'The bridge was built last year and you should have told us.', duration: 5 }
+    ];
+    for (const cue of enCues) {
+        cue.tokens = await tokenize(cue.text, 'en');
+    }
+    const enGraded = scoreVideoTranscript(enCues, 'en');
+    assert.ok(enGraded && enGraded.grammarCount >= 3, `Expected >= 3 EN grammar hits in video grader, got ${enGraded?.grammarCount}`);
+    clearGrammarStoreCache();
 });

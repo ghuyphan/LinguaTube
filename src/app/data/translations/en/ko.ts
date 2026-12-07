@@ -3653,5 +3653,355 @@ export const GRAMMAR_EN_KO: Record<string, GrammarTranslation> = {
         "translation": "잠깐 자리 비우셔도 돼요—채팅방 관리는 제가 이어서 맡을게요."
       }
     ]
+  },
+  "en_a2_48": {
+    "title": "gonna — 구어체 'going to' (~할 거야)",
+    "shortExplanation": "일상 회화에서 'going to + 동사원형'을 줄여 말할 때 쓰는 표현입니다.",
+    "longExplanation": "계획이나 예측을 말할 때 자주 쓰이지만, 장소 명사 앞이나 격식 있는 글에서는 사용하지 않습니다.",
+    "formation": "주어 + be동사 + gonna + 동사원형",
+    "examples": [
+      {
+        "translation": "회의 전에 커피 좀 사 올 거야."
+      },
+      {
+        "translation": "저 구름이 계속 오면 비가 올 것 같아."
+      }
+    ]
+  },
+  "en_a2_49": {
+    "title": "wanna — 구어체 'want to' (~하고 싶어)",
+    "shortExplanation": "일상 회화에서 'want to'를 줄여 말하는 친근한 표현입니다.",
+    "longExplanation": "I/you/we/they 주어나 조동사 뒤에 쓰며, 3인칭 단수 wants to 대신에는 쓰지 않습니다.",
+    "formation": "I/You/We/They + wanna + 동사원형",
+    "examples": [
+      {
+        "translation": "오늘 밤에 영화 볼래?"
+      },
+      {
+        "translation": "막차 놓치고 싶지 않아."
+      }
+    ]
+  },
+  "en_a2_50": {
+    "title": "gotta — 구어체 '(have) got to' (~해야 해)",
+    "shortExplanation": "일상 회화에서 'have got to(~해야 한다)'를 줄여 말하는 표현입니다.",
+    "longExplanation": "급하게 해야 할 일이나 강한 추천을 말할 때 자주 쓰며, have/has가 생략되기도 합니다.",
+    "formation": "주어 (+ 've/'s) + gotta + 동사원형",
+    "examples": [
+      {
+        "translation": "미안, 늦겠어서 지금 가야 해."
+      },
+      {
+        "translation": "이 국수는 꼭 먹어 봐야 해."
+      }
+    ]
+  },
+  "en_a2_51": {
+    "title": "turn off (구동사) — 끄다 / 흥미를 잃게 하다",
+    "shortExplanation": "불이나 기기, 수도 등을 끄거나 누군가의 흥미를 떨어뜨릴 때 씁니다.",
+    "longExplanation": "분리 가능한 구동사로, 대명사는 반드시 사이에 넣습니다(turn it off).",
+    "formation": "주어 + turn off + 기기 / turn + 기기 + off",
+    "examples": [
+      {
+        "translation": "나가기 전에 불 좀 꺼 주세요."
+      },
+      {
+        "translation": "잠시만 그것 좀 꺼 줄 수 있나요?"
+      }
+    ]
+  },
+  "en_a2_52": {
+    "title": "turn up (구동사) — 소리를 키우다 / 나타나다",
+    "shortExplanation": "볼륨이나 온도를 높이거나, 뜻밖에 나타나다·발견되다라는 뜻입니다.",
+    "longExplanation": "볼륨을 키울 때는 분리 가능하며, 나타나다는 뜻일 때는 자동사로 쓰입니다.",
+    "formation": "주어 + turn (+ 명사) + up",
+    "examples": [
+      {
+        "translation": "볼륨 좀 조금만 키워 줄래?"
+      },
+      {
+        "translation": "그는 20분 늦게 나타났다."
+      }
+    ]
+  },
+  "en_a2_53": {
+    "title": "turn down (구동사) — 거절하다 / 줄이다",
+    "shortExplanation": "제안이나 초대를 거절하거나 볼륨·온도를 낮출 때 사용합니다.",
+    "longExplanation": "두 의미 모두 분리 가능하며 대명사는 사이에 둡니다.",
+    "formation": "주어 + turn down + 목적어 / turn + 목적어 + down",
+    "examples": [
+      {
+        "translation": "그녀는 그 일자리 제안을 거절했다."
+      },
+      {
+        "translation": "10시 이후에는 음악 소리를 줄여 주세요."
+      }
+    ]
+  },
+  "en_a2_54": {
+    "title": "give back (구동사) — 돌려주다 / 환원하다",
+    "shortExplanation": "빌린 물건을 돌려주거나 사회·고향에 보답할 때 씁니다.",
+    "longExplanation": "목적어가 있을 때 분리 가능합니다(give it back).",
+    "formation": "주어 + give (+ 목적어) + back (+ to + 사람)",
+    "examples": [
+      {
+        "translation": "내 충전기 돌려주는 거 잊지 마."
+      },
+      {
+        "translation": "그는 고향에 보답하고 싶어 한다."
+      }
+    ]
+  },
+  "en_a2_55": {
+    "title": "hang out (구동사) — 어울려 놀다 / 시간을 보내다",
+    "shortExplanation": "친구들과 편하게 어울리거나 좋아하는 장소에서 여유롭게 시간을 보내는 뜻입니다.",
+    "longExplanation": "일상 회화와 브이로그에서 매우 자주 쓰이는 비분리 구동사입니다.",
+    "formation": "주어 + hang out (+ with + 사람 / at + 장소)",
+    "examples": [
+      {
+        "translation": "우리는 일요일에 보통 공원에서 어울려 놀아."
+      },
+      {
+        "translation": "수업 끝나고 같이 놀래?"
+      }
+    ]
+  },
+  "en_a2_56": {
+    "title": "check out (구동사) — 확인해 보다 / 체크아웃하다",
+    "shortExplanation": "흥미로운 것을 살펴보거나 호텔에서 퇴실·계산할 때 씁니다.",
+    "longExplanation": "'이거 봐 봐(Check this out!)'처럼 분리해서도 자주 씁니다.",
+    "formation": "주어 + check out + 명사 / check + 명사 + out",
+    "examples": [
+      {
+        "translation": "옥상에서 보는 이 풍경 좀 봐 봐!"
+      },
+      {
+        "translation": "우리는 11시까지 호텔 체크아웃을 해야 해."
+      }
+    ]
+  },
+  "en_a2_57": {
+    "title": "set up (구동사) — 설정하다 / 준비하다 / 설립하다",
+    "shortExplanation": "기기를 설치하거나 모임을 잡고, 사업이나 시스템을 시작할 때 씁니다.",
+    "longExplanation": "업무·IT·일상에서 두루 쓰이는 분리 가능한 구동사입니다.",
+    "formation": "주어 + set up + 명사 / set + 명사 + up",
+    "examples": [
+      {
+        "translation": "시작하기 전에 프로젝터를 먼저 설치할게요."
+      },
+      {
+        "translation": "그들은 작년에 작은 빵집을 차렸다."
+      }
+    ]
+  },
+  "en_a2_58": {
+    "title": "sign up (구동사) — 신청하다 / 가입하다",
+    "shortExplanation": "강좌, 서비스, 행사나 회원에 등록하거나 가입할 때 사용합니다.",
+    "longExplanation": "대상을 밝힐 때는 보통 for와 함께 씁니다(sign up for).",
+    "formation": "주어 + sign up (+ for + 명사)",
+    "examples": [
+      {
+        "translation": "주말 도예 수업에 신청했어."
+      },
+      {
+        "translation": "온라인으로 2분 만에 가입할 수 있어."
+      }
+    ]
+  },
+  "en_a2_59": {
+    "title": "calm down (구동사) — 진정하다 / 진정시키다",
+    "shortExplanation": "화나 불안, 흥분을 가라앉히거나 상대방을 진정시킬 때 씁니다.",
+    "longExplanation": "자동사(Calm down!)와 분리형 타동사(calm him down) 모두 가능합니다.",
+    "formation": "주어 + calm (+ 사람) + down",
+    "examples": [
+      {
+        "translation": "심호흡하고 진정해."
+      },
+      {
+        "translation": "잔잔한 음악이 아기를 진정시키는 데 도움이 됐다."
+      }
+    ]
+  },
+  "en_a2_60": {
+    "title": "slow down (구동사) — 속도를 줄이다 / 천천히 하다",
+    "shortExplanation": "이동·말하는 속도를 낮추거나 일·생활의 페이스를 늦출 때 씁니다.",
+    "longExplanation": "자동사와 분리형 타동사(slow it down)로 모두 쓸 수 있습니다.",
+    "formation": "주어 + slow (+ 명사) + down",
+    "examples": [
+      {
+        "translation": "말할 때 조금만 천천히 해 줄래요?"
+      },
+      {
+        "translation": "다리 근처에서 차들이 속도를 줄였다."
+      }
+    ]
+  },
+  "en_a2_61": {
+    "title": "make sure — 반드시 ~하다 / 확실히 확인하다",
+    "shortExplanation": "어떤 일이 틀림없이 이루어지도록 확인하거나 당부할 때 씁니다.",
+    "longExplanation": "뒤에 (that) + 절(미래 일이라도 현재시제)을 붙이는 형태가 가장 흔합니다.",
+    "formation": "make sure + (that) + 주어 + 동사",
+    "examples": [
+      {
+        "translation": "자기 전에 꼭 문 잠갔는지 확인해."
+      },
+      {
+        "translation": "다 챙겼는지 확실히 하려고 두 번 확인했어."
+      }
+    ]
+  },
+  "en_b1_73": {
+    "title": "get + 과거분사(V3) — 구어체 수동태",
+    "shortExplanation": "상태 변화나 뜻밖의 결과를 생생하게 강조하는 일상 회화 수동태입니다.",
+    "longExplanation": "'be + V3' 대신 get을 써서 일이 일어난 과정이나 주어에게 미친 영향을 돋보이게 합니다.",
+    "formation": "주어 + get / got / getting + 과거분사",
+    "examples": [
+      {
+        "translation": "우리는 한 시간 동안 교통 체증에 갇혔다."
+      },
+      {
+        "translation": "그녀는 시니어 디자이너로 승진했다."
+      }
+    ]
+  },
+  "en_b1_74": {
+    "title": "take care of (구동사) — 돌보다 / 처리하다",
+    "shortExplanation": "누군가를 돌보거나 맡은 일·문제를 책임지고 처리할 때 씁니다.",
+    "longExplanation": "비분리 3단어 구동사로 목적어는 항상 of 뒤에 옵니다.",
+    "formation": "주어 + take care of + 사람 / 일",
+    "examples": [
+      {
+        "translation": "그녀는 방과 후에 남동생을 돌본다."
+      },
+      {
+        "translation": "걱정 마, 예약은 내가 처리할게."
+      }
+    ]
+  },
+  "en_b1_75": {
+    "title": "look forward to (구동사) — ~을 고대하다",
+    "shortExplanation": "앞으로 일어날 일을 설레는 마음으로 기대할 때 쓰는 표현입니다.",
+    "longExplanation": "이때 to는 전치사이므로 반드시 명사나 동명사(V-ing)가 와야 합니다.",
+    "formation": "주어 + look forward to + 명사 / V-ing",
+    "examples": [
+      {
+        "translation": "다음 주에 너를 만날 날을 정말 기대하고 있어."
+      },
+      {
+        "translation": "답장을 기다리고 있겠습니다."
+      }
+    ]
+  },
+  "en_b1_76": {
+    "title": "put up with (구동사) — ~을 참다 / 견디다",
+    "shortExplanation": "불쾌한 상황이나 사람, 습관을 참고 견딜 때 씁니다.",
+    "longExplanation": "비분리 3단어 구동사로 회화에서 자주 쓰입니다.",
+    "formation": "주어 + put up with + 명사 / V-ing",
+    "examples": [
+      {
+        "translation": "그 소음을 어떻게 참고 지내는지 모르겠어."
+      },
+      {
+        "translation": "그녀는 무례한 행동을 참지 않기로 했다."
+      }
+    ]
+  },
+  "en_b1_77": {
+    "title": "get along with (구동사) — ~와 잘 지내다",
+    "shortExplanation": "누군가와 사이좋게 어울리거나 원만하게 지낼 때 씁니다.",
+    "longExplanation": "주어가 복수일 때는 with 없이 get along만 써도 자연스럽습니다.",
+    "formation": "주어 + get along (+ with + 사람)",
+    "examples": [
+      {
+        "translation": "그녀는 직장 동료들과 아주 잘 지낸다."
+      },
+      {
+        "translation": "너랑 룸메이트는 잘 지내니?"
+      }
+    ]
+  },
+  "en_b1_78": {
+    "title": "come up with (구동사) — ~을 생각해 내다",
+    "shortExplanation": "아이디어·계획·해결책을 떠올리거나 필요한 돈을 마련할 때 씁니다.",
+    "longExplanation": "회의나 일상 대화에서 매우 자주 쓰이는 비분리 3단어 구동사입니다.",
+    "formation": "주어 + come up with + 명사",
+    "examples": [
+      {
+        "translation": "더 단순한 디자인을 생각해 내야 해."
+      },
+      {
+        "translation": "그녀는 기발한 핑계를 떠올렸다."
+      }
+    ]
+  },
+  "en_b1_79": {
+    "title": "feel like + V-ing / 명사 — ~하고 싶은 기분이다",
+    "shortExplanation": "지금 당장 무언가를 하거나 먹고 싶은 기분을 자연스럽게 말할 때 씁니다.",
+    "longExplanation": "뒤에 동명사(V-ing)나 명사가 옵니다.",
+    "formation": "주어 + feel like + V-ing / 명사",
+    "examples": [
+      {
+        "translation": "오늘 밤에는 요리하고 싶은 기분이 아니야."
+      },
+      {
+        "translation": "산책하러 가고 싶은 기분이야?"
+      }
+    ]
+  },
+  "en_b1_80": {
+    "title": "It takes + 시간 + to + 동사 — ~하는 데 (시간)이 걸리다",
+    "shortExplanation": "어떤 일을 끝내는 데 필요한 시간이나 노력을 말할 때 씁니다.",
+    "longExplanation": "가주어 It 뒤에 시제에 맞게 take를 쓰고, 사람 목적어를 넣을 수도 있습니다.",
+    "formation": "It + takes / took (+ 사람) + 시간 + to + 동사원형",
+    "examples": [
+      {
+        "translation": "거기까지 걸어가는 데 20분쯤 걸려."
+      },
+      {
+        "translation": "그 프로젝트를 끝내는 데 2주가 걸렸어."
+      }
+    ]
+  },
+  "en_b2_63": {
+    "title": "might as well + 동사 — 이왕이면 ~하는 게 낫다",
+    "shortExplanation": "더 나은 대안이 없거나 손해 볼 게 없어서 '차라리 ~하자'고 제안할 때 씁니다.",
+    "longExplanation": "부담 없이 현실적인 선택을 권하는 뉘앙스이며 may as well도 같습니다.",
+    "formation": "주어 + might / may + as well + 동사원형",
+    "examples": [
+      {
+        "translation": "버스가 지연됐으니 차라리 걸어가는 게 낫겠어."
+      },
+      {
+        "translation": "이미 시내에 나온 김에 점심도 먹고 가자."
+      }
+    ]
+  },
+  "en_b2_64": {
+    "title": "even if — 설령 ~하더라도",
+    "shortExplanation": "어떤 극단적이거나 가정적인 조건이 생겨도 결과는 바뀌지 않음을 나타냅니다.",
+    "longExplanation": "이미 사실인 일을 말하는 even though와 달리, 가정·미확정 조건에 씁니다.",
+    "formation": "Even if + 조건절, 주절",
+    "examples": [
+      {
+        "translation": "설령 내일 비가 오더라도 우리는 등산 갈 거야."
+      },
+      {
+        "translation": "반값이라 하더라도 나는 안 살 거야."
+      }
+    ]
+  },
+  "en_b2_65": {
+    "title": "as far as ... know / concerned — ~가 아는 한 / ~의 입장에서는",
+    "shortExplanation": "자신의 지식 범위나 개인적 관점을 한정하여 말할 때 쓰는 표현입니다.",
+    "longExplanation": "'As far as I know(내가 아는 한)'와 'As far as I'm concerned(내 입장에서는)'이 대표적입니다.",
+    "formation": "As far as + 주어 + know(s) / be concerned, 주절",
+    "examples": [
+      {
+        "translation": "내가 아는 한 그 가게는 아직 열려 있어."
+      },
+      {
+        "translation": "내 입장에서는 그 계획이 탄탄해 보여."
+      }
+    ]
   }
 };

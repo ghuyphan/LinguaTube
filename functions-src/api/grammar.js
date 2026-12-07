@@ -90,7 +90,7 @@ export async function onRequestGet(context) {
     const cacheUrl = new URL(`/api/grammar?${cacheQuery}`, url.origin);
     let regional;
     try {
-        regional = await globalThis.caches?.open('grammar-v1');
+        regional = await globalThis.caches?.open('grammar-v2');
         const edgeHit = await regional?.match(cacheUrl);
         if (edgeHit?.ok) {
             return jsonResponse(await edgeHit.json(), 200, {
