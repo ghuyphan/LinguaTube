@@ -1736,29 +1736,29 @@ export const EN_GRAMMAR_RULES = {
                     "bind": true
                 }
             ]
-        },
-        {
-            "id": "en_b1_80",
-            "priority": 91,
-            "anchorSlot": 1,
-            "slots": [
-                {
-                    "op": "surf",
-                    "val": "it",
-                    "bind": true
-                },
-                {
-                    "op": "alt",
-                    "vals": [
-                        "takes",
-                        "took"
-                    ],
-                    "bind": true
-                }
-            ]
         }
     ],
     "splitRules": [
+        {
+            "id": "en_b1_80",
+            "left": "it takes",
+            "right": "to",
+            "maxSpanChars": 50,
+            "sameClauseOnly": true,
+            "forbidComma": true,
+            "requireMiddleWords": true,
+            "priority": 91
+        },
+        {
+            "id": "en_b1_80",
+            "left": "it took",
+            "right": "to",
+            "maxSpanChars": 50,
+            "sameClauseOnly": true,
+            "forbidComma": true,
+            "requireMiddleWords": true,
+            "priority": 91
+        },
         {
             "id": "en_a2_31",
             "left": "both",

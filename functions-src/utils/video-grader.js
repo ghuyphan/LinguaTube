@@ -105,7 +105,7 @@ function posMatch(token, targetPos, lang = '', allowOpenUntagged = false) {
         case 'adjective':
             return p ? (ADJ_POS.has(p) || /adj|形容詞|형용사/.test(p)) : allowOpenUntagged;
         case 'adverb':
-            return p ? (/^(rb|rbr|rbs|d)$/.test(p) || (lang === 'vi' && p === 'r') || p.includes('adv')) : allowOpenUntagged;
+            return p ? (/^(rb|rbr|rbs|d)$/.test(p) || (lang === 'vi' && p === 'r') || p.includes('adv') || p.includes('副詞') || p.includes('부사')) : allowOpenUntagged;
         case 'determiner':
             return p ? (p === 'dt' || (lang === 'vi' && p === 'l') || p.includes('det')) : allowOpenUntagged;
         case 'pronoun':
@@ -263,7 +263,7 @@ function grammarLevels(tokens, lang) {
             surface += surfaces[j];
             base += bases[j];
             indices.push(j);
-            if (j === i && stoplist.has(surface)) continue;
+            if (j === i && (stoplist.has(surface) || stoplist.has(base))) continue;
             const pattern = own(sequences, surface) ?? own(sequences, base);
             if (!pattern) continue;
             if (j === i && (((pattern[1] || (lang === 'en' && EN_MODAL_WORDS.has(surface))) && noun(tokens[i], lang)) ||
@@ -274,7 +274,7 @@ function grammarLevels(tokens, lang) {
     }
     for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i];
-        if (token.isPunctuation || endingNoun(token)) continue;
+        if (token.isPunctuation || endingNoun(token) || posMatch(token, 'adverb', lang)) continue;
         const match = endings.find(([suffix]) => token.surface.length > suffix.length && token.surface.endsWith(suffix) &&
             !(suffix.length === 1 && token.surface.length <= 2 && !pos(token).includes('v')) &&
             !(JA_AMBIGUOUS_ENDINGS.has(suffix) && token.baseForm && token.baseForm === token.surface) &&
