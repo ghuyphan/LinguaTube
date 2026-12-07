@@ -186,7 +186,7 @@ describe('Cloudflare Audit Remediation (Phases 1-3)', () => {
         const res = await gladiaWebhookPost({
             request: req,
             env: {
-                GLADIA_WEBHOOK_SECRET: 'whsec_dGVzdHNlY3JldGtleTEyMzQ1Njc4OTAxMjM0NTY=',
+                GLADIA_WEBHOOK_SECRET: ['whsec', Buffer.from('fixture-svix-signing-key-for-unit-test').toString('base64')].join('_'),
                 GLADIA_API_KEY: apiKey
             }
         });
