@@ -3174,14 +3174,28 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Kết hợp '无论/不管' với từ để hỏi hoặc hình thức lựa chọn ở phân câu trước, phân câu sau dùng '都' để biểu thị trong mọi điều kiện thì kết quả đều không đổi; 'bất kể... đều...'.",
     "longExplanation": "'无论' (wúlùn - trang trọng hơn) và '不管' (bùguǎn - khẩu ngữ hơn) là các liên từ biểu thị điều kiện vô điều kiện. Phân câu trước chứa từ để hỏi (như 什么, 怎么, 谁, 哪儿) hoặc hình thức chính phản / lựa chọn (như 是……还是……, dạng lặp lại khẳng định phủ định), phân câu sau bắt buộc đi kèm phó từ '都' (hoặc '也') để nhấn mạnh rằng dù ở bất kỳ hoàn cảnh hay điều kiện nào thì kết quả hay hành động vẫn giữ nguyên không đổi. Tương đương với 'bất kể / dù cho [ai/gì/đâu]... đều...' trong tiếng Việt.",
     "formation": "无论 / 不管 + Từ để hỏi / Mệnh đề lựa chọn + 都 + Động từ / Tính từ",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Bất kể thời tiết thế nào, tôi đều sẽ đi chạy bộ."
+      },
+      {
+        "translation": "Dù bận đến đâu, anh ấy vẫn luyện tiếng Trung mỗi ngày."
+      }
+    ]
   },
   "zh_然而_294": {
     "title": "然而 (Liên từ: Thế nhưng / Tuy nhiên / Nhưng mà)",
     "shortExplanation": "Liên từ biểu thị quan hệ chuyển tiếp mang sắc thái trang trọng, thường dùng trong văn viết; 'thế nhưng', 'tuy nhiên'.",
     "longExplanation": "'然而' (rán'ér) là liên từ biểu thị quan hệ chuyển ý (nghịch tiếp) mang đậm màu sắc văn viết. Nó đứng ở đầu phân câu sau để biểu thị kết quả, tình hình thực tế đối lập hoặc khác biệt so với sự việc được nêu ra ở phân câu trước. Ngữ khí trang trọng hơn '但是' hay '可是'. Tương đương với 'thế nhưng', 'tuy nhiên', 'nhưng mà' trong tiếng Việt.",
     "formation": "Mệnh đề 1，然而 + Mệnh đề 2",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Chúng tôi đã chuẩn bị rất lâu, tuy nhiên kết quả không như ý."
+      },
+      {
+        "translation": "Phương án này nghe có vẻ ổn, nhưng thực hiện thực tế lại rất khó."
+      }
+    ]
   },
   "zh_同时_298": {
     "title": "同时…… (Liên từ / Phó từ: Đồng thời... / Cùng lúc đó...)",
@@ -3210,7 +3224,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Liên từ dùng để nối hai động từ hoặc đoản ngữ động từ, biểu thị quan hệ song hành, tiếp nối hoặc tăng tiến; 'đồng thời', 'và', 'hơn nữa'.",
     "longExplanation": "'并' (bìng) và '并且' (bìngqiě) là các liên từ thường dùng để nối tiếp các động từ, tính từ hoặc cụm vị ngữ có cùng một chủ ngữ. Chúng biểu thị rằng hai hành động diễn ra song song ('vừa... vừa...'), tuần tự tiếp nối theo trình tự logic, hoặc hành động phía sau là một bước tiến sâu sắc hơn, cụ thể hơn so với hành động phía trước. '并' thường nối các động từ ngắn gọn trong văn viết, còn '并且' có thể nối các phân câu hoàn chỉnh. Tương đương với 'và', 'đồng thời', 'hơn nữa' trong tiếng Việt.",
     "formation": "Động từ 1 / Mệnh đề 1，并 / 并且 + Động từ 2",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Cậu ấy đã làm xong bài tập và còn kiểm tra lại một lượt."
+      },
+      {
+        "translation": "Chúng tôi đã tham quan bảo tàng và chụp rất nhiều ảnh."
+      }
+    ]
   },
   "zh_再也_303": {
     "title": "再……也…… (Dù có... đi chăng nữa thì cũng...)",
@@ -3228,7 +3249,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Giới từ dùng để giới thiệu đối tượng, vấn đề hoặc phạm vi mà thái độ, quan điểm, hành động hướng tới; 'đối với...', 'về mặt...'.",
     "longExplanation": "'对于' (duìyú) là giới từ dùng để nêu ra sự vật, hiện tượng hoặc con người được xét đến, từ đó bày tỏ nhận xét, thái độ hay áp dụng biện pháp. Ngữ đoạn giới từ '对于 + Danh từ' có thể đứng ở đầu câu làm trạng ngữ (ngăn cách bằng dấu phẩy) hoặc đứng giữa chủ ngữ và vị ngữ. Khác với '对' (có thể dùng trong cả văn nói và kết hợp với động từ chỉ phương hướng hành vi), '对于' thiên về văn viết và nhấn mạnh vào việc đưa ra đối tượng được bàn luận. Tương đương với 'đối với', 'về phần' trong tiếng Việt.",
     "formation": "对于 + Danh từ / Đoản ngữ danh từ，Chủ ngữ... (hoặc: Chủ ngữ + 对于 + Danh từ...)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Đối với vấn đề này, quan điểm của mọi người không giống nhau lắm."
+      },
+      {
+        "translation": "Đối với người mới bắt đầu, phát âm vô cùng quan trọng."
+      }
+    ]
   },
   "zh_关于N_307": {
     "title": "关于 + Danh từ (Giới từ: Về... / Liên quan đến...)",
@@ -3257,7 +3285,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Đứng ở đầu phân câu sau để biểu thị quan hệ chuyển ý đối lập rõ rệt với điều đã nói ở phân câu trước; 'trái lại...', 'ngược lại...'.",
     "longExplanation": "'相反' (xiāngfǎn) khi đứng ở đầu phân câu thứ hai (thường có dấu phẩy đi kèm) có vai trò như một liên từ chuyển ý, dùng để đối chiếu hai tình huống hoàn toàn trái ngược nhau. Nó biểu thị rằng thực tế, hành động hay kết quả không những không giống với những gì đã nêu ở vế trước (thường là vế trước mang tính phủ định hoặc nêu kỳ vọng sai), mà trái lại hoàn toàn ngược chiều. Tương đương với 'trái lại', 'ngược lại' trong tiếng Việt.",
     "formation": "Mệnh đề 1。相反，+ Mệnh đề 2 (hoặc: Mệnh đề 1，相反 + Mệnh đề 2)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Anh ấy không hề tức giận, trái lại còn bật cười."
+      },
+      {
+        "translation": "Tập thể dục không làm bạn mệt hơn, trái lại giúp bạn tỉnh táo hơn."
+      }
+    ]
   },
   "zh_和跟N相反_314": {
     "title": "和/跟 + Danh từ + 相反 (Trái ngược với Danh từ)",
@@ -3275,7 +3310,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Phó từ biểu thị sự suy đoán, ước lượng không hoàn toàn chắc chắn về hành động hoặc trạng thái; 'có lẽ', 'chắc là'.",
     "longExplanation": "'大概' (dàgài) và '也许' (yěxǔ) là các phó từ chỉ ngữ khí suy đoán, ước chừng, thường đứng trước động từ hoặc tính từ làm trạng ngữ. '大概' biểu thị sự phán đoán có cơ sở khá chắc chắn dựa trên tình hình thực tế (độ tin cậy tương đối cao, thường dịch là 'chắc là', 'có lẽ', hoặc ước lượng số lượng 'khoảng chừng'). Còn '也许' biểu thị một khả năng có thể xảy ra nhưng người nói không dám khẳng định chắc chắn (dịch là 'có lẽ', 'họa chăng'). Tương đương với 'có lẽ', 'chắc là' trong tiếng Việt.",
     "formation": "Chủ ngữ + 大概 / 也许 + Động từ / Tính từ",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Trời âm u thế này, chiều nay chắc sẽ mưa."
+      },
+      {
+        "translation": "Anh ấy vẫn chưa trả lời, có lẽ đang họp."
+      }
+    ]
   },
   "zh_大概的N_317": {
     "title": "大概的 + Danh từ (Tính từ làm định ngữ: Đại khái / Ước chừng / Khoảng chừng)",
@@ -3293,21 +3335,42 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Đứng trước số từ hoặc ngữ số lượng để biểu thị số lượng xấp xỉ, ước chừng; 'khoảng', 'chừng', 'ước chừng'.",
     "longExplanation": "'大概' (dàgài) làm phó từ biểu thị sự phỏng đoán, ước lượng, thường đứng trước số từ, lượng từ hoặc mốc thời gian để chỉ một số lượng xấp xỉ, gần đúng chứ không khẳng định tuyệt đối (ví dụ: '大概五个人' - khoảng 5 người, '大概三点' - chừng 3 giờ, '大概两千块' - khoảng 2000 tệ). Tương đương với 'khoảng', 'chừng', 'khoảng độ', 'ước tính' trong tiếng Việt.",
     "formation": "大概 + Số từ (+ Lượng từ + Danh từ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Từ đây đến sân bay mất khoảng ba mươi phút."
+      },
+      {
+        "translation": "Hôm nay có khoảng năm mươi người đến tham gia hoạt động."
+      }
+    ]
   },
   "zh_偶尔_320": {
     "title": "偶尔 (Phó từ tần suất: Thỉnh thoảng / Đôi khi / Đôi lúc)",
     "shortExplanation": "Phó từ chỉ tần suất rất thấp, biểu thị một hành động hoặc sự việc chỉ xảy ra cách quãng, không thường xuyên; 'thỉnh thoảng', 'đôi khi', 'hiếm khi'.",
     "longExplanation": "'偶尔' (ǒu'ěr) là phó từ chỉ tần suất ở mức thấp (tần suất thấp hơn '常常' - thường thường, và thấp hơn '有时' - có lúc), dùng để miêu tả những sự việc hoặc hành vi thỉnh thoảng, đôi khi mới xảy ra một lần (ví dụ: '偶尔去一次' - thỉnh thoảng mới đi một lần, '偶尔喝咖啡' - thỉnh thoảng uống cà phê). Có thể đứng sau chủ ngữ trước vị ngữ, hoặc đứng ở đầu câu. Tương đương với 'thỉnh thoảng', 'đôi khi', 'đôi lúc' trong tiếng Việt.",
     "formation": "Chủ ngữ + 偶尔 + Động từ / Cụm động từ (hoặc: 偶尔 + Chủ ngữ + Động từ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Bình thường tôi tự nấu ăn, thỉnh thoảng mới ăn ngoài."
+      },
+      {
+        "translation": "Cuối tuần thỉnh thoảng tôi đi dạo trên núi."
+      }
+    ]
   },
   "zh_由SV_322": {
     "title": "由 + Chủ thể + Động từ (Giới từ dẫn xuất người thực hiện: Do... phụ trách / đảm nhiệm)",
     "shortExplanation": "Giới từ '由' dẫn ra chủ thể chịu trách nhiệm, người trực tiếp đảm nhận hoặc thực hiện hành động; 'do... làm/phụ trách'.",
     "longExplanation": "'由' (yóu) đóng vai trò làm giới từ dùng để đưa ra người, cơ quan hoặc chủ thể chịu trách nhiệm, đứng ra tổ chức, quyết định hoặc gánh vác một hành động, công việc cụ thể (ví dụ: '由他负责' - do anh ấy phụ trách, '由校长主持' - do hiệu trưởng chủ trì, '费用由公司承担' - chi phí do công ty chi trả). Cấu trúc này nhấn mạnh rõ ai là người có quyền hạn hoặc bổn phận thực hiện. Tương đương với 'do... đảm nhiệm', 'do... phụ trách', 'bởi...' trong tiếng Việt.",
     "formation": "(Sự việc / Danh từ +) 由 + Chủ thể thực hiện + Động từ (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Cuộc họp lần này do giám đốc Vương chủ trì."
+      },
+      {
+        "translation": "Toàn bộ chi phí do công ty chi trả."
+      }
+    ]
   },
   "zh_进行_324": {
     "title": "进行 (Tự động từ: Tiến hành / Diễn ra / Tiếp tục triển khai)",
@@ -3336,7 +3399,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Giới từ đứng đầu phân câu để dẫn ra sự phát triển, thay đổi của sự vật mà theo đó một tình huống khác cũng biến đổi theo; 'cùng với...', 'theo đà...'.",
     "longExplanation": "'随着' (suízhe) là giới từ thường đứng ở đầu phân câu thứ nhất, theo sau là một danh từ hoặc cụm danh từ chỉ sự chuyển biến, phát triển (ví dụ: '随着经济的发展' - cùng với sự phát triển của kinh tế, '随着科技的进步' - theo sự tiến bộ của khoa học công nghệ, '随着时间的推移' - theo dòng thời gian trôi qua, '随着年龄的增长' - cùng với sự tăng lên của tuổi tác). Nó biểu thị rằng khi sự vật được nêu ra thay đổi thì tình huống ở phân câu sau cũng biến đổi theo tương ứng. Tương đương với 'cùng với...', 'theo sự...', 'theo đà...', 'gắn liền với...' trong tiếng Việt.",
     "formation": "随着 + Danh từ / Cụm danh từ chỉ sự thay đổi (经济的发展 / 科技的进步 / 时间的推移...)，Chủ ngữ + Vị ngữ",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Theo thời gian, anh ấy dần thích nghi với cuộc sống mới."
+      },
+      {
+        "translation": "Cùng với sự phát triển của công nghệ, việc học ngoại ngữ ngày càng tiện lợi."
+      }
+    ]
   },
   "zh_够_328": {
     "title": "够 (Tính từ / Vị từ: Đủ / Đầy đủ)",
@@ -3409,14 +3479,28 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Liên từ đứng đầu phân câu thứ nhất để nêu ra tiền đề thực tế đã xảy ra, phân câu sau thường kết hợp với '就/那' để đưa ra kết luận hoặc kiến nghị; 'đã... thì...', 'một khi đã...'.",
     "longExplanation": "'既然' (jìrán) là liên từ biểu thị quan hệ nhân quả suy luận. Nó đứng ở đầu vế câu thứ nhất để nêu ra một sự thật hiển nhiên, một tình huống đã rồi hoặc tiền đề được hai bên công nhận. Vế câu thứ hai thường sử dụng các phó từ liên kết như '就' (thì), '那' (vậy thì), '也' (cũng) để dẫn ra kết luận, quyết định hợp lẽ hoặc lời khuyên/yêu cầu tất yếu nảy sinh từ tiền đề đó (ví dụ: '既然来了，就多玩几天' - đã đến rồi thì chơi thêm vài ngày, '既然决定了，就别后悔' - một khi đã quyết định thì đừng hối hận). Tương đương với 'đã... thì...', 'một khi đã... thì...' trong tiếng Việt.",
     "formation": "既然 + Tiền đề / Sự việc đã rồi，(Chủ ngữ +) 就 / 那 + Mệnh đề kết luận / kiến nghị",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Đã cất công đến đây rồi thì ở lại ăn tối đi."
+      },
+      {
+        "translation": "Một khi đã quyết định du học thì nên chuẩn bị trước thật kỹ."
+      }
+    ]
   },
   "zh_于是_336": {
     "title": "于是…… (Liên từ tiếp nối thuận: Thế là... / Thế nên... / Liền...)",
     "shortExplanation": "Liên từ đứng đầu phân câu sau để biểu thị một hành động, sự việc xảy ra nối tiếp ngay sau hoặc là kết quả tự nhiên từ phân câu trước; 'thế là...', 'thế nên...', 'liền...'.",
     "longExplanation": "'于是' (yúshì) là liên từ biểu thị quan hệ tiếp nối thuận (thuận thừa) trong diễn đạt tự sự. Nó đứng ở đầu vế câu sau (thường sau dấu phẩy) để dẫn ra sự việc hoặc hành động diễn ra ngay sau đó như một phản ứng tất yếu hoặc kết quả hợp lý từ sự việc ở vế trước (ví dụ: '大家都很赞成，于是我们开始分工' - mọi người đều rất tán thành, thế là chúng tôi bắt đầu phân công; '外面下大雨，于是他取消了行程' - bên ngoài mưa to, thế là anh ấy hủy chuyến đi). Khác với '所以' (nhấn mạnh vào quan hệ nhân quả logic thuần túy), '于是' nhấn mạnh tính liên tục theo trình tự thời gian và diễn biến tự nhiên của câu chuyện. Tương đương với 'thế là', 'thế nên', 'bèn', 'liền' trong tiếng Việt.",
     "formation": "Mệnh đề 1，于是 + Mệnh đề 2",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Bên ngoài bỗng đổ mưa to, thế là chúng tôi quyết định ở nhà xem phim."
+      },
+      {
+        "translation": "Anh ấy thấy công việc cũ quá nhàm chán, thế nên đã nghỉ việc để khởi nghiệp."
+      }
+    ]
   },
   "zh_因此_338": {
     "title": "因此…… (Liên từ nhân quả: Do đó / Vì vậy / Cho nên……)",
@@ -3445,14 +3529,28 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Đứng sau động từ để chỉ hướng chuyển động từ dưới lên trên, biểu thị hành động bắt đầu và tiếp diễn (bắt đầu... lên), hoặc đưa ra nhận xét, đánh giá từ một giác quan, góc độ.",
     "longExplanation": "'起来' (qǐlai) là bổ ngữ xu hướng phức hợp đi sau động từ, mang ba nhóm ngữ nghĩa ngữ pháp cốt lõi: (1) Chỉ phương hướng thực tế từ dưới lên trên (ví dụ: '站起来' - đứng dậy, '拿起来' - nhặt lên, '抬起来' - khiêng/nhấc lên); (2) Biểu thị hành động hoặc trạng thái bắt đầu và có xu hướng tiếp diễn, chuyển biến nhanh chóng (ví dụ: '大家笑起来' - mọi người cười òa lên, '天气热起来' - thời tiết bắt đầu nóng lên); nếu có tân ngữ thì tân ngữ thường chèn vào giữa: 'Động từ + 起 + Tân ngữ + 来' (ví dụ: '唱起歌来' - cất tiếng hát, '下起雨来' - trời bắt đầu đổ mưa); (3) Biểu thị sự đánh giá, cảm nhận khi xem xét từ một phương diện nhất định (ví dụ: '看起来' - nhìn bề ngoài thì, '听起来' - nghe có vẻ, '这道菜做起来很复杂' - món này làm thì phức tạp).",
     "formation": "Động từ + 起来 (nếu có Tân ngữ: Động từ + 起 + Tân ngữ + 来)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Mọi người đang trò chuyện thì bật cười lên."
+      },
+      {
+        "translation": "Bài hát này nghe có vẻ rất nhẹ nhàng thư giãn."
+      }
+    ]
   },
   "zh_想起来_342": {
     "title": "想起来 (Cụm động từ: Nhớ ra / Sực nhớ lại)",
     "shortExplanation": "Cụm động từ biểu thị ký ức hoặc thông tin trong quá khứ bỗng hiện lại trong trí nhớ; dạng khả năng phủ định phổ biến là '想不起来' (không nhớ ra được).",
     "longExplanation": "'想起来' (xiǎngqilai) là cụm động từ kết hợp với bổ ngữ xu hướng '起来', biểu thị quá trình hồi tưởng khi một ký ức, thông tin, khuôn mặt hoặc tên gọi trong quá khứ từ chỗ bị lãng quên bỗng xuất hiện trở lại trong tâm trí ('nhớ ra', 'sực nhớ'). Trong giao tiếp, cấu trúc này rất thường xuất hiện ở thể bổ ngữ khả năng: '想得起来' (có thể nhớ ra) và '想不起来' (không thể nhớ ra, quên mất). Cần phân biệt rõ với '想出来' (nghĩ ra ý tưởng, sáng kiến mới chưa từng có trước đây). Tương đương với 'nhớ ra', 'sực nhớ' trong tiếng Việt.",
     "formation": "Chủ ngữ + 想起来 (+ Tân ngữ) / Chủ ngữ + 想得起来 / 想不起来 (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Tôi chợt nhớ ra hôm nay là sinh nhật cô ấy."
+      },
+      {
+        "translation": "Tôi không nhớ nổi mình đã để chìa khóa ở đâu rồi."
+      }
+    ]
   },
   "zh_弄AO_344": {
     "title": "弄 + Tính từ + Tân ngữ (Bổ ngữ kết quả: Làm cho... bị...)",
@@ -3492,7 +3590,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Sự kết hợp giữa phó từ '一定' và trợ động từ '要' hoặc '得' (děi) để nhấn mạnh yêu cầu bắt buộc, nghĩa vụ cần làm hoặc quyết tâm cao độ; 'nhất định phải', 'chắc chắn phải'.",
     "longExplanation": "'一定' (yīdìng - nhất định, chắc chắn) kết hợp với năng nguyện động từ '要' (cần, phải) hoặc động từ chỉ sự bắt buộc '得' (děi - phải) đứng trước động từ hoặc tính từ, biểu thị một yêu cầu tất yếu, một nghĩa vụ không thể thoái thác hoặc một ý chí, quyết tâm sắt đá của chủ ngữ (ví dụ: '你一定要来' - cậu nhất định phải đến nhé; '一定要成功' - nhất định phải thành công; '一定要注意安全' - nhất định phải chú ý an toàn; '一定要快' - nhất định phải nhanh). Cấu trúc này làm tăng đáng kể sức nặng và mức độ khẩn thiết so với chỉ dùng '要' hay '得' một mình. Tương đương với 'nhất định phải...', 'chắc chắn phải...', 'bắt buộc phải...' trong tiếng Việt.",
     "formation": "Chủ ngữ + 一定要 / 一定得 + Động từ / Tính từ (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Ngày mai có phỏng vấn, bạn nhất định phải nghỉ ngơi sớm nhé."
+      },
+      {
+        "translation": "Chuyến tàu này rất đông, chúng ta nhất định phải mua vé trước."
+      }
+    ]
   },
   "zh_一定会VA_350": {
     "title": "一定(会) + Động từ / Tính từ (Phó từ - trợ động từ: Nhất định (sẽ)... / Chắc chắn (sẽ)...)",
@@ -3543,14 +3648,28 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Giới từ '通过' hoặc '用' dẫn ra phương tiện, cách thức hoặc công cụ, kết hợp với liên từ '来' ở phía sau để diễn tả việc thông qua hoặc dùng phương tiện đó để đạt được mục đích hành động.",
     "longExplanation": "Cấu trúc này kết hợp cụm giới từ chỉ phương thức ('通过' - thông qua phương thức, quá trình; hoặc '用' - sử dụng công cụ, vật liệu, sự thật) với liên từ '来' (để, nhằm) đứng trước động từ chỉ mục đích. Toàn câu biểu đạt rõ ràng phương tiện hoặc con đường được áp dụng nhằm thực hiện hóa một mục tiêu cụ thể (ví dụ: '通过阅读来提高汉语水平' - thông qua đọc sách để nâng cao trình độ tiếng Hán; '用事实来证明一切' - dùng sự thật để chứng minh mọi điều; '通过交流来增进了解' - thông qua giao lưu để tăng cường sự hiểu biết). Tương đương với 'thông qua... để...', 'dùng... để...' trong tiếng Việt.",
     "formation": "Chủ ngữ + 通过 / 用 + Danh từ (Phương thức / Công cụ / Căn cứ) + 来 + Động từ (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Mỗi ngày tôi luyện nghe thông qua việc xem video."
+      },
+      {
+        "translation": "Bạn có thể dùng cách này để nhớ thêm nhiều từ mới."
+      }
+    ]
   },
   "zh_左右_356": {
     "title": "Số từ (+ Lượng từ) / Mốc thời gian + 左右 (Từ biểu thị ước lượng: Khoảng / Chừng / Độ...)",
     "shortExplanation": "'左右' (tả hữu) được đặt ở SAU số từ, lượng từ hoặc từ chỉ thời gian để biểu thị con số hoặc thời điểm xấp xỉ; 'khoảng', 'chừng', 'tầm'.",
     "longExplanation": "Trong tiếng Trung, '左右' (zuǒyòu) là từ chỉ độ ước lượng (ước số), luôn được đặt ở ngay SAU từ ngữ chỉ số lượng, tuổi tác, giá cả hoặc mốc thời gian để biểu thị con số xấp xỉ, dao động trên dưới con số chuẩn đó một chút (ví dụ: '十点左右' - khoảng 10 giờ; '三十岁左右' - tầm 30 tuổi; '一千块左右' - chừng 1000 tệ; '五个小时左右' - khoảng 5 tiếng đồng hồ). Chú ý về vị trí trật tự từ: trong tiếng Việt từ 'khoảng/chừng' thường đứng TRƯỚC số từ, nhưng '左右' trong tiếng Trung bắt buộc phải đứng SAU số lượng từ. Tương đương với 'khoảng...', 'chừng...', 'tầm...', 'độ...' trong tiếng Việt.",
     "formation": "Số từ (+ Lượng từ + Danh từ) / Mốc thời gian + 左右",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Khoảng bảy giờ tối mình gặp nhau ở ga tàu điện ngầm nhé."
+      },
+      {
+        "translation": "Đôi giày này tốn khoảng ba trăm tệ."
+      }
+    ]
   },
   "zh_可VA了_359": {
     "title": "可 + Tính từ / Động từ + 了 (Phó từ ngữ khí cảm thán: Thật là... / Quá đỗi... lắm đấy)",
@@ -3722,7 +3841,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Động lượng từ (phát âm tàng) dùng sau động từ đi lại hoặc trước danh từ chỉ hành trình để đếm số lần qua lại, chuyến đi; 'chuyến', 'lượt', 'bận'.",
     "longExplanation": "'趟' (tàng) là động lượng từ chuyên dùng để đo đếm số lần di chuyển, qua lại hoặc hành trình đi về của người hoặc phương tiện giao thông (ví dụ: '去一趟北京' - đi Bắc Kinh một chuyến, '跑了两趟' - chạy đi chạy lại hai lượt, '白跑一趟' - cất công đi một chuyến vô ích, '走一趟' - đi một chuyến). Thường đặt sau động từ chỉ sự di chuyển (như 去, 来, 跑, 走) và đứng trước tân ngữ chỉ nơi chốn. Tương đương với 'chuyến', 'lượt', 'bận (đi lại)' trong tiếng Việt.",
     "formation": "Động từ (去 / 来 / 走 / 跑...) + Số từ + 趟 (+ Tân ngữ nơi chốn)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Tuần sau tôi phải đi công tác một chuyến tới Thượng Hải."
+      },
+      {
+        "translation": "Chuyến xe buýt này đi thẳng đến trung tâm thành phố."
+      }
+    ]
   },
   "zh_次_377": {
     "title": "Số thứ tự / Số hiệu + 次 (Lượng từ / Danh từ: Chuyến xe số... / Tuyến xe số...)",
@@ -3740,7 +3866,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Biểu thị mục đích và hành động: '为了' đưa ra mục đích hành động (Động từ 1), '而' kết nối với hành động được thực hiện (Động từ 2); 'để...', 'vì... mà...'.",
     "longExplanation": "Cấu trúc '为了 + Động từ 1 + 而 + Động từ 2' kết hợp giới từ chỉ mục đích '为了' (wèile) và liên từ nối tiếp '而' (ér). Trong đó, 'Động từ 1' biểu thị mục đích, lý tưởng hoặc kết quả mà chủ thể hướng tới; 'Động từ 2' biểu thị hành động, nỗ lực hoặc biện pháp cụ thể được tiến hành nhằm đạt được mục đích đó (ví dụ: '为了生活而奔波' - bôn ba vì cuộc sống, '为了实现梦想而努力奋斗' - nỗ lực phấn đấu để thực hiện ước mơ, '为了保护环境而减少使用塑料' - giảm dùng đồ nhựa để bảo vệ môi trường). Tương đương với 'để / nhằm để... mà...', 'vì... nên thực hiện...' trong tiếng Việt.",
     "formation": "(Chủ ngữ +) 为了 + Động từ 1 (+ Tân ngữ) + (Chủ ngữ +) 而 + Động từ 2 (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Để vượt qua kỳ thi, cậu ấy chăm chỉ ôn tập mỗi ngày."
+      },
+      {
+        "translation": "Nhiều người đến thành phố này để hiện thực hóa ước mơ."
+      }
+    ]
   },
   "zh_为了N而V_381": {
     "title": "为了 + Danh từ + 而 + Động từ (Cụm giới từ mục đích: Vì... mà làm gì / Hành động vì...)",
@@ -3857,7 +3990,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Bổ ngữ xu hướng mở rộng biểu thị thông qua động tác mà tạo ra một kết quả, thành phẩm mới hoặc nhận diện, phát hiện ra sự vật; 'ra', 'tạo ra', 'làm ra'.",
     "longExplanation": "'出来' (chūlái) khi làm bổ ngữ xu hướng sau động từ không chỉ mang nghĩa di chuyển từ trong ra ngoài, mà thường được dùng với nghĩa phái sinh trừu tượng. Ý nghĩa nổi bật nhất là biểu thị thông qua hành động, nỗ lực mà sáng tạo ra, sản xuất ra hoặc hoàn thành một thành quả, sự vật mới từ chỗ chưa có đến chỗ có (ví dụ: '做出来' - làm ra, '写出来' - viết ra, '想出来' - nghĩ ra, '研究出来' - nghiên cứu chế tạo ra). Ngoài ra, nó cũng dùng để chỉ việc nhận biết, phát hiện hoặc làm lộ rõ thông tin ẩn giấu (ví dụ: '看出来' - nhìn ra, '听出来' - nghe nhận ra). Tương đương với '... ra', 'tạo ra...', 'làm ra...' trong tiếng Việt.",
     "formation": "Chủ ngữ + Động từ + (得 / 不) + 出来 (+ Tân ngữ: Thành phẩm / Kết quả / Ý tưởng)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Câu hỏi này khó quá, tôi không tính ra được."
+      },
+      {
+        "translation": "Bạn có nghe ra đây là giọng của ai không?"
+      }
+    ]
   },
   "zh_总的来说_393": {
     "title": "总的来说 (Cụm từ liên kết / Khẩu ngữ dẫn nhập: Nhìn chung mà nói / Nói tóm lại / Tổng quan mà nói)",
@@ -4370,7 +4510,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Phó từ biểu thị sự phỏng đoán, ước chừng về một khả năng có thể xảy ra; tương đương với '也许', '可能', nghĩa là 'có khi', 'biết đâu'.",
     "longExplanation": "'说不定' (shuōbudìng) khi dùng làm phó từ đứng trước chủ ngữ hoặc trước vị ngữ, dùng để biểu thị sự phỏng đoán, suy đoán của người nói về một khả năng có thể phát sinh. Nó chỉ ra rằng một tình huống nào đó tuy chưa chắc chắn nhưng hoàn toàn có xác suất xảy ra, tương đương với '也许' (có lẽ), '可能' (có thể) trong tiếng Hán (ví dụ: '你去找找他，说不定他知道' - bạn đi tìm anh ấy thử xem, biết đâu anh ấy lại biết; '明天说不定会下雨' - ngày mai khéo lại mưa). Tương đương với 'có khi', 'biết đâu chừng', 'có lẽ', 'khéo mà' trong tiếng Việt.",
     "formation": "(Chủ ngữ +) 说不定 (+ Chủ ngữ +) Động từ / Tính từ / Phân câu",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Thử thêm vài lần nữa, biết đâu sẽ thành công."
+      },
+      {
+        "translation": "Mang theo chiếc ô đi, biết đâu lát nữa trời mưa."
+      }
+    ]
   },
   "zh_N似的_441": {
     "title": "Danh từ + 似的 (Trợ từ so sánh: Giống như / Tựa như / Cứ như là... vậy)",
@@ -4509,7 +4656,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Phó từ biểu thị tình huống hoặc kết quả diễn ra hoàn toàn ngược lại với lẽ thường tình, mong muốn hoặc suy đoán tự nhiên; 'trái lại', 'ngược lại'.",
     "longExplanation": "'倒' (dào) hoặc '反倒' (fǎndào) là phó từ chuyển ngoặt đứng trước vị ngữ ở phân câu sau. Chúng dùng để nhấn mạnh sự việc, hiện tượng phát triển theo chiều hướng hoàn toàn đối lập với quy luật thông thường, trái ngược với dự đoán ban đầu hay mong ước của mọi người. Nghĩa tương đương với '反而' (fǎn'ér). '反倒' mang ngữ khí chuyển ngoặt bất ngờ và mạnh mẽ hơn một chút so với '倒'. Tương đương với 'trái lại', 'ngược lại', 'đằng này lại...' trong tiếng Việt.",
     "formation": "Phân câu 1 (tiền đề)，(Chủ ngữ +) 倒 / 反倒 + Động từ / Tính từ",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Sau khi uống thuốc, cơn đau đầu ngược lại còn nặng hơn."
+      },
+      {
+        "translation": "Cậu ấy chẳng giúp được gì mà trái lại còn gây thêm bao phiền phức."
+      }
+    ]
   },
   "zh_倒_455": {
     "title": "倒 / 倒是 (Phó từ nhượng bộ: Thì có... thật / Quả thực / Được cái là...)",
@@ -4934,7 +5088,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Bổ ngữ biểu thị phương hướng từ dưới lên trên; hoặc biểu thị bắt đầu đề cập, nói tới một chủ đề; 'lên', 'nhắc đến'.",
     "longExplanation": "'Động từ + 起' (qǐ) là dạng rút gọn của bổ ngữ xu hướng hoặc bổ ngữ kết quả '起来'. Nó mang các ý nghĩa ngữ pháp quan trọng: thứ nhất, chỉ phương hướng chuyển động thực tế từ dưới lên trên (như '举起' - giơ lên, '抬起' - nhấc lên, '升起' - bay lên); thứ hai, thường kết hợp với các động từ tri giác, phát ngôn, tư duy (như '谈起' - bàn luận tới, '说起' - nói tới, '提起' - nhắc đến, '想起' - nhớ ra/nghĩ tới) để biểu thị việc bắt đầu khơi mào hoặc đề cập tới một chủ đề cụ thể trong cuộc đối thoại; thứ ba, biểu thị hành vi khép lại hoặc gắn kết (như '关起门' - đóng cửa lại, '收起' - cất gọn đi). Tương đương với 'lên', 'nhắc đến', 'nói tới' trong tiếng Việt.",
     "formation": "Chủ ngữ + Động từ + 起 (+ Tân ngữ)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Nhắc tới chuyến du lịch đó, chúng tôi ai cũng rất nhớ."
+      },
+      {
+        "translation": "Anh ấy cúi xuống nhặt chiếc ví trên mặt đất lên."
+      }
+    ]
   },
   "zh_V得过_495": {
     "title": "Động từ + 得过 (Bổ ngữ khả năng: Thắng được / Vượt qua được / Đọ lại được)",
@@ -5095,7 +5256,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Phó từ chỉ mức độ rất cao, đứng trước tính từ song âm tiết hoặc động từ tâm lý; mang sắc thái trang trọng, văn viết; 'cực kỳ', 'vô cùng', 'hết sức'.",
     "longExplanation": "'极其' (jíqí) là phó từ chỉ mức độ tuyệt đối cao, mang phong cách văn viết trang trọng, học thuật và tin tức báo chí. Từ này thường bổ nghĩa cho tính từ song âm tiết (như '极其重要' - cực kỳ quan trọng, '极其危险' - cực kỳ nguy hiểm, '极其严峻' - cực kỳ nghiêm trọng) hoặc động từ tâm lý (như '极其渴望' - vô cùng khao khát). Mức độ của '极其' cao hơn '很' và '非常', tương đương với '极度' (cực độ). Tương đương với 'cực kỳ', 'vô cùng', 'hết sức' trong tiếng Việt.",
     "formation": "极其 + Tính từ song âm tiết / Động từ tâm lý",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Phong cảnh ở nơi này cực kỳ mê hoặc."
+      },
+      {
+        "translation": "Ở trong sa mạc, nguồn nước vô cùng quý giá."
+      }
+    ]
   },
   "zh_其余_511": {
     "title": "其余 (Đại từ: Còn lại, phần còn lại, những người còn lại)",
@@ -5278,7 +5446,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Liên từ biểu thị điều kiện giả thiết, chỉ một khi tình huống nào đó xảy ra (thường là bất ngờ hoặc gây hậu quả lớn) thì sẽ dẫn đến kết quả tất yếu; 'một khi'.",
     "longExplanation": "'一旦' (yīdàn) là liên từ mang phong cách thư diện ngữ trang trọng, dùng ở đầu hoặc sau chủ ngữ của vế câu thứ nhất để nêu ra một giả thiết hoặc điều kiện bất thường, không xác định thời gian xảy ra (ngụ ý 'một khi đã...' hoặc 'ngộ nhỡ có một ngày nào đó...'). Sau khi điều kiện này được thỏa mãn, phân câu phía sau thường dùng phó từ '就' (thì), '便' (liền) hoặc '会' (sẽ) để dẫn xuất kết quả tất yếu, khó đảo ngược hoặc có tính chất nghiêm trọng. Tương đương với 'một khi... thì', 'ngộ nhỡ... thì' trong tiếng Việt.",
     "formation": "(Chủ ngữ +) 一旦 + Động từ / Mệnh đề ，(Chủ ngữ +) 就 / 便 / 会……",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Cơ hội một khi đã bỏ lỡ thì rất khó tìm lại."
+      },
+      {
+        "translation": "Một khi đã hứa thì nhất định phải giữ lời."
+      }
+    ]
   },
   "zh_难免_529": {
     "title": "难免 (Tính từ / Phó từ: Khó tránh khỏi / Không thể tránh khỏi)",
@@ -5362,14 +5537,28 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Biểu thị nhờ có một điều kiện thuận lợi hoặc hành động kịp thời mà tránh được nguy hiểm, tổn thất hay hậu quả xấu; 'may mà', 'may thay'.",
     "longExplanation": "'幸亏' (xìngkuī) là phó từ hoặc liên từ dùng ở đầu câu hoặc trước vị ngữ, biểu thị nhờ có sự xuất hiện của một nhân tố may mắn, một hành vi kịp thời hoặc sự giúp đỡ đúng lúc mà đã may mắn tránh được một tổn thất to lớn hay hậu quả tai hại. Vế câu sau thường đi kèm với các từ liên kết như '才' (mới), '否则' (nếu không thì), '要不然' (bằng không), '不然' (nhược bằng không) để làm nổi bật kết quả tốt đẹp hoặc giả định hậu quả xấu nếu không có nhân tố đó. Tương đương với 'may mà', 'may thay', 'may nhờ' trong tiếng Việt.",
     "formation": "幸亏 + Mệnh đề / Hành động ，(bằng không / nếu không thì / mới +) Mệnh đề kết quả",
-    "examples": []
+    "examples": [
+      {
+        "translation": "May mà bạn nhắc tôi, không thì tôi đã quên mang hộ chiếu rồi."
+      },
+      {
+        "translation": "May mà bắt kịp chuyến xe cuối, nếu không chỉ còn cách đi bộ về."
+      }
+    ]
   },
   "zh_行动_538": {
     "title": "行动 (Danh từ: Hành động, hoạt động, chiến dịch, biện pháp thực tế)",
     "shortExplanation": "Danh từ chỉ hành vi hoặc hoạt động thực tế có kế hoạch, mục đích cụ thể nhằm đạt được kết quả đề ra; 'hành động', 'biện pháp'.",
     "longExplanation": "'行动' (xíngdòng) khi là danh từ dùng để chỉ các việc làm thực tế, hành vi cụ thể được tiến hành theo một kế hoạch hay chủ trương nhất định nhằm thực hiện mục tiêu đề ra (phân biệt với lời nói hay suy nghĩ suông). Thường kết hợp với các động từ và định ngữ như '采取行动' (áp dụng hành động), '付诸行动' (biến thành hành động thực tế), '实际行动' (hành động thiết thực), '行动计划' (kế hoạch hành động), '军事行动' (chiến dịch quân sự). Tương đương với 'hành động', 'hoạt động', 'chiến dịch' trong tiếng Việt.",
     "formation": "Chủ ngữ + (áp dụng / biến thành / thống nhất +) 行动 (hoặc: Định ngữ + 行动)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Thay vì nói suông, chi bằng lập tức hành động."
+      },
+      {
+        "translation": "Hành động của mọi người đã chứng minh kế hoạch này rất hiệu quả."
+      }
+    ]
   },
   "zh_行动_540": {
     "title": "行动 (Động từ / Danh từ: Đi lại, cử động, hoạt động thân thể)",
@@ -5420,7 +5609,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Giới từ dẫn xuất phương hướng di chuyển, vị trí mục tiêu hoặc đối tượng tiếp nhận hành động; 'hướng về', 'về phía'.",
     "longExplanation": "'朝' (cháo) là giới từ dùng phổ biến trong khẩu ngữ và văn viết, đứng trước danh từ chỉ phương vị, nơi chốn hoặc đối tượng để tạo thành cụm giới từ làm trạng ngữ đứng trước động từ (công năng tương tự giới từ '向'). Biểu thị hướng di chuyển của hành động (như '朝南走' - đi về hướng nam), hướng nhìn hoặc cử chỉ (như '朝窗外看' - nhìn ra ngoài cửa sổ, '朝我摆手' - vẫy tay về phía tôi), hoặc đối tượng chịu tác động. Tương đương với 'hướng về', 'về phía', 'đối với' trong tiếng Việt.",
     "formation": "Chủ ngữ + 朝 + Phương hướng / Nơi chốn / Đối tượng + Động từ",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Cô ấy mỉm cười vẫy tay về phía tôi."
+      },
+      {
+        "translation": "Đi thẳng về hướng bắc dọc theo con đường này là tới."
+      }
+    ]
   },
   "zh_朝_546": {
     "title": "朝 (Động từ: Quay mặt về, hướng về, trông ra [phương vị, kiến trúc])",
@@ -5702,7 +5898,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Phó từ biểu thị sự khẳng định chắc chắn về tính xác thực khách quan của một sự thật hoặc nhận định; \"quả thật\", \"quả đúng là\", \"thật sự\".",
     "longExplanation": "“的确” (díquè) là phó từ thường đứng trước vị ngữ (động từ, tính từ hoặc cụm từ biểu thị nhận định) trong câu, đóng vai trò làm trạng ngữ. Từ này dùng để khẳng định mạnh mẽ tính chân thực, khách quan và hoàn toàn đáng tin cậy của sự tình, thường dùng khi đồng tình với nhận định của người khác hoặc khi bản thân quan sát, trải nghiệm và thấy sự thật đúng hệt như lời đồn hay dự đoán ban đầu (như “的确如此” - quả thật như vậy, “的确很好” - quả thật rất tốt). Khác với “确实” (có thể làm tính từ như “确实的证据”), “的确” chỉ dùng làm phó từ. Tương đương với \"quả thật\", \"quả đúng là\", \"thật sự\", \"chính xác là\" trong tiếng Việt.",
     "formation": "Chủ ngữ + 的确 + Vị ngữ (Động từ / Tính từ / 是……)",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Món ăn ở nhà hàng này quả thực danh bất hư truyền."
+      },
+      {
+        "translation": "Đề xuất bạn đưa ra quả thực rất có lý."
+      }
+    ]
   },
   "zh_嗯_573": {
     "title": "嗯 (Thán từ thanh 4 / thanh nhẹ: Ừ / Vâng / Dạ / Ừm)",
@@ -5852,7 +6055,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Cặp liên từ lựa chọn biểu thị sự cân nhắc so sánh giữa hai phương án, sau đó quyết định từ bỏ phương án trước mà lựa chọn phương án sau; \"thà... còn hơn\", \"so với việc... thì chi bằng\".",
     "longExplanation": "“与其……(倒)不如……” (yǔqí……(dǎo) bùrú……) là cấu trúc câu phức lựa chọn rất quan trọng trong tiếng Hán. Trong đó, vế đầu “与其” dẫn ra phương án mà người nói cho là bất lợi, tốn công vô ích hoặc không thỏa đáng; vế sau “不如” (hoặc thêm phó từ “倒不如” để nhấn mạnh ngữ khí chuyển hướng) đưa ra phương án tối ưu hơn, hợp lý hơn hoặc có giá trị hơn mà người nói chủ trương lựa chọn. Cấu trúc này phản ánh tư duy so sánh thiệt hơn rõ ràng. Tương đương với \"thà... còn hơn...\", \"so với việc... thì chi bằng...\" trong tiếng Việt.",
     "formation": "与其 + Phương án từ bỏ ，(倒)不如 + Phương án lựa chọn",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Thay vì ngồi chờ không ở đây, chi bằng đi ăn chút gì trước."
+      },
+      {
+        "translation": "Thay vì than phiền hoàn cảnh, chi bằng nỗ lực thay đổi bản thân."
+      }
+    ]
   },
   "zh_总之_588": {
     "title": "总之 (Liên từ: Tóm lại / Nói tóm lại / Rút cuộc)",
@@ -7003,7 +7213,14 @@ export const GRAMMAR_ZH_VI: Record<string, GrammarTranslation> = {
     "shortExplanation": "Cấu trúc câu phức biểu thị sự cân nhắc lựa chọn; người nói so sánh hai phương án hành động và dứt khoát bỏ phương án trước để chọn phương án sau, phó từ \"倒\" nhấn mạnh sự tương phản và tính hợp lý của sự lựa chọn; \"thay vì... thì chi bằng...\", \"thà... còn hơn\".",
     "longExplanation": "“(与其)……倒不如……” ((yǔqí)... dǎobùrú...) là một biến thể nhấn mạnh đầy biểu cảm của mẫu câu lựa chọn lấy - bỏ (选择取舍复句) trong tiếng Hán. Trong cấu trúc này: ① “与其” đứng ở phân câu thứ nhất để dẫn ra phương án hoặc hành động bị từ bỏ, bị đánh giá là không thỏa đáng hoặc không có hiệu quả (có thể lược bỏ trong khẩu ngữ linh hoạt); ② “倒不如” đứng ở phân câu thứ hai để dẫn ra phương án được lựa chọn, được xem là khôn ngoan, thiết thực hoặc thích hợp hơn. Sự xuất hiện của phó từ chuyển chiết “倒” (ngược lại, lại thấy) ở đây giúp tăng cường ngữ khí phản nghịch so với suy nghĩ thông thường, làm nổi bật nét tương phản sắc nét và thái độ dứt khoát của người nói rằng: thay vì cứ cố chấp làm điều ở vế 1 thì đảo ngược góc nhìn, chọn cách ở vế 2 còn tốt hơn nhiều.",
     "formation": "(与其 +) Động từ 1 / Mệnh đề 1 ，倒不如 (+ Chủ ngữ) + Động từ 2 / Mệnh đề 2",
-    "examples": []
+    "examples": [
+      {
+        "translation": "Thay vì tốn tiền mua cái mới, chi bằng sửa lại cái cũ cho tốt."
+      },
+      {
+        "translation": "Thay vì suốt ngày lo thất bại, chi bằng mạnh dạn thử một lần."
+      }
+    ]
   },
   "zh_以免_695": {
     "title": "以免 (Liên từ chỉ mục đích: Để tránh, nhằm tránh, kẻo)",

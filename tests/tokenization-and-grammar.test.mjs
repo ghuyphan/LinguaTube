@@ -1012,3 +1012,33 @@ test('EN & VI catalogs pass quality gates and detector respects questionEnd/forb
     assert.ok(enGraded && enGraded.grammarCount >= 3, `Expected >= 3 EN grammar hits in video grader, got ${enGraded?.grammarCount}`);
     clearGrammarStoreCache();
 });
+
+test('JA/ZH/KO catalogs have 0 duplicate IDs, 0 JA placeholders, 0 empty examples, and 100% KO translation parity', async () => {
+    clearGrammarStoreCache();
+    const jaPlaceholders = new Set(['Noun', 'Verb', 'A', 'い-Adjective', 'い-Adjective:', 'な-Adjective', 'な-adjective']);
+    for (const lang of ['ja', 'zh', 'ko']) {
+        const res = await grammarGet({ request: new Request(`https://voca.study/api/grammar?lang=${lang}&type=patterns`), env: {} });
+        assert.equal(res.status, 200);
+        const patterns = await res.json();
+        const ids = new Set();
+        for (const p of patterns) {
+            assert.ok(!ids.has(p.id), `[${lang}] Duplicate pattern ID: ${p.id}`);
+            ids.add(p.id);
+            assert.ok(Array.isArray(p.examples) && p.examples.length > 0, `[${lang}] Empty examples on ${p.id}`);
+            if (lang === 'ja') {
+                assert.ok(!jaPlaceholders.has(p.pattern.trim()), `[ja] Truncated placeholder pattern on ${p.id}: ${p.pattern}`);
+            }
+        }
+        if (lang === 'ko') {
+            assert.equal(ids.size, 744);
+            for (const ui of ['vi', 'ja', 'ko', 'zh']) {
+                const tRes = await grammarGet({ request: new Request(`https://voca.study/api/grammar?lang=ko&ui=${ui}&type=translations`), env: {} });
+                const trans = await tRes.json();
+                for (const id of ids) {
+                    assert.ok(trans[id]?.title, `Missing ko -> ${ui} translation for ${id}`);
+                }
+            }
+        }
+    }
+    clearGrammarStoreCache();
+});

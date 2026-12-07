@@ -8,7 +8,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_A_0",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A が いちばん～",
     "title": "A が いちばん～ (A ga ichiban～)",
     "shortExplanation": "Express the superlative degree; 'the most', 'the best', 'the least'.",
     "longExplanation": "The A が いちばん～ grammar point is used to express a superlative degree or the highest rank. It can be translated as 'the most', 'the best', or 'the least' in English. The formation is used with various adjectives and verbs, and can also be used in comparison with other items or people.",
@@ -200,7 +200,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_A_6",
     "language": "ja",
-    "pattern": "A。",
+    "pattern": "A。 では、～B。",
     "title": "A。 では、～B。 (A. Dewa, ~B)",
     "shortExplanation": "Indicates a contrast or comparison between A and B; 'As for A, ~B'.",
     "longExplanation": "The A では、～B grammar point is used to indicate a contrast or comparison between A and B. It is used to express that 'As for A, ~ B' or 'Regarding A, ~ B'. This grammar structure is often used for contrasting or comparing different subjects/topics.",
@@ -264,7 +264,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Aと_8",
     "language": "ja",
-    "pattern": "Aと",
+    "pattern": "Aと Bと どちら～",
     "title": "Aと Bと どちら～ (A to B to dochira~)",
     "shortExplanation": "Used to ask which of two alternatives is preferred or to compare two things",
     "longExplanation": "The grammar pattern Aと Bと どちら～ is used to compare two alternatives A and B, and ask which one is preferred, better, or more suitable. It can be used with verbs, adjectives, or nouns.",
@@ -296,7 +296,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_AとBと_9",
     "language": "ja",
-    "pattern": "AとBと",
+    "pattern": "AとBと どっち〜",
     "title": "AとBと どっち〜 (A to B to docchi〜)",
     "shortExplanation": "Asking which one; 'which', 'A or B'.",
     "longExplanation": "The  AとBと どっち〜 grammar point is used to ask which one to choose between two options, A and B. It can be translated as 'which', 'A or B' in English. This is often used in casual speech and can be shortened to  AかBか どっち〜.",
@@ -328,7 +328,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_A_10",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A は B が〜",
     "title": "A は B が〜 (A wa B ga〜)",
     "shortExplanation": "Indicates that there is something unique or different about A and describes what is special about it.",
     "longExplanation": "The A は B が〜 grammar point is used to emphasize the uniqueness or difference of 'A' by describing a characteristic or feature 'B' that is specific to 'A'. This structure is used to convey that there is something notable or special about 'A' when compared to others.",
@@ -360,7 +360,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_A_11",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A は B より～",
     "title": "A は B より～ (A wa B yori～)",
     "shortExplanation": "Express a comparison between A and B; 'A is more/less than B'.",
     "longExplanation": "The A は B より grammar point is used to express a comparison between two items or subjects (A and B). It can be translated as 'A is more/less than B' in English. This structure is followed by an adjective that describes the comparison.",
@@ -392,7 +392,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_A_12",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A より B のほうが～",
     "title": "A より B のほうが～ (A yori B no hou ga ～)",
     "shortExplanation": "Used to compare two items; 'B is more ～ than A'.",
     "longExplanation": "The grammar point A より B のほうが～ is used to compare two items or situations and indicate that one is more (adjective) than the other. It can be translated as 'B is more ～ than A' in English. It is used with both い-adjectives and な-adjectives.",
@@ -424,7 +424,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_いAdjective_13",
     "language": "ja",
-    "pattern": "い-Adjective",
+    "pattern": "い-Adjective く + Verb",
     "title": "い-Adjective く + Verb (i-Adjective + ku + Verb)",
     "shortExplanation": "Used to connect an い-adjective to a verb, modifying the verb (adverbial usage).",
     "longExplanation": "The い-Adjective + く + Verb grammar point transforms an い-adjective into its adverbial form, describing how the verb is performed. In English, this often corresponds to '-ly' adverbs (e.g., 'quickly', 'slowly').",
@@ -456,7 +456,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_いAdjective_14",
     "language": "ja",
-    "pattern": "い-Adjective",
+    "pattern": "い-Adjective く します",
     "title": "い-Adjective く します (i-Adjective ku shimasu)",
     "shortExplanation": "Use an い-adjective to express 'to make' or 'to become'.",
     "longExplanation": "By adding くします to an い-adjective, you express making something (or causing something to become) the quality of that adjective. In English, this often corresponds to phrases like 'make something more ADJECTIVE.'",
@@ -488,7 +488,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_いAdjective_15",
     "language": "ja",
-    "pattern": "い-Adjective:",
+    "pattern": "い-Adjective くないです",
     "title": "い-Adjective: Negative Polite Form",
     "shortExplanation": "Change an い-adjective into a polite negative form with ～くないです (or ～くありません).",
     "longExplanation": "To make an い-adjective negative and polite, remove the final い and add くないです. An alternative more formal style is くありません. For example, 美味しい → 美味しくないです / 美味しくありません。",
@@ -520,7 +520,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_いAdjective_16",
     "language": "ja",
-    "pattern": "い-Adjective",
+    "pattern": "い-Adjective て",
     "title": "い-Adjective て (i-Adjective + te~)",
     "shortExplanation": "Used to connect two or more い-adjectives to describe something.",
     "longExplanation": "The い-Adjective て form is used to connect two or more い-adjectives when listing attributes of something or someone. To form it, replace the final い with くて. For example, かわいい → かわいくて, おいしい → おいしくて.",
@@ -552,7 +552,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_なAdjective_17",
     "language": "ja",
-    "pattern": "な-Adjective",
+    "pattern": "な-Adjective に + Verb",
     "title": "な-Adjective に + Verb",
     "shortExplanation": "Turn a な-adjective into an adverb by adding に.",
     "longExplanation": "To make a な-adjective modify a verb, remove the な and add に. This form describes how an action is performed. For instance, 静か（な） → 静かに, 親切（な） → 親切に.",
@@ -584,7 +584,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_なAdjective_18",
     "language": "ja",
-    "pattern": "な-Adjective",
+    "pattern": "な-Adjective で～",
     "title": "な-Adjective で～ (na-Adjective de~)",
     "shortExplanation": "Usage of で to connect or add information with a な-adjective.",
     "longExplanation": "Use な-adjective + で to connect it to another quality, action, or description. It can combine a な-adjective with another adjective, verb, or clause.",
@@ -616,7 +616,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_なAdjective_19",
     "language": "ja",
-    "pattern": "な-Adjective",
+    "pattern": "な-Adjective に します",
     "title": "な-Adjective に します (na-Adjective ni shimasu)",
     "shortExplanation": "Expressing a decision or preference with a な-adjective.",
     "longExplanation": "The な-adjective に します pattern is used to express a decision or choice based on a な-adjective. It often translates as 'I’ll make it ...,' 'I will choose ...,' or 'I’ve decided on ...'.",
@@ -648,7 +648,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_なAdjective_20",
     "language": "ja",
-    "pattern": "な-Adjective",
+    "pattern": "な-Adjective に なります",
     "title": "な-Adjective に なります (na-Adjective ni narimasu)",
     "shortExplanation": "Express a change or transformation into a state described by the な-adjective.",
     "longExplanation": "The な-Adjective + に + なります grammar point is used to express a change or transformation into the state described by the な-adjective. It translates to 'become' or 'turn into' along with the meaning of the な-adjective.",
@@ -680,7 +680,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_21",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun か Noun か～",
     "title": "Noun か Noun か～ (Noun ka Noun ka～)",
     "shortExplanation": "Expresses choice or alternatives; 'either', 'or'.",
     "longExplanation": "The Noun か Noun か～ grammar point is used to present two or more alternatives for a choice. It can be translated to 'either', 'or' in English. It is formed by placing the particle か in between two nouns or noun phrases.",
@@ -712,7 +712,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_22",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun が できます",
     "title": "Noun が できます (Noun ga dekimasu)",
     "shortExplanation": "Express the ability to do something.",
     "longExplanation": "The Noun が できます grammar point is used to express the ability to do something. In this grammar pattern, the noun is the activity that the speaker or subject can do. It translates as 'can do' or 'able to do' in English.",
@@ -744,7 +744,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_23",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun がほしいです",
     "title": "Noun がほしいです (〜ga hoshii desu)",
     "shortExplanation": "Express a desire or wanting something; 'I want', 'I would like'.",
     "longExplanation": "The がほしいです grammar point is used to express a desire or the act of wanting something in polite form. It can be translated as 'I want' or 'I would like' in English. It is used with a noun and the particle が.",
@@ -776,7 +776,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_24",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun から Noun まで",
     "title": "Noun から Noun まで (Noun kara Noun made)",
     "shortExplanation": "Expresses a range; 'from...to', 'between...and'.",
     "longExplanation": "The から...まで grammar point is used to express a range between two nouns, indicating the starting point and ending point of an action, event, or period of time. It can be translated as 'from...to' or 'between...and' in English.",
@@ -808,7 +808,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_25",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun くらい～",
     "title": "Noun くらい～ (Noun kurai～)",
     "shortExplanation": "Express the extent or degree of something; 'about', 'approximately', 'at least'.",
     "longExplanation": "The くらい grammar point is used with a noun to express the extent or degree of something, meaning 'about', 'approximately', or 'at least' in English. It helps to provide a rough estimate or minimum standard to the noun it is attached to.",
@@ -840,7 +840,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_26",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ぐらい～",
     "title": "Noun ぐらい～ (Noun gurai～)",
     "shortExplanation": "Express an approximate amount or degree; 'about', 'approximately'.",
     "longExplanation": "The ぐらい grammar point is used with nouns to express an approximate amount or degree. It is often translated as 'about', 'approximately', or 'around' in English. This can be used for time, quantity, or other measurements.",
@@ -872,7 +872,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_27",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ごろ～",
     "title": "Noun ごろ～ (Noun + goro～)",
     "shortExplanation": "Expresses 'around' or 'about' a certain time or age.",
     "longExplanation": "The ごろ grammar point is used to indicate 'around' or 'about' a certain time or age. It is commonly used with time-related expressions and age-related expressions to give an approximate time or age.",
@@ -904,7 +904,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_28",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun だけ〜",
     "title": "Noun だけ〜 (〜dake)",
     "shortExplanation": "Indicates 'only', 'just', or 'merely'.",
     "longExplanation": "The Noun だけ grammar point is used to emphasize the idea of 'only', 'just', or 'merely' in a sentence. It can be attached to nouns, verbs, い-adjectives, and な-adjectives to show this emphasis. This grammar point is commonly used in both spoken and written Japanese.",
@@ -968,7 +968,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_30",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun と～",
     "title": "Noun と～ (Noun to～)",
     "shortExplanation": "Express 'with', 'and' or 'together with' when connecting nouns.",
     "longExplanation": "The Noun と grammar point is used to express a connection between two or more nouns, indicating 'with', 'and', or 'together with' in English. It functions as a particle that is used to simply list multiple items or express companionship.",
@@ -1000,7 +1000,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_31",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に～",
     "title": "Noun に～ (Noun ni～)",
     "shortExplanation": "Express a specific direction, target or purpose; 'to', 'toward', 'for'.",
     "longExplanation": "The 'Noun に' grammar point is used to express a specific direction, target, or purpose in relation to a noun. It can be translated as 'to', 'toward', or 'for' in English. The に particle is added directly after the noun which indicates direction, target or purpose.",
@@ -1032,7 +1032,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_32",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に 帰ります",
     "title": "Noun に 帰ります (Noun ni kaerimasu)",
     "shortExplanation": "Express going back or returning to a place: 'to return to', 'to go back to'.",
     "longExplanation": "The grammar point 'Noun に 帰ります' is used to express physically going back or returning to a specific place. It can be translated as 'to go back to' or 'to return to' in English. The particle に indicates the destination of the return.",
@@ -1064,7 +1064,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_33",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に します",
     "title": "Noun に します (Noun ni shimasu)",
     "shortExplanation": "Express a choice or decision; 'choose', 'decide on'.",
     "longExplanation": "The に します grammar point is used to express making a choice or decision. It can be translated as 'choose' or 'decide on' in English. It is often used in situations where someone has to make a selection or decide on something, such as ordering food at a restaurant or deciding on a vacation destination.",
@@ -1096,7 +1096,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_34",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に なります",
     "title": "Noun に なります (Noun ni narimasu)",
     "shortExplanation": "Expresses change or becoming something; 'to become', 'to turn into', 'to be'.",
     "longExplanation": "The grammar point Noun に なります is used to express a change or transformation into something else, or to indicate that something 'becomes', 'turns into', or simply 'is' something. It is commonly used with nouns.",
@@ -1128,7 +1128,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_35",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に 来ます",
     "title": "Noun に 来ます (Noun ni kimasu)",
     "shortExplanation": "Used to express coming to a place.",
     "longExplanation": "The grammar point Noun に 来ます is used to indicate that someone or something comes to a specific place. The noun before に indicates the destination or place, while the verb 来ます expresses the action of coming. (Similarly, 'Noun に 行きます' means 'go to [Noun],' and 'Noun に 帰ります' means 'return to [Noun].')",
@@ -1160,7 +1160,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_36",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に 行きます",
     "title": "Noun に 行きます (Noun ni ikimasu)",
     "shortExplanation": "Used to express going to a location.",
     "longExplanation": "The Noun に 行きます grammar point is used to express going to a specific location. This structure requires a noun (indicating the destination) followed by に and the verb 行きます, which means 'to go'.",
@@ -1192,7 +1192,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_37",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の あとで",
     "title": "Noun の あとで (Noun no atode)",
     "shortExplanation": "Expresses the order of events; 'after', 'later than'.",
     "longExplanation": "The の あとで grammar point is used to express the order of events, specifying that an action occurs after or later than the noun mentioned. It translates to 'after' or 'later than' in English. This structure is simply formed by attaching の あとで to the noun.",
@@ -1224,7 +1224,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_38",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の 前に",
     "title": "Noun の 前に (Noun no mae ni)",
     "shortExplanation": "Used to describe a location or position 'in front of' a noun.",
     "longExplanation": "The grammar point Noun の 前に is used to describe a location or position 'in front of' a noun. It is formed by adding の 前に after the noun it refers to. (Note that 'Noun の 前に' can also mean 'before [Noun]' in time contexts, but these examples focus on physical location.)",
@@ -1256,7 +1256,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_39",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun は～",
     "title": "Noun は～ (Noun wa〜)",
     "shortExplanation": "Used to mark the topic of a sentence; 'as for', 'speaking of'.",
     "longExplanation": "The は (wa) particle is used to indicate the topic of a sentence. It is usually translated as 'as for', 'speaking of', or it simply marks what the sentence is about. This is different from が (ga), which marks the subject of a verb.",
@@ -1288,7 +1288,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_40",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun も〜",
     "title": "Noun も〜 (Noun mo~)",
     "shortExplanation": "Indicates that the action or state is the same for multiple items or people; 'also', 'as well'.",
     "longExplanation": "The も grammar point is used after a noun to indicate that the action or state is the same for multiple items or people. It means 'also', 'as well', or 'too' in English. も often replaces は or が in the sentence to show that the same statement applies to this additional noun.",
@@ -1320,7 +1320,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_41",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun や Noun など～",
     "title": "Noun や Noun など～ (Noun ya Noun nado)",
     "shortExplanation": "Lists items or examples but not exhaustively; 'such as', 'like', 'and so on'.",
     "longExplanation": "The や...など grammar point is used to list a few items or examples that belong to a similar category or context, but it is not exhaustive. It can be translated as 'such as', 'like', or 'and so on' in English. This grammar pattern is used with nouns.",
@@ -1352,7 +1352,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_42",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を〜",
     "title": "Noun を〜 (Noun wo〜)",
     "shortExplanation": "Indicates the direct object of a verb.",
     "longExplanation": "The を (wo) particle is used to mark the direct object of a verb in a sentence. It shows the noun that the action (verb) is performed on. The particle を is usually pronounced as 'o' in spoken Japanese.",
@@ -1384,7 +1384,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_43",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb た あとで",
     "title": "Verb た あとで (ta ato de)",
     "shortExplanation": "Indicates an action that takes place after another action.",
     "longExplanation": "The たあとで grammar point is used to indicate that one action takes place after another action is completed. It means 'after' or 'after doing' in English. The formation is created with the た form (past tense) of a verb, followed by あとで (ato de).",
@@ -1416,7 +1416,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_44",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たいです",
     "title": "Verb たいです (taidesu)",
     "shortExplanation": "Express desire or want to do something; 'I want to', 'I would like to'.",
     "longExplanation": "The たいです grammar point is used to express the speaker's desire or want to perform a certain action. It can be translated as 'I want to' or 'I would like to' in English. The formation differs depending on whether the verb is a る-verb or an う-verb.",
@@ -1448,7 +1448,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_45",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て～",
     "title": "Verb て～ (Verb + te～)",
     "shortExplanation": "A verb conjugation that connects actions or states.",
     "longExplanation": "The ～て form of a verb is used to connect actions or states in a sequence, implying that the first action is completed before the second one starts. The ～て form is frequently used in casual speech, and it can also be used in polite speech when combined with certain auxiliary verbs like ください (kudasai) or いる (iru).",
@@ -1480,7 +1480,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_46",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て います",
     "title": "Verb て います (Verb te imasu)",
     "shortExplanation": "Express ongoing action or state; 'is doing', 'is doing (continuous)', 'has been doing'.",
     "longExplanation": "The て います grammar point is used to express an action that is ongoing, continuous, or has been happening. It is formed by conjugating the verb in its て-form and adding います. It can be translated as 'is doing', 'is doing (continuous)', or 'has been doing' in English.",
@@ -1512,7 +1512,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_47",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てから～",
     "title": "Verb てから～ (〜te kara)",
     "shortExplanation": "Express a sequence of actions or events; 'after', 'since', 'once'.",
     "longExplanation": "The ～てから grammar point is used to indicate the sequence of actions or events, meaning that one action or event occurs after another. It can be translated as 'after', 'since', or 'once' in English. The て-form indicates the first action and から shows the sequence.",
@@ -1544,7 +1544,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_48",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て ください",
     "title": "Verb て ください (Verb-te kudasai)",
     "shortExplanation": "A request or command; 'please do'.",
     "longExplanation": "The て ください grammar point is used to make a request or command someone to do something politely. The verb is conjugated into its て-form and followed by ください, which means 'please'. This structure is used when asking someone to do something with a polite and respectful tone.",
@@ -1576,7 +1576,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_49",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないで ください",
     "title": "Verb ないで ください (〜naide kudasai)",
     "shortExplanation": "Used to make a polite request for someone not to do something; 'please don't'.",
     "longExplanation": "The grammar point Verb ないで ください is used to make a polite request for someone not to do a certain action. In English, it can be translated as 'please don't'. To form this expression, take the verb in its negative form (ない-form) and add で ください.",
@@ -1608,7 +1608,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Noun_50",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に 戻ります",
     "title": "Noun に 戻ります (Noun ni modorimasu)",
     "shortExplanation": "Expresses the action of returning to a previous state, place, or condition.",
     "longExplanation": "The Noun に 戻ります grammar point is used to express going back or reverting to a previous state, place, or condition. 戻る (modoru) literally means 'to go back' or 'to revert'. This is often used after a change has occurred, indicating that something is being undone or returned to its original form.",
@@ -1640,7 +1640,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_51",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb に 来ます",
     "title": "Verb に 来ます (Verb ni kimasu)",
     "shortExplanation": "Expresses the purpose of coming to a place; 'come to (do something)'.",
     "longExplanation": "The grammar point Verb に きます is used to express the purpose of coming to a place to perform an action. It can be translated as 'come to (do something)' in English. To form this expression, use the verb's ます-stem (i.e., remove ます) followed by に きます.",
@@ -1672,7 +1672,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_52",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb に 行きます",
     "title": "Verb に 行きます (Verb ni ikimasu)",
     "shortExplanation": "To go (somewhere) in order to do an action.",
     "longExplanation": "The grammar point Verb に 行きます is used when expressing that someone is going to a certain place with the purpose of doing a specific action. Form it by taking the verb's ます-stem (for suru-verbs, remove する and add し) and then adding に 行きます.",
@@ -1704,7 +1704,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_53",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ましょう",
     "title": "Verb ましょう (mashou)",
     "shortExplanation": "Making a suggestion or invitation; 'let's' or 'shall we'.",
     "longExplanation": "The ましょう grammar point is used to suggest or invite someone to do something in a polite and friendly way. It can be translated as 'let's' or 'shall we' in English. This grammar point is formed by attaching ましょう to the stem of the verb (i.e. remove ます).",
@@ -1736,7 +1736,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_54",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ましょうか。",
     "title": "Verb ましょうか。 (〜mashou ka.)",
     "shortExplanation": "Used to make a polite suggestion or offer help; 'shall we', 'should we', 'do you want me to'.",
     "longExplanation": "The ましょうか grammar point is used to make a polite suggestion, propose an action, or offer help. It can be translated as 'shall we', 'should we', or 'do you want me to' in English. This formation is used with verbs in their ます-form, replacing ます with ましょう and adding か.",
@@ -1768,7 +1768,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_55",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ませんか。",
     "title": "Verb ませんか。 (Verb-masenka)",
     "shortExplanation": "An invitation or suggestion; 'won't you', 'why don't you', 'shall we'.",
     "longExplanation": "The ませんか grammar point is used for making invitations or suggestions in a polite manner. The verb is conjugated to its ます form and replaced with ませんか. This can be translated as 'won't you', 'why don't you', or 'shall we' in English.",
@@ -1800,7 +1800,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_56",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ること～",
     "title": "Verb ること～ (〜ru koto)",
     "shortExplanation": "Express an action or event as a noun; 'the act of', 'doing'.",
     "longExplanation": "The ること grammar point is used to nominalize or turn a verb into a noun, which represents the action or event itself as a concept. It can be translated as 'the act of' or simply 'doing' in English. This formation is used with verbs in the dictionary (ru-)form.",
@@ -1832,7 +1832,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_57",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る こと が できます",
     "title": "Verb る こと が できます (ru koto ga dekimasu)",
     "shortExplanation": "Express the potential form, or the ability to do something.",
     "longExplanation": "The 〜ることができます grammar point is used to express that someone is capable of doing something or that something is possible. It is essentially the potential form of the verb. The formation is made by changing the verb to a noun phrase with こと and then adding ができます.",
@@ -1864,7 +1864,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_58",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る こと ができる",
     "title": "Verb る こと ができる (ru koto ga dekiru)",
     "shortExplanation": "Expresses the potential form; 'can', 'be able to', 'is possible'.",
     "longExplanation": "The る こと ができる grammar point is used to express the potential form of a verb, meaning the ability or possibility to do something. It can be translated as 'can', 'be able to', or 'is possible' in English. This grammar is often used with verbs ending in る, but can also apply to other verbs once they are in the dictionary form.",
@@ -1896,7 +1896,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_59",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る の～",
     "title": "Verb る の～ (Verb + ru + no~)",
     "shortExplanation": "Used to express the purpose or reason in casual speech, or nominalize the verb with の.",
     "longExplanation": "The る の～ grammar point is a casual spoken pattern that can nominalize a verb or explain a purpose/reason by adding の. It's often seen in everyday conversation, and can be used for nuance such as giving an explanation. It's similar to ること, but is more colloquial or explanatory in tone.",
@@ -1928,7 +1928,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_Verb_60",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る 前に",
     "title": "Verb る 前に (ru mae ni)",
     "shortExplanation": "Used to express 'before' in a sense of an action must be done before another action or event.",
     "longExplanation": "The る前に (ru mae ni) grammar point is used to indicate that an action (in the dictionary form) should be completed before another action occurs or before a specific event happens.",
@@ -2216,7 +2216,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_て_69",
     "language": "ja",
-    "pattern": "～て",
+    "pattern": "～て います",
     "title": "～て います (～te imasu)",
     "shortExplanation": "Expresses the present continuous or ongoing action; 'to be doing', 'currently doing'.",
     "longExplanation": "The ～て います grammar pattern is used to express that an action is currently happening or ongoing. It can be translated as 'to be doing' or 'currently doing' in English. The formation differs depending on whether it is a る-verb, う-verb, or an irregular verb, but all use the verb’s て-form + います.",
@@ -2376,7 +2376,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_から_74",
     "language": "ja",
-    "pattern": "～から",
+    "pattern": "～から もらいます",
     "title": "～から もらいます (〜kara moraimasu)",
     "shortExplanation": "To receive something or get someone to do something.",
     "longExplanation": "The ～からもらいます grammar point is used to express receiving something from someone or getting someone to do something for you. In English, it can be translated as 'to receive from' or 'to get someone to do something'.",
@@ -2408,7 +2408,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_が_75",
     "language": "ja",
-    "pattern": "～が",
+    "pattern": "～が 私に くれます",
     "title": "～が 私に くれます (〜ga watashi ni kuremasu)",
     "shortExplanation": "Used to express that someone gives a gift or favor to 'me'; 'someone gives me'.",
     "longExplanation": "The ～が私にくれます grammar point is used to express that someone gives 'me' something or does something for me. It can be translated as 'someone gives me' or 'someone does something for me' in English. Typically, the giver is marked by が, and the receiver is 私に (to me).",
@@ -2824,7 +2824,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_たりたり_88",
     "language": "ja",
-    "pattern": "～たり、～たり",
+    "pattern": "～たり、～たり します",
     "title": "～たり、～たり します (〜tari, 〜tari shimasu)",
     "shortExplanation": "Used to list multiple actions or states; 'do things like', 'and'.",
     "longExplanation": "The ～たり、～たり します grammar point is used to list multiple actions or states without fully enumerating them. It can imply that there are more items in the list and can be translated as 'do things like', 'and', 'among other things', or 'and so on' in English. It is formed by attaching たり to the casual past tense of the verb, followed by します.",
@@ -3016,7 +3016,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どう_94",
     "language": "ja",
-    "pattern": "～どう",
+    "pattern": "～どう しますか。",
     "title": "～どう しますか。 (～dou shimasu ka.)",
     "shortExplanation": "Asking for someone's opinion or decision; 'what will you do?', 'how will you handle it?'.",
     "longExplanation": "The ～どうしますか grammar point is used to ask for someone's opinion, decision, or course of action in a specific situation. It can be translated as 'what will you do?' or 'how will you handle it?' in English. This grammar point is formed by attaching どうしますか to the end of a sentence.",
@@ -3112,7 +3112,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どう_97",
     "language": "ja",
-    "pattern": "～どう",
+    "pattern": "～どう 言いますか。",
     "title": "～どう 言いますか。 (〜dou iimasu ka.)",
     "shortExplanation": "Asking for the way to say something; 'how do you say'.",
     "longExplanation": "The ～どう言いますか grammar point is used to ask someone how to express something in a particular language or the appropriate way to say it. It can be translated as 'how do you say' in English.",
@@ -3304,7 +3304,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこにも_103",
     "language": "ja",
-    "pattern": "どこにも",
+    "pattern": "どこにも + Verb + ないです",
     "title": "どこにも + Verb + ないです (doko ni mo + Verb + nai desu)",
     "shortExplanation": "Express that an action cannot be performed anywhere or something cannot be found anywhere.",
     "longExplanation": "The grammar point どこにも + Verb + ないです is used to express that an action cannot be performed anywhere or something cannot be found anywhere. It is used with a negative verb conjugation (ない-form) and highlights the unavailability or impossibility of finding or doing something in any location.",
@@ -3336,7 +3336,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこにも_104",
     "language": "ja",
-    "pattern": "どこにも",
+    "pattern": "どこにも + Verb + ません",
     "title": "どこにも + Verb + ません (doko ni mo + Verb + masen)",
     "shortExplanation": "Express 'not anywhere' or 'nowhere' with a negative verb.",
     "longExplanation": "The どこにも～ません grammar point is used to express that something doesn't exist, appear, or happen anywhere. It means 'not anywhere' or 'nowhere' when used with a negative verb. The formation is quite simple as you just need to add どこにも before the negative verb.",
@@ -3368,7 +3368,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこへも_105",
     "language": "ja",
-    "pattern": "どこへも",
+    "pattern": "どこへも Verb ないです",
     "title": "どこへも Verb ないです (doko e mo + Verb + nai desu)",
     "shortExplanation": "Express that an action doesn't take place anywhere; 'nowhere', 'not anywhere'.",
     "longExplanation": "The どこへも + Verb ないです grammar point is used to express a situation where an action doesn't occur or isn't applicable anywhere. It emphasizes a strong sense of not performing the action anywhere. Keep in mind that only negative verbs can follow 'どこへも' in this construction.",
@@ -3400,7 +3400,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこへも_106",
     "language": "ja",
-    "pattern": "どこへも",
+    "pattern": "どこへも Verb ません",
     "title": "どこへも Verb ません (doko e mo + Verb + masen)",
     "shortExplanation": "Nowhere; Not to any place",
     "longExplanation": "The grammar point どこへも is used to express the idea of 'nowhere' or 'not to any place'. It is combined with the negative form of a verb to indicate that the action does not happen to any place or destination.",
@@ -3432,7 +3432,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこも_107",
     "language": "ja",
-    "pattern": "どこも",
+    "pattern": "どこも Verb ないです",
     "title": "どこも Verb ないです (dokomo + Verb + naidesu)",
     "shortExplanation": "Express that something cannot be found anywhere or in any place; 'nowhere', 'in no place'.",
     "longExplanation": "The どこも～ないです grammar point is used to express that something cannot be found anywhere or in any place. It can be translated as 'nowhere' or 'in no place' in English. It is used in combination with a negative verb (ないです) to indicate the absence of something.",
@@ -3464,7 +3464,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どこも_108",
     "language": "ja",
-    "pattern": "どこも",
+    "pattern": "どこも Verb ません",
     "title": "どこも Verb ません (dokomo + Verb + masen)",
     "shortExplanation": "Express that 'nowhere' meets the verb action; 'nowhere does/can'.",
     "longExplanation": "The どこも + Verb ません grammar point is used to express that nowhere does or can fulfill the verb action. It is a negative statement and can be translated as 'nowhere (+ verb)' in English. Note that the first example below uses an adjective rather than a verb, which still conveys 'nowhere is ...'.",
@@ -3560,7 +3560,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どの_111",
     "language": "ja",
-    "pattern": "どの",
+    "pattern": "どの Noun",
     "title": "どの Noun (dono Noun)",
     "shortExplanation": "Expresses 'which'; used to ask about specific items within a group.",
     "longExplanation": "The どの Noun grammar point is used to ask about specific items or objects within a group. It is the combination of the question word ど (which) and the particle の to connect to a noun. In English, it can be translated as 'which' depending on the context.",
@@ -3624,7 +3624,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_どんな_113",
     "language": "ja",
-    "pattern": "どんな",
+    "pattern": "どんな Noun",
     "title": "どんな Noun (donna)",
     "shortExplanation": "Used to ask or describe 'what kind' or 'what type' of something.",
     "longExplanation": "The どんな (donna) grammar point is used to ask or describe 'what kind' or 'what type' of something. It is usually followed by a noun. It is similar to the English expression 'What kind of' or 'What type of' when asking about a specific characteristic or attribute.",
@@ -3880,7 +3880,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_なんと_121",
     "language": "ja",
-    "pattern": "～なんと",
+    "pattern": "～なんと 言いますか。",
     "title": "～なんと 言いますか。 (〜nan to iimasu ka.)",
     "shortExplanation": "Asking how something is called or referred to; 'how do you say'",
     "longExplanation": "The ～なんと言いますか grammar point is used to ask how something is called, expressed, or referred to in a polite manner. It can be translated as 'how do you say' or 'what do you call' in English. The formation is used with a noun or a topic where you would like to know the proper expression or name for something.",
@@ -3912,7 +3912,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_に_122",
     "language": "ja",
-    "pattern": "～に",
+    "pattern": "～に あげます",
     "title": "～に あげます (〜 ni agemasu)",
     "shortExplanation": "Used to express giving something to someone; 'give', 'offer'.",
     "longExplanation": "The ～に あげます grammar point is used when the speaker offers or gives something to someone. It emphasizes that the action is performed for the benefit of the receiver. The formation involves using the particle 'に' after the person receiving the item, followed by the verb あげます.",
@@ -3944,7 +3944,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n5_に_123",
     "language": "ja",
-    "pattern": "～に",
+    "pattern": "～に もらいます",
     "title": "～に もらいます (〜ni moraimasu)",
     "shortExplanation": "To receive something or some action from someone; 'to get', 'to receive'.",
     "longExplanation": "The ～に もらいます grammar point is used to express receiving something or some action from someone. It can be translated as 'to get' or 'to receive' in English. The formation involves placing に after the giver and もらいます to show the act of receiving.",
@@ -4360,7 +4360,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_A_0",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A とか B とか",
     "title": "A とか B とか",
     "shortExplanation": "Used to express multiple examples or possibilities; 'such as', 'like', 'for example'.",
     "longExplanation": "The とか grammar point is used to list multiple examples or possibilities. It can be translated as 'such as', 'like', or 'for example' in English. とか is used between the listed items and expresses that the list is not exhaustive.",
@@ -4392,7 +4392,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_A_1",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A は B ほど～ありません",
     "title": "A は B ほど～ありません (A wa B hodo ～ arimasen)",
     "shortExplanation": "Express that A is not as much as B; 'not as... as', 'not... to the extent of'.",
     "longExplanation": "The は B ほど～ありません grammar point is used to express that A is not as much as B or not to the same extent as B, emphasizing the difference. It can be translated as 'not as... as' or 'not... to the extent of' in English.",
@@ -4424,7 +4424,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_A_2",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A は B ほど～ない",
     "title": "A は B ほど～ない (A wa B hodo ~ nai)",
     "shortExplanation": "Expressing that A is not as ~ as B; 'not as...as'",
     "longExplanation": "The A は B ほど～ない grammar point is used to express that A is not as ~ as B in some aspect. It can be translated as 'not as...as' in English. This structure is commonly used with い-adjectives (without い) and な-adjective. For verbs, you can use the negative potential form.",
@@ -4456,7 +4456,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_A_3",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A より B のほうが〜",
     "title": "A より B のほうが〜 (A yori B no hou ga 〜)",
     "shortExplanation": "Comparing two things; 'B is more ~ than A'.",
     "longExplanation": "The より and のほうが grammar pattern is used to compare two things by means of an adjective or verb. In this structure, item A is compared to item B, suggesting that item B is more ~ than item A.",
@@ -4488,7 +4488,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_いAdjective_4",
     "language": "ja",
-    "pattern": "い-Adjective",
+    "pattern": "い-Adjective く する/なる",
     "title": "い-Adjective く する/なる (i-Adjective kusuru/naru)",
     "shortExplanation": "Express a change happening or making something change.",
     "longExplanation": "The い-Adjective く する/なる grammar point is used to indicate a change happening (naru) or intentionally making something change (suru). When using this grammatical structure, the い-adjective is changed to its く form, and then is followed by either する (to make the change) or なる (the change happens).",
@@ -4520,7 +4520,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_なadjective_5",
     "language": "ja",
-    "pattern": "な-adjective",
+    "pattern": "な-adjective に する/なる",
     "title": "な-adjective に する/なる",
     "shortExplanation": "Used to indicate change or decision; 'to become' or 'to make' with na-adjectives.",
     "longExplanation": "The な-adjective に する/なる grammar point is used to express a change or a decision related to a na-adjective. The なる (naru) form indicates a change that occurs by itself, while the する (suru) form indicates a conscious decision made by someone.",
@@ -4552,7 +4552,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_6",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun しか～ない",
     "title": "Noun しか～ない (Noun shika~nai)",
     "shortExplanation": "Expresses 'only', 'nothing but', or 'no other'.",
     "longExplanation": "The grammar point Noun しか～ない is used to emphasize the small quantity or exclusiveness of something. It can be translated as 'only', 'nothing but', or 'no other' in English. It is used with a negative verb to convey the meaning.",
@@ -4584,7 +4584,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_7",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に する",
     "title": "Noun に する (Noun ni suru)",
     "shortExplanation": "Used to indicate a choice or decision, 'to decide on' or 'to choose'.",
     "longExplanation": "The grammar point 'Noun に する' is used to express making a choice or decision, which can be translated as 'to decide on' or 'to choose' in English. It is often used when deciding between different options or making a decision in various situations, such as choosing a menu item, deciding on a plan, or selecting a gift.",
@@ -4616,7 +4616,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_8",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に なる",
     "title": "Noun に なる (Noun ni naru)",
     "shortExplanation": "To become; to change into; to turn into.",
     "longExplanation": "The 'Noun に なる' grammar point is used to show a change or a transformation from one state or form into another. In English, it can be translated as 'to become', 'to change into', or 'to turn into'. It is often used with nouns that indicate profession, status, or condition.",
@@ -4680,7 +4680,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_10",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の 間に",
     "title": "Noun の 間に (〜no aida ni)",
     "shortExplanation": "Expresses 'while' or 'during' a specific period or time.",
     "longExplanation": "The Noun の 間に grammar point is used to indicate a specific period or time during which an action takes place. It is often translated as 'while' or 'during' in English. This grammar point requires a noun to represent the time or period.",
@@ -4712,7 +4712,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_11",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ばかり",
     "title": "Noun ばかり (〜bakari)",
     "shortExplanation": "Expresses 'only', 'nothing but', 'always', or 'just'.",
     "longExplanation": "The ばかり grammar point is used to express that something is only, nothing but, just, or always. It can be attached to nouns, verbs, or adjectives, and has various meanings based on the context.",
@@ -4744,7 +4744,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_12",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を あげる",
     "title": "Noun を あげる (Noun wo ageru)",
     "shortExplanation": "To give something to someone; 'give', 'offer', 'present'.",
     "longExplanation": "The を あげる grammar point is used to express giving something to someone. It can be translated as 'give', 'offer', or 'present' in English. This construction is commonly used with nouns to indicate giving or offering a tangible item, action, or favor to someone else.",
@@ -4840,7 +4840,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_15",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を くれる",
     "title": "Noun を くれる (Noun wo kureru)",
     "shortExplanation": "Expresses that someone gives a thing to the speaker or someone close to the speaker.",
     "longExplanation": "The grammar point Noun を くれる is used to express when someone (other than the speaker) gives something to the speaker or someone close to the speaker. The giver is the subject, and the receiver is the speaker or someone close to the speaker. くれる indicates that the action of giving 'favors' the speaker or someone close to the speaker.",
@@ -4872,7 +4872,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_16",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を さしあげる",
     "title": "Noun を さしあげる (Noun wo sashiageru)",
     "shortExplanation": "A polite way of expressing to give something.",
     "longExplanation": "The grammar point Noun を さしあげる is used to say that you are giving something to someone in a polite way. When offering something to a person of higher status, this expression is used. It is used in conjunction with a noun and replaces the regular verb あげる (ageru) to give.",
@@ -4904,7 +4904,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_17",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun もらう",
     "title": "Noun もらう (Noun wo morau)",
     "shortExplanation": "To receive or get something from someone; 'to receive', 'to get'.",
     "longExplanation": "The もらう (morau) grammar point is used to express the action of receiving or getting something from someone. It usually emphasizes that the action was done for you or you were the beneficiary of the action. The formation requires a noun followed by the particle を (wo) before 'もらう'.",
@@ -4936,7 +4936,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Noun_18",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + 中",
     "title": "Noun + 中 (Noun + ちゅう)",
     "shortExplanation": "Express 'in the middle of', 'during', or 'in the process of'.",
     "longExplanation": "The 中 (ちゅう) grammar point is used to express that something is in the middle of, during, or in the process of happening. It is attached to a noun to convey this meaning (e.g., 勉強中, 仕事中, 会議中). It is also sometimes read as じゅう depending on the word (e.g., 授業中).",
@@ -4968,7 +4968,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_19",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb させられる",
     "title": "Verb させられる (Verb-saserareru)",
     "shortExplanation": "Express the passive causative form; 'to be made to', 'to be forced to'.",
     "longExplanation": "The Verb させられる grammar point is the passive causative form of the verb. It is used to describe a situation where someone or something causes or forces another person to do something. This construction of passive causative is useful to show that the action was not done voluntarily by the person.",
@@ -5000,7 +5000,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_20",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb させる",
     "title": "Verb させる (Verb-saseru)",
     "shortExplanation": "Expresses 'to make someone do something', 'to let someone do something', or 'to cause someone to do something'.",
     "longExplanation": "The ～させる verb form is used to describe causing or allowing someone to do something. It can be translated as 'to make someone do something', 'to let someone do something', or 'to cause someone to do something' in English. The formation of the ～させる form depends on the verb it is attached to.",
@@ -5032,7 +5032,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_21",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb た ことがある",
     "title": "Verb た ことがある (Verb ta koto ga aru)",
     "shortExplanation": "Expresses the experience of having done something in the past.",
     "longExplanation": "The ～たことがある grammar point is used to express the experience of having done an action in the past. It indicates that the speaker has had the experience of doing something at least once before. It is formed by adding ことがある to the た-form of the verb.",
@@ -5064,7 +5064,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_22",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb た ときに",
     "title": "Verb た ときに (Verb た ときに)",
     "shortExplanation": "Express an action or event that occurred at a specific time in the past; 'when', 'at the time'.",
     "longExplanation": "The たときに grammar point is used to express an action that happened at a specific time in the past, usually with a focus on a specific event or moment. It can be translated as 'when' or 'at the time' in English. This grammar point requires a verb in its た-form followed by ときに to indicate the time at which the action occurred.",
@@ -5096,7 +5096,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_23",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb た ところ",
     "title": "Verb た ところ (Verb ta tokoro)",
     "shortExplanation": "Expresses the situation right after an action has taken place.",
     "longExplanation": "The たところ grammar point is used to describe a situation that occurs right after an action has taken place. It is often translated as 'just now', 'right after', or 'when'. The formation is relatively simple as it only requires the verb in its た form (past tense) followed by ところ.",
@@ -5128,7 +5128,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_24",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たほうがいい",
     "title": "Verb たほうがいい (〜ta hou ga ii)",
     "shortExplanation": "Used to give advice or make a suggestion to someone - 'it's better if...'.",
     "longExplanation": "The たほうがいい grammar point is used to give advice or make a suggestion to someone. It can be translated as 'it's better if...', 'should', or 'it's a good idea to'. It is formed by conjugating the verb into the past tense (た-form) and adding ほうがいい.",
@@ -5160,7 +5160,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_25",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ために",
     "title": "Verb ために (tame ni)",
     "shortExplanation": "Used to describe the purpose or reason for an action; 'for the sake of', 'in order to', 'because of'.",
     "longExplanation": "The ために (tame ni) grammar point is used to express either the purpose of doing something (in which case it translates to 'for the sake of' or 'in order to') or the cause/reason for a situation (in which case it translates to 'because of'). Typically, we use the dictionary form of the verb (e.g., 合格する) for the 'in order to' meaning. For an adjective or noun, attach ために appropriately (い-Adjective + ために, な-Adjective + な + ために, Noun + の + ために).",
@@ -5192,7 +5192,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_26",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb つもり",
     "title": "Verb つもり (〜tsumori)",
     "shortExplanation": "Express the intention, plan, or determination to do something; 'I intend to', 'I plan to', 'I'm determined to'.",
     "longExplanation": "The ～つもり grammar point is used to express the intention, plan, or determination to do something. It can be translated as 'I intend to', 'I plan to', or 'I'm determined to' in English. It is used with verbs in the casual form.",
@@ -5224,7 +5224,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_27",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てあげる",
     "title": "Verb てあげる (Verb te ageru)",
     "shortExplanation": "Used to express doing something for someone; 'do something for someone'.",
     "longExplanation": "The てあげる grammar point is used to express that the speaker or someone other than the listener is doing something for someone else. It shows that the action is being done as a favor or out of kindness. This grammar point is used with verbs in their て-form, followed by あげる.",
@@ -5256,7 +5256,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_28",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て ある",
     "title": "Verb て ある (Verb-te aru)",
     "shortExplanation": "Indicates that an action has been done and its result is still in effect.",
     "longExplanation": "The ～てある grammar point is used to express that an action has been done and its result remains in effect. It indicates that the action was intentionally performed and its effect continues. The formation is done by conjugating the verb into its て-form and then adding ある.",
@@ -5288,7 +5288,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_29",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て いく",
     "title": "Verb て いく (Verb-te iku)",
     "shortExplanation": "Expresses an action that continues on into the future or a change that progresses over time.",
     "longExplanation": "The て いく grammar point is used to indicate that an action will continue or a change will progress into the future. It can be attached to the て-form of a verb and is often translated as 'to keep', 'to continue', or 'to go on' in English.",
@@ -5320,7 +5320,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_30",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ていただきたい",
     "title": "Verb ていただきたい (te itadakitai)",
     "shortExplanation": "Express a polite request or desire that someone does something for you.",
     "longExplanation": "The ていただきたい grammar point is used to express a polite request or a desire for someone to do something for you. It is formed by attaching いただきたい to the て-form of the verb. It is more polite than the て-form + ほしい construction.",
@@ -5352,7 +5352,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_31",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ていただく",
     "title": "Verb ていただく (〜te itadaku)",
     "shortExplanation": "Used to express receiving someone's favor or help; 'to kindly do'.",
     "longExplanation": "The ～ていただく grammar point is used to express that someone has kindly done a favor or provided help. It is a more polite and humble way of saying that you received someone's help. The formation is created by attaching the て-form of the verb + いただく.",
@@ -5384,7 +5384,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_32",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て いただけませんか",
     "title": "Verb て いただけませんか (Verb te itadakemasen ka)",
     "shortExplanation": "A polite request; 'Could you please...', 'Would you mind...'",
     "longExplanation": "The て いただけませんか grammar point is used to make a polite request to someone. It is a more polite form of て くれませんか, and can be translated as 'Could you please...' or 'Would you mind...' in English. To use it, change the verb to its て-form and add いただけませんか.",
@@ -5416,7 +5416,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_33",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て いる",
     "title": "Verb て いる (Verb-te iru)",
     "shortExplanation": "Expresses an ongoing action or a state resulting from a past action.",
     "longExplanation": "The ている form is used to express either an ongoing action or a state resulting from a past action. It is formed by conjugating the verb into its て-form and then adding いる. In English, this can be translated as verb-ing or 'have verb-ed'. Its usage depends on the type of verb: action verbs or state verbs.",
@@ -5448,7 +5448,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_34",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て いる ところ",
     "title": "Verb て いる ところ (Verb te iru tokoro)",
     "shortExplanation": "Describes an action that is currently happening; 'in the middle of', 'in the process of'.",
     "longExplanation": "The て いる ところ grammar point is used to express an action that is currently happening or taking place. It can be translated as 'in the middle of' or 'in the process of' in English. It is formed by using the て-form of a verb followed by いる and ところ.",
@@ -5480,7 +5480,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_35",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ている間に",
     "title": "Verb ている間に (te iru aida ni)",
     "shortExplanation": "Expresses 'while' or 'during the time' something is happening.",
     "longExplanation": "The ～ている間に grammar point is used to express that an action or event occurs during the time another action or event is happening. It is often translated to 'while' or 'during the time' in English. It is formed by combining the て-form of a verb with いる and adding 間に.",
@@ -5512,7 +5512,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_36",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ておく",
     "title": "Verb ておく (〜te oku)",
     "shortExplanation": "Perform an action in preparation for a future situation; 'to do something in advance'.",
     "longExplanation": "The ～ておく grammar point is used when you want to express performing an action in preparation for a future situation or to do something in advance. It is attached to the te-form of a verb and expresses the idea of doing something beforehand, as a preparatory action.",
@@ -5544,7 +5544,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_37",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て くださいませんか",
     "title": "Verb て くださいませんか (Verb-te kudasaimasen ka)",
     "shortExplanation": "Polite request for asking someone for a favor.",
     "longExplanation": "The て くださいませんか grammar point is a polite way of asking someone for a favor or requesting them to do something. It is more formal than the simple て form followed by ください, and it is commonly used in more formal settings or when speaking to someone who is not close.",
@@ -5576,7 +5576,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_38",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て くださる",
     "title": "Verb て くださる (Verb-te kudasaru)",
     "shortExplanation": "Expresses gratitude for receiving someone's favor; 'to kindly do'.",
     "longExplanation": "The て くださる grammar point is used to express gratitude for receiving a favor or action from someone else. It is an honorific way to say that someone kindly does something for the speaker or the listener. The verb is conjugated to its ～て form and followed by くださる.",
@@ -5608,7 +5608,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_39",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て くる",
     "title": "Verb て くる (Verb te kuru)",
     "shortExplanation": "An action that starts in the past and continues to the present or future; 'come to', 'begin to', 'become'.",
     "longExplanation": "The て くる grammar point is used to express an action that starts in the past and continues to the present or future. It can also show a change in state or condition. The formation involves attaching the て-form of the verb followed by くる.",
@@ -5640,7 +5640,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_40",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てくれませんか",
     "title": "Verb てくれませんか (〜te kuremasen ka)",
     "shortExplanation": "A polite way to request someone to do something for you; 'Could you please', 'Would you please', 'Won't you'.",
     "longExplanation": "The ～てくれませんか grammar point is used to ask someone politely to do something for you. It is formed by using the て-form of a verb followed by くれませんか. It translates to 'Could you please', 'Would you please', or 'Won't you' in English.",
@@ -5672,7 +5672,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_41",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て くれる",
     "title": "Verb て くれる (Verb-te kureru)",
     "shortExplanation": "Expresses that someone does something for the speaker (or another person in speaker's group); 'to do something for me/us'.",
     "longExplanation": "The て くれる grammar point is used to express when someone does something for, or gives something to the speaker (or someone in the speaker's group). The action is usually done willingly or as a favor by the person performing the action. It is usually translated into English as 'to do something for me' or 'to give something to me'.",
@@ -5704,7 +5704,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_42",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て + さしあげる",
     "title": "Verb て + さしあげる (Verb TE sashiageru)",
     "shortExplanation": "A polite way to express giving or doing something for someone.",
     "longExplanation": "The grammar point 'Verb て + さしあげる' is used to express the action of giving or doing something for someone in a polite manner. It is mainly used when the speaker is offering or doing something for someone of higher social status or showing respect towards the person. To form this expression, you need to conjugate the verb into its て-form and attach さしあげる.",
@@ -5736,7 +5736,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_43",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てしまう",
     "title": "Verb てしまう (〜te shimau)",
     "shortExplanation": "Expresses unintentional actions or actions with regrettable outcomes; 'to end up doing', 'to accidentally do'.",
     "longExplanation": "The ～てしまう grammar point is used to indicate unintentional actions or actions with regrettable outcomes. It can often be translated as 'to end up doing' or 'to accidentally do' in English. The formation requires adding しまう to the て-form of a verb.",
@@ -5768,7 +5768,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_44",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て ほしい",
     "title": "Verb て ほしい (Verb-te hoshii)",
     "shortExplanation": "Express a desire for someone else to do something; 'I want (someone) to'.",
     "longExplanation": "The て ほしい grammar point is used to express the speaker's desire for someone else to do an action. It is formed by combining the て-form of a verb with ほしい. The subject is usually followed by the particle に, but it can be dropped in casual speech.",
@@ -5800,7 +5800,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_45",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てみる",
     "title": "Verb てみる (〜te miru)",
     "shortExplanation": "Used to express 'try to' or 'attempt to do'.",
     "longExplanation": "The ～てみる grammar point is used with verbs to express 'trying' or 'attempting' to do something. It emphasizes the idea of giving something a go or trying it out, often to see what the results or outcome will be.",
@@ -5832,7 +5832,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_46",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てもらいたい",
     "title": "Verb てもらいたい (～te moraitai)",
     "shortExplanation": "Express a desire to receive a favor or service from someone else.",
     "longExplanation": "The ～てもらいたい grammar point is used to express one's desire to receive a favor, service, or action from someone else. It is formed by attaching もらいたい to the て-form of verbs. This structure emphasizes the help or favor the speaker wants from someone else.",
@@ -5864,7 +5864,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_47",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb て もらう",
     "title": "Verb て もらう (Verb-te morau)",
     "shortExplanation": "Express receiving a favor or action from someone.",
     "longExplanation": "The Verb て もらう grammar point is used to express that the speaker or a third person receives a favor or action from someone else. It describes an action performed by someone for the benefit of the speaker or a third person, implying gratitude or request from the beneficiary.",
@@ -5896,7 +5896,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_48",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てもらえませんか",
     "title": "Verb てもらえませんか (～te moraemasen ka)",
     "shortExplanation": "A polite way to ask for a favor or request someone to do something.",
     "longExplanation": "The ～てもらえませんか grammar point is a polite and indirect way of asking someone to do something for you or asking for a favor. It is formed by conjugating the verb into the て-form and adding もらえませんか. This form is used in conversations to show politeness and humility.",
@@ -5928,7 +5928,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_49",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ない ことがある",
     "title": "Verb ない ことがある (Verb-nai koto ga aru)",
     "shortExplanation": "Expresses that something doesn't always happen or there are occasions when it doesn't happen.",
     "longExplanation": "The ないことがある grammar point is used to indicate that there are instances or times when something doesn't happen or isn't done. It is formed by combining the negative form of a verb (ない) with ことがある.",
@@ -5960,7 +5960,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_50",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ない + ことにする",
     "title": "Verb ない + ことにする (Verb nai koto ni suru)",
     "shortExplanation": "To decide not to do something.",
     "longExplanation": "The grammar point Verb ない + ことにする is used to express the decision not to do something. This structure shows that the speaker has made a conscious choice to not take the action expressed in the verb.",
@@ -5992,7 +5992,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_51",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ない ことになる",
     "title": "Verb ない ことになる (Verb nai koto ni naru)",
     "shortExplanation": "Expresses a result; 'end up not', 'it will become that', 'it would mean that'.",
     "longExplanation": "The Verb ない ことになる grammar point is used to express a result or consequence. It translates to 'end up not', 'it will become that', or 'it would mean that' in English. It is formed by using the negative form (ない) of a verb followed by ことになる.",
@@ -6024,7 +6024,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_52",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないほうがいい",
     "title": "Verb ないほうがいい (Verb nai hou ga ii)",
     "shortExplanation": "Expresses the idea that it is better not to do something.",
     "longExplanation": "The ないほうがいい grammar point is used to suggest that it's better not to do a certain action. It is formed by taking the negative form of the verb and adding ほうがいい.",
@@ -6056,7 +6056,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_53",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ながら",
     "title": "Verb ながら (〜nagara)",
     "shortExplanation": "Expresses 'while' or 'as' in the sense of doing two things simultaneously.",
     "longExplanation": "The ～ながら grammar point is used to indicate that two actions are happening simultaneously or that one action is happening while another is taking place. This can be translated to 'while' or 'as' in English. It is primarily used with verbs.",
@@ -6088,7 +6088,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_54",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb なさい",
     "title": "Verb なさい (〜nasai)",
     "shortExplanation": "A command form used to give orders or instructions; 'Please do', 'Do this'.",
     "longExplanation": "The なさい grammar point is used to give orders or instructions, often used by teachers, parents, or other authority figures when addressing someone younger or of lower status. It is formed by attaching なさい to the stem of a verb. This form sounds polite, but can be considered strong and direct.",
@@ -6120,7 +6120,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_55",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb にくい",
     "title": "Verb にくい (〜nikui)",
     "shortExplanation": "Express difficulty or complexity; 'hard to', 'difficult to', 'not easily'.",
     "longExplanation": "The ～にくい grammar point is used to express that an action is difficult or relatively hard to do. It is used by attaching にくい to the stem of a verb. It can be translated as 'hard to', 'difficult to', or 'not easily' in English.",
@@ -6152,7 +6152,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_56",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb やすい",
     "title": "Verb やすい (〜yasui)",
     "shortExplanation": "Indicates that something is easy to do; 'easy to', 'easy for'.",
     "longExplanation": "The やすい grammar point is used to express that something is easy to do or easy for someone. It is attached to the verb stem and can be translated as 'easy to' or 'easy for' in English. This formation is used with verbs only.",
@@ -6184,7 +6184,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_57",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようと思う",
     "title": "Verb ようと思う (Verb-you to omou)",
     "shortExplanation": "Express intention or plan to do something; 'I think I will', 'I plan to', 'I intend to'.",
     "longExplanation": "The ようと思う grammar point is used to express the intention or plan to do something in the future. It can be translated as 'I think I will', 'I plan to', or 'I intend to' in English. The formation involves using the volitional form of the verb followed by と思う.",
@@ -6216,7 +6216,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_58",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ように",
     "title": "Verb ように (〜you ni)",
     "shortExplanation": "Used to express 'like', 'as if', 'in order to', or 'so that'.",
     "longExplanation": "The ～ように grammar point is used to express different meanings depending on the context: 'like', 'as if', 'in order to', or 'so that'. Formation patterns can include: Noun + のように, Verb dictionary/negative form + ように, い-adjective + ように, etc.",
@@ -6248,7 +6248,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_59",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようにする",
     "title": "Verb ようにする (Verb ~you ni suru)",
     "shortExplanation": "Make an effort to; try to; see to it that; ensure that.",
     "longExplanation": "The ようにする grammar point is used to express that someone is making an effort, trying, or seeing to it that something happens. It can be translated as 'make sure to', 'try to', or 'ensure that' in English. The formation is simple, involving a verb in the dictionary form followed by ようにする.",
@@ -6280,7 +6280,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_60",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようになる",
     "title": "Verb ようになる (〜you ni naru)",
     "shortExplanation": "Express a change in ability, situation or state; 'become able to', 'come to', 'begin to'.",
     "longExplanation": "The ようになる grammar implies a change or development involving new abilities, situations or states. It can be translated into English as 'become able to', 'come to' or 'begin to'. This grammar is often used when talking about a skill that has been acquired or a change in habit or situation over time.",
@@ -6312,7 +6312,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_61",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ように言う",
     "title": "Verb ように言う (Verb-you ni iu)",
     "shortExplanation": "Tell someone to do something; 'tell to do', 'instruct to do'.",
     "longExplanation": "The grammar point Verb ように言う is used when someone tells or instructs another person to do something. It can be translated as 'tell to do' or 'instruct to do' in English. The formation is created by adding ように言う to the casual form of a verb.",
@@ -6344,7 +6344,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_62",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb られる",
     "title": "Verb られる (〜rareru)",
     "shortExplanation": "Expresses passive voice or potential form for verbs.",
     "longExplanation": "The られる grammar point can be used to express passive voice or potential form for verbs. Passive voice indicates that the action is being done to the subject, while potential form expresses the ability or possibility to do an action. The formation of られる depends on the type of verb (う, る, or irregular verbs).",
@@ -6376,7 +6376,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_63",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る ことがある",
     "title": "Verb る ことがある (〜ru koto ga aru)",
     "shortExplanation": "Used to express that something happens sometimes or has happened before.",
     "longExplanation": "The grammar point る ことがある is used to express that something occurs sometimes or has occurred in the past. It indicates that the action is not a regular or constant event, but rather something that takes place occasionally or has happened at least once.",
@@ -6408,7 +6408,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_64",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ることができる",
     "title": "Verb ることができる (〜ru koto ga dekiru)",
     "shortExplanation": "Express ability or possibility of doing an action; 'can', 'be able to', 'is possible'.",
     "longExplanation": "The ～ることができる grammar point is used to express the ability or possibility of doing an action in Japanese. It can be translated as 'can', 'be able to', or 'is possible' in English. The formation is made by adding the phrase 'ことができる' to the verb in its conjugated る-form.",
@@ -6440,7 +6440,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_65",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ることにする",
     "title": "Verb ることにする (〜ru koto ni suru)",
     "shortExplanation": "Decide to do something, make a decision.",
     "longExplanation": "The ～ることにする grammar point is used to express that someone has made a decision to do something or has decided on a specific course of action. It is formed by attaching ことにする to the verb in its る form.",
@@ -6472,7 +6472,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_66",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る ことになる",
     "title": "Verb る ことになる (〜ru koto ni naru)",
     "shortExplanation": "Indicates that something has been decided or arranged; 'it has been decided that', 'it turns out that'.",
     "longExplanation": "The る ことになる grammar point is used to express that something has been decided or arranged. It often indicates a decision made by someone else or due to circumstances. It can be translated as 'it has been decided that' or 'it turns out that' in English. The formation requires a verb in る (dictionary) form.",
@@ -6504,7 +6504,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_67",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb るときに",
     "title": "Verb るときに (〜ru toki ni)",
     "shortExplanation": "Describes the time when a certain action takes place; 'when', 'at the time'.",
     "longExplanation": "The ～るときに grammar point is used to indicate the time when a certain action or event happens. It can be translated as 'when' or 'at the time' in English. The formation involves attaching ときに to the verb in its dictionary (る) form.",
@@ -6536,7 +6536,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_68",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb る ところ",
     "title": "Verb る ところ (Verb-ru tokoro)",
     "shortExplanation": "Expresses the state or moment when an action is about to happen or is happening.",
     "longExplanation": "The grammar point 'Verb る ところ' is used to express that one is just about to do something, or is in the process of doing it. It can be translated as 'just about to' or 'in the middle of' in English, depending on context.",
@@ -6568,7 +6568,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_69",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb 出す",
     "title": "Verb 出す (~dasu)",
     "shortExplanation": "Express the action of taking something out, starting an action, or emphasizing a verb.",
     "longExplanation": "The verb 出す (~dasu) is used to express the action of taking something out, starting an action, or emphasizing the verb it is attached to. To form this grammar point, simply attach 出す (~dasu) to the stem of the verb.",
@@ -6600,7 +6600,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_70",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb 方",
     "title": "Verb 方 (〜hou)",
     "shortExplanation": "Indicates the way or method of doing something; often read as '～かた' ('how to', 'the way of').",
     "longExplanation": "The ～方 grammar point is used to express the way or method of doing something, similar to 'how to' or 'the way of' in English. It can be attached to the stem of a verb to form a noun that indicates the method of doing the action. In practice, ～方 is usually read as '～かた' (e.g., 作り方＝つくりかた).",
@@ -6632,7 +6632,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_71",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb 終わる",
     "title": "Verb 終わる (〜owaru)",
     "shortExplanation": "Verbal action is completed; 'to finish', 'to end'.",
     "longExplanation": "The verb 終わる (owaru) is used to express that an action has been completed or something has come to an end. Despite ending in る, 終わる is a godan (u-verb), so it does not follow the typical ichidan (る-verb) conjugation. It is translated as 'to finish', 'to end' or 'to be over' in English.",
@@ -6664,7 +6664,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_Verb_72",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb + 続ける",
     "title": "Verb + 続ける (つづける, tsuzukeru)",
     "shortExplanation": "To continue doing or to keep doing an action.",
     "longExplanation": "The grammar point 続ける (tsuzukeru) is attached to the masu-stem form of verbs, and it indicates the ongoing continuity of an action. It can be translated as 'to continue doing' or 'to keep doing' in English.",
@@ -7048,7 +7048,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_そんな_84",
     "language": "ja",
-    "pattern": "そんな",
+    "pattern": "そんな (sonna) + Noun",
     "title": "そんな (sonna) + Noun",
     "shortExplanation": "Expresses 'that kind/type of'; referring to something near the listener or previously mentioned.",
     "longExplanation": "The word 'そんな' is used before a noun to indicate 'that kind of' or 'that type of', typically referring to something near the listener or previously mentioned in the conversation. It specifies the noun based on context or shared understanding between the speaker and the listener.",
@@ -7134,7 +7134,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_たら_87",
     "language": "ja",
-    "pattern": "～たら",
+    "pattern": "～たら いかがですか",
     "title": "～たら いかがですか (〜tara ikaga desu ka)",
     "shortExplanation": "Making polite suggestions; 'how about if', 'what if', 'it would be good if'.",
     "longExplanation": "The ～たら いかがですか grammar point is used to make polite suggestions, ask for opinions, or imply that something would be good or desirable if the condition is met. The formation differs depending on whether it is used with a verb, い-adjective, な-adjective, or noun.",
@@ -7166,7 +7166,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_たら_88",
     "language": "ja",
-    "pattern": "～たら",
+    "pattern": "～たら どうですか",
     "title": "～たら どうですか (〜tara doudesuka)",
     "shortExplanation": "Express a suggestion or advice; 'what if', 'how about', 'why don't you'.",
     "longExplanation": "The ～たら どうですか grammar point is used to make a suggestion or give advice to someone. It can be translated as 'what if', 'how about', or 'why don't you' in English. This structure is used with the た-form of verbs to make a gentle, polite suggestion.",
@@ -7486,7 +7486,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_という_98",
     "language": "ja",
-    "pattern": "～という",
+    "pattern": "～という (〜to iu) Noun",
     "title": "～という (〜to iu) Noun",
     "shortExplanation": "Used to define or explain a noun more specifically.",
     "longExplanation": "The ～という grammar point is used to define or explain a noun more specifically. It is often translated as 'called', 'named', or 'that is to say' in English. It can be used with nouns, な-adjectives, and adjectival verbs.",
@@ -7518,7 +7518,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_どういう_99",
     "language": "ja",
-    "pattern": "どういう",
+    "pattern": "どういう Noun",
     "title": "どういう Noun (dou iu Noun)",
     "shortExplanation": "Asking for clarification or more information about a noun; 'what kind of', 'what sort of'.",
     "longExplanation": "The どういう Noun grammar point is used to ask for more information or clarification about a specific noun. It can be translated as 'what kind of' or 'what sort of' in English. The formation is simply using どういう followed by the noun in question.",
@@ -7774,7 +7774,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_なければ_107",
     "language": "ja",
-    "pattern": "～なければ",
+    "pattern": "～なければ ならない",
     "title": "～なければ ならない (〜nakereba naranai)",
     "shortExplanation": "Express obligation or necessity; 'must', 'have to', 'need to'.",
     "longExplanation": "The ～なければ ならない grammar point is used to express obligation or necessity. In English, it can be translated as 'must', 'have to', or 'need to'. The formation differs depending on whether it is used with a verb. It cannot be used with い-adjectives, な-adjectives or nouns.",
@@ -8190,7 +8190,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_文Aそのうえ_120",
     "language": "ja",
-    "pattern": "文A。そのうえ",
+    "pattern": "文A。そのうえ 文B。",
     "title": "文A。そのうえ 文B。",
     "shortExplanation": "Shows additional information; 'furthermore', 'besides', 'in addition'.",
     "longExplanation": "This grammar point is used to connect two sentences, where the first sentence 文A provides some information, and the second sentence 文B adds additional related information. It can be translated as 'furthermore', 'besides', or 'in addition' in English.",
@@ -8222,7 +8222,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_文Aそれで_121",
     "language": "ja",
-    "pattern": "文A。それで",
+    "pattern": "文A。それで 文B",
     "title": "文A。それで 文B (Bun A. Sorede Bun B)",
     "shortExplanation": "Used to connect two sentences; 'So', 'That's why', 'Therefore'.",
     "longExplanation": "The grammar point 文A。それで 文B is used to connect two sentences and show that the second sentence (文B) is a result or consequence of the first sentence (文A). It can be translated as 'so', 'that's why', or 'therefore' in English.",
@@ -8254,7 +8254,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_文Aそれに_122",
     "language": "ja",
-    "pattern": "文A。それに",
+    "pattern": "文A。それに 文B",
     "title": "文A。それに 文B (Bun A. Soreni Bun B)",
     "shortExplanation": "Express 'in addition to; besides,' used to include additional information.",
     "longExplanation": "This grammar point 文A。それに 文B is used to express an additional statement on what was mentioned earlier. It can be translated as 'in addition to,' 'besides,' or 'on top of that,' in English. It connects two sentences by highlighting supplementary information, opinions, or reasons.",
@@ -8286,7 +8286,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n4_文Aだから_123",
     "language": "ja",
-    "pattern": "文A。だから",
+    "pattern": "文A。だから 文B",
     "title": "文A。だから 文B (Bun A. Dakara Bun B)",
     "shortExplanation": "Express reason or cause; 'because', 'so', 'therefore'.",
     "longExplanation": "The 文A。だから 文B grammar point is used to indicate that the reason or cause of an action or event expressed in the second sentence (文B) is a result or consequence of the situation described in the first sentence (文A). It can be translated as 'because', 'so', or 'therefore' in English.",
@@ -8318,7 +8318,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n3_A_0",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A その上 B",
     "title": "A その上 B (A sono ue B)",
     "shortExplanation": "Used to express 'in addition to', 'besides', or 'furthermore' when adding information or making a suggestion.",
     "longExplanation": "The grammar point A その上 B is used to connect two statements, where B is an additional piece of information, a suggestion or reason that is related to statement A. The expression can be translated as 'in addition to', 'besides', or 'furthermore'.",
@@ -11102,7 +11102,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n3_ばかりか_87",
     "language": "ja",
-    "pattern": "～ばかりか",
+    "pattern": "～ばかりか (〜bakarika) ～も",
     "title": "～ばかりか (〜bakarika) ～も (mo)",
     "shortExplanation": "Not only... but also; more than just; not just",
     "longExplanation": "The grammar point ～ばかりか ～も is used to emphasize that something is not limited to only one thing, but also includes another thing. It can be translated as 'not only... but also', 'more than just', or 'not just' in English. This expression is typically used with verbs, adjectives, and nouns.",
@@ -12542,7 +12542,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_A_0",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A あるいは B",
     "title": "A あるいは B (A aruiwa B)",
     "shortExplanation": "Indicates alternatives; 'A or B', 'either A or B'.",
     "longExplanation": "The あるいは grammar point is used to show alternatives or options, similar to 'A or B' or 'either A or B' in English. It highlights the possibility of more than one option in a situation. It can be used with verbs, adjectives, and nouns.",
@@ -12574,7 +12574,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aおまけに_1",
     "language": "ja",
-    "pattern": "A。おまけに",
+    "pattern": "A。おまけに B。",
     "title": "A。おまけに B。(~omake ni)",
     "shortExplanation": "Expresses that in addition to A, there is also B; 'moreover', 'besides', 'not only', 'but also'.",
     "longExplanation": "The A。おまけに B。grammar point is used to express that in addition to the first statement A, there is also the second statement B which often emphasizes the negative aspect or difficulty of the situation. It can be translated as 'moreover', 'besides', 'not only', or 'but also' in English. The formation is used with two sentences, placing おまけに between those two sentences.",
@@ -12606,7 +12606,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aさて_2",
     "language": "ja",
-    "pattern": "A。さて",
+    "pattern": "A。さて B。",
     "title": "A。さて B。(A. Sate B.)",
     "shortExplanation": "Indicates a sudden change or shift in the topic or situation; 'now then', 'well', 'so'.",
     "longExplanation": "The さて grammar point is used to indicate a sudden change or shift in the topic or situation. It often expresses a sense of moving on to the next topic or action, acting as a connector between sentences. It can be loosely translated as 'now then', 'well', or 'so' in English.",
@@ -12638,7 +12638,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aしかも_3",
     "language": "ja",
-    "pattern": "A。しかも",
+    "pattern": "A。しかも B。",
     "title": "A。しかも B。(A. Shikamo B.)",
     "shortExplanation": "Expressing additional information; 'moreover', 'besides', 'furthermore'.",
     "longExplanation": "The しかも grammar point is used to express additional information, supplementing or emphasizing what was mentioned before. It can be translated as 'moreover', 'besides', or 'furthermore' in English. Both A and B are independent statements, and しかも is used to connect them.",
@@ -12670,7 +12670,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aしたがって_4",
     "language": "ja",
-    "pattern": "A。したがって",
+    "pattern": "A。したがって B。",
     "title": "A。したがって B。(A. Shitagatte B.)",
     "shortExplanation": "Express a cause-and-effect relationship; 'therefore', 'consequently', 'so'.",
     "longExplanation": "The したがって grammar point is used to express a cause-and-effect relationship between two sentences, where 'A' is the cause and 'B' is the effect, result or conclusion. It can be translated as 'therefore', 'consequently', or 'so' in English.",
@@ -12702,7 +12702,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_A_5",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A すなわち B。",
     "title": "A すなわち B。 (A sunawachi B)",
     "shortExplanation": "Express that A is equivalent to B; 'in other words', 'namely', 'that is to say'.",
     "longExplanation": "The grammar point A すなわち B is used to express that two phrases are equivalent or that the second phrase is further explanation, clarification or the true meaning of the first phrase. This can be translated as 'in other words', 'namely', or 'that is to say' in English.",
@@ -12734,7 +12734,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aすると_6",
     "language": "ja",
-    "pattern": "A。すると",
+    "pattern": "A。すると B。",
     "title": "A。すると B。(~suruto)",
     "shortExplanation": "Indicates that when action A is done, action or event B follows; 'then', 'when', 'if'.",
     "longExplanation": "The A。すると B。grammar point is used to express that when action A is done or takes place, action or event B follows. It can be translated as 'then', 'when', or 'if' in English. It is used to show a natural consequence or result of action A.",
@@ -12766,7 +12766,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそういえば_7",
     "language": "ja",
-    "pattern": "A。そういえば",
+    "pattern": "A。そういえば B。",
     "title": "A。そういえば B。(~souieba)",
     "shortExplanation": "Recalling something related to A; 'speaking of which', 'by the way', 'now that you mention it'.",
     "longExplanation": "The A。そういえば B。grammar point is used when something related to A is recalled or brought up. It can be translated as 'speaking of which', 'by the way', or 'now that you mention it' in English. It is commonly used to connect two related topics or ideas in a conversation and indicates a change of focus. The formation consists of two clauses: the first being A and the second being B, with 'そういえば' in between as a connector.",
@@ -12798,7 +12798,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそこで_8",
     "language": "ja",
-    "pattern": "A。そこで",
+    "pattern": "A。そこで B。",
     "title": "A。そこで B。(~sokode)",
     "shortExplanation": "Expresses 'therefore' or 'because of that'.",
     "longExplanation": "The A。そこで B。grammar point is used to describe the reason for an action or situation in the A part and the result or decision made in the B part. It can be translated as 'therefore' or 'because of that' in English.",
@@ -12862,7 +12862,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそれで_10",
     "language": "ja",
-    "pattern": "A。それで",
+    "pattern": "A。それで B。",
     "title": "A。それで B。 (~sore de)",
     "shortExplanation": "Express a sequence of events or cause-and-effect; 'and then', 'so', 'because of that'.",
     "longExplanation": "The A。それで B。grammar point is used to connect two sentences or events, expressing a sequence of events or explaining the reason for the second event based on the first event. Essentially, it means 'and then', 'so', or 'because of that' in English.",
@@ -12894,7 +12894,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそれでも_11",
     "language": "ja",
-    "pattern": "A。それでも",
+    "pattern": "A。それでも B。",
     "title": "A。それでも B。(~sore demo)",
     "shortExplanation": "Expresses 'even so', 'nevertheless', 'still', or 'but'; used to contrast two statements.",
     "longExplanation": "The A。それでも B。grammar point is used to show a contrast between two statements. The first statement (A) presents a situation, and the second statement (B) presents an action or thought that might be unexpected or contrary to the initial situation. It can be translated as 'even so', 'nevertheless', 'still', or 'but' in English.",
@@ -12926,7 +12926,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそれなのに_12",
     "language": "ja",
-    "pattern": "A。それなのに",
+    "pattern": "A。それなのに B。",
     "title": "A。それなのに B。(~sorenanoni)",
     "shortExplanation": "Express contrast or a contradiction between two situations or facts; 'even though', 'despite', 'but still'.",
     "longExplanation": "The A。それなのにB。grammar point is used to express contrast, contradiction or unexpectedness between two situations or facts. It can be translated as 'even though', 'despite', or 'but still' in English. The formation is simple, with A and B representing the two contrasting or contradicting statements.",
@@ -12958,7 +12958,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aそれなら_13",
     "language": "ja",
-    "pattern": "A。それなら",
+    "pattern": "A。それなら B。",
     "title": "A。それなら B。(A. Sore nara B.)",
     "shortExplanation": "Express 'if that's the case, then'; used to show a logical consequence or decision based on a given situation.",
     "longExplanation": "The A。それなら B。grammar point is used to express a logical consequence or decision based on the given situation in the first part of the sentence (A). The phrase それなら can be translated as 'if that's the case', 'in that case', or 'then' in English.",
@@ -12990,7 +12990,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_A_14",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A それはそうと B。",
     "title": "A それはそうと B。 (A Sore wa sou to B)",
     "shortExplanation": "Changing the topic; 'by the way', 'speaking of which'.",
     "longExplanation": "The grammar point A それはそうと B is used to change the topic or bring up a new subject in a conversation. It can be translated as 'by the way' or 'speaking of which' in English. It's used to connect two unrelated sentences or ideas, with A being the original topic and B being the new topic brought up.",
@@ -13022,7 +13022,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aだが_15",
     "language": "ja",
-    "pattern": "A。だが",
+    "pattern": "A。だが B。",
     "title": "A。だが B。(~daga)",
     "shortExplanation": "Expresses contrasting ideas or statements; 'but', 'however'.",
     "longExplanation": "The A。だが B。grammar point is used to express contrasting ideas or statements. It connects two sentences or phrases with a contrasting meaning. It can be translated as 'but' or 'however' in English.",
@@ -13118,7 +13118,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aだって_18",
     "language": "ja",
-    "pattern": "A。だって",
+    "pattern": "A。だって B。",
     "title": "A。だって B。(Datte~)",
     "shortExplanation": "Used to give a reason, express cause or bring up a topic; 'because', 'since', 'it's just that'.",
     "longExplanation": "The A。だって B。grammar point is used to give a reason, express cause, or introduce a topic in a casual manner. It can be translated as 'because', 'since', or 'it's just that'. A is the reason and B is the statement that follows due to the reason. It can be used with verbs, い-adjectives, な-adjectives, and nouns.",
@@ -13150,7 +13150,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aちなみに_19",
     "language": "ja",
-    "pattern": "A。ちなみに",
+    "pattern": "A。ちなみに B。",
     "title": "A。ちなみに B。(A. Chinamini B.)",
     "shortExplanation": "Used to give additional information about the topic; 'by the way', 'incidentally'.",
     "longExplanation": "The ちなみに grammar point is used to provide additional information or a side note about a topic that has been previously mentioned. It can be translated as 'by the way' or 'incidentally' in English. This grammar point is typically used to give further context, background information, or a slight change in topic.",
@@ -13182,7 +13182,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aということは_20",
     "language": "ja",
-    "pattern": "A。ということは",
+    "pattern": "A。ということは B。",
     "title": "A。ということは B。 (A. To iu koto wa B.)",
     "shortExplanation": "Expresses the meaning 'if A, that means B' or 'A implies B'.",
     "longExplanation": "The A。ということは B。grammar point is used to express the logical conclusion that if A is true, then B must also be true. It can be translated as 'if A, that means B' or 'A implies B' in English. This pattern is used when the speaker wants to infer or deduce B based on the information provided by A.",
@@ -13214,7 +13214,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aというのは_21",
     "language": "ja",
-    "pattern": "A。というのは",
+    "pattern": "A。というのは B。",
     "title": "A。というのは B。(Toiu no wa~)",
     "shortExplanation": "Used to give an explanation or provide additional information for A; 'that is to say', 'in other words'.",
     "longExplanation": "The grammar point A。というのは B。 is used to provide an explanation, definition, or further information about statement A. It can be translated as 'that is to say', 'in other words', or 'namely' in English.",
@@ -13278,7 +13278,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Aもっとも_23",
     "language": "ja",
-    "pattern": "A。もっとも",
+    "pattern": "A。もっとも B。",
     "title": "A。もっとも B。(Motto mo ~)",
     "shortExplanation": "Express contrasting opinions or facts; 'although', 'but', 'however'.",
     "longExplanation": "The A。もっとも B。 grammar point is used to express contrasting opinions or facts. It can be translated as 'although', 'but', or 'however' in English. This structure connects two clauses and highlights the contrast between them.",
@@ -13310,7 +13310,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_A要するに_24",
     "language": "ja",
-    "pattern": "A。要するに",
+    "pattern": "A。要するに B。",
     "title": "A。要するに B。(A. Yousuru ni B.)",
     "shortExplanation": "Expressing 'in short', 'in a nutshell', or 'to sum up' when restating or summarizing A as B.",
     "longExplanation": "The A。要するに B。grammar point is used to restate or summarize the information provided in A more concisely as B. It can be translated as 'in short', 'in a nutshell', or 'to sum up' in English. The formation consists of two sentences or statements, A and B, with 要するに (yousuru ni) in between to indicate the summary or restatement of A as B.",
@@ -13342,7 +13342,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_25",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun につき",
     "title": "Noun につき (〜ni tsuki)",
     "shortExplanation": "Indicates the reason, cause, or condition for something; 'due to', 'regarding', 'per'.",
     "longExplanation": "The につき grammar point is used to express the reason, cause, or condition for an event or situation. In English, it can be translated as 'due to', 'regarding', 'per', or 'for each'. It can be used with nouns.",
@@ -13374,7 +13374,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_26",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にて",
     "title": "Noun にて (Noun nite)",
     "shortExplanation": "Expresses location or means; 'at', 'in', 'by', 'with'.",
     "longExplanation": "The にて grammar point is used to indicate the location, means, or method of an action. It can be translated as 'at', 'in', 'by', or 'with' in English. It functions similarly to the particle で, but にて is more formal and often used in written language, formal speaking, and announcements.",
@@ -13406,7 +13406,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_27",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の ことだから",
     "title": "Noun の ことだから (Noun no koto dakara)",
     "shortExplanation": "Used to provide a reason or explanation based on one's knowledge about the noun; 'since', 'because', 'knowing'.",
     "longExplanation": "The の ことだから (no koto dakara) grammar point is used when giving a reason or explanation based on one’s knowledge or understanding of a particular person or thing. It often implies 'given that this is the kind of person/thing it is'.",
@@ -13438,7 +13438,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_28",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を はじめ",
     "title": "Noun を はじめ (Noun wo hajime)",
     "shortExplanation": "Meaning 'starting with', 'including', 'not only... but also'.",
     "longExplanation": "The grammar point Nounをはじめ is used to show that there are other things or people being included apart from the mentioned noun. It can be used to provide an example, indicate a representative or list items. This can be translated as 'starting with', 'including', or 'not only... but also...' in English.",
@@ -13470,7 +13470,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_29",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を はじめとして",
     "title": "Noun を はじめとして (Noun wo hajime to shite)",
     "shortExplanation": "Expresses 'starting with', 'beginning with', or 'including'.",
     "longExplanation": "The grammar point Noun を はじめとして is used to emphasize a particular item or example along with others. It translates to 'starting with', 'beginning with', or 'including' in English. It is used to present a specific case and imply there are more related items.",
@@ -13502,7 +13502,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_30",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を はじめとする Noun",
     "title": "Noun を はじめとする Noun (Noun o hajime to suru Noun)",
     "shortExplanation": "Indicates a representative example of a group; 'starting with', 'including', 'such as'.",
     "longExplanation": "The grammar pattern 'Noun を はじめとする Noun' is used to indicate a representative example of a group and suggests that there are other things besides the mentioned example. It can be translated as 'starting with', 'including', or 'such as' in English.",
@@ -13534,7 +13534,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_31",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を めぐって",
     "title": "Noun を めぐって (Noun wo megutte)",
     "shortExplanation": "Concerning; with regard to; about",
     "longExplanation": "The grammar point Noun を めぐって is used to express that something is concerning, with regard to or about a certain noun. It covers a topic or an issue that is central to a discussion or a situation.",
@@ -13566,7 +13566,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_32",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を めぐる Noun",
     "title": "Noun を めぐる Noun (Noun o meguru Noun)",
     "shortExplanation": "Indicate a situation or event revolving around a particular noun; 'concerning', 'regarding', 'pertaining to'.",
     "longExplanation": "The NounをめぐるNoun grammar point is used to express that a situation or event is centered around a particular noun. It can be translated as 'concerning', 'regarding', or 'pertaining to' in English. The formation consists of the particle 'を' placed between two nouns, and the verb 'めぐる' (to revolve around) following the first noun.",
@@ -13598,7 +13598,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_33",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を もとに",
     "title": "Noun を もとに (Noun o moto ni)",
     "shortExplanation": "Based on; drawing from; using as a reference.",
     "longExplanation": "The grammar point Nounをもとに is used to convey that something is based on, drawn from, or using the noun as a reference. It is commonly used when one thing is being used as a foundation, source of information or inspiration for something else.",
@@ -13630,7 +13630,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Noun_34",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を もとにして",
     "title": "Noun を もとにして (Noun wo moto ni shite)",
     "shortExplanation": "Based on; using; utilizing.",
     "longExplanation": "The 'Noun をもとにして' grammar point is used to express that something is done based on, using, or utilizing the noun. It indicates that the noun is the foundation, source or basis for the action or statement.",
@@ -13662,7 +13662,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Verb_35",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ことなく",
     "title": "Verb ことなく (~kotonaku)",
     "shortExplanation": "Means 'without doing', 'not doing', or 'without happening'.",
     "longExplanation": "The grammar point ことなく is added to the stem of a verb to express that something doesn't happen or isn't done. It can be translated as 'without doing', 'not doing', or 'without happening'. The formation depends on whether it is used with a verb.",
@@ -13694,7 +13694,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n2_Verb_36",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないことには Verb ない",
     "title": "Verb ないことには Verb ない (~nai koto ni wa ~ nai)",
     "shortExplanation": "Express that something cannot be done without meeting a certain condition.",
     "longExplanation": "The ないことには grammar point is used to indicate that something cannot be done or achieved unless a certain condition is met. This pattern is formed by attaching ないことには to the negative form of a verb, followed by a negative outcome statement. It often appears as V-ない + ことには + V-ない or a negative expression.",
@@ -18654,7 +18654,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_0",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A うが B うが",
     "title": "A うが B うが (A uga B uga)",
     "shortExplanation": "Expresses the idea of 'no matter how... or', 'even if... or'.",
     "longExplanation": "The ～うが ～うが grammar pattern is used to express that regardless of the conditions in A and B, the result remains the same. Often you’ll see volitional forms or i-adjective '-かろうが' forms. It can be translated as 'no matter how... or...', 'even if... or...'.",
@@ -18686,7 +18686,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_1",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A うと B うと",
     "title": "A うと B うと (A uto B uto)",
     "shortExplanation": "Shows that the speaker is indifferent to both conditions; 'whether A or B'.",
     "longExplanation": "The うと うと pattern indicates that A and B are both possibilities, yet the speaker's stance or the outcome doesn’t change. It's often translated as 'whether A or B'. For i-adjectives, the '-かろうと' form is used. For nouns or な-adjectives, you’ll see 'Noun/な-adjective + であろうと'.",
@@ -18718,7 +18718,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_2",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A かたわら B",
     "title": "A かたわら B (A katawara B)",
     "shortExplanation": "Expresses 'while also', 'at the same time as'.",
     "longExplanation": "The ～かたわら grammar point is used when someone is doing B while also doing A. It often implies that both tasks require considerable commitment or skill. It can be translated as 'while also' or 'at the same time as'.",
@@ -18750,7 +18750,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_3",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A かれ B かれ",
     "title": "A かれ B かれ (A kare B kare)",
     "shortExplanation": "Expresses 'whether A or B'; both situations are included.",
     "longExplanation": "The grammar point ～AかれBかれ is a somewhat literary/old-fashioned pattern often seen with i-adjectives (e.g., 早かれ遅かれ). It can mean 'whether A or B'. Here it's shown with nouns or verbs, which is also possible in older or set expressions.",
@@ -18782,7 +18782,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_4",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A だの B だの",
     "title": "A だの B だの (A dano B dano)",
     "shortExplanation": "Used to list examples (often with a critical or complaining tone); 'things like A, B, etc.'.",
     "longExplanation": "The ～だの～だの grammar point is used to list examples, typically in a casual or complaining tone. It can be translated as 'things like... and so on'.",
@@ -18814,7 +18814,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_5",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A であれ B であれ",
     "title": "A であれ B であれ (A deare B deare)",
     "shortExplanation": "Indicates the same statement applies to both A and B; 'whether A or B'.",
     "longExplanation": "The grammar point A であれ B であれ is used to say a statement applies equally whether it's A or B. Often the nouns/conditions are contrasting pairs, and it's translated as 'whether A or B'.",
@@ -18846,7 +18846,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_6",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A というか B というか",
     "title": "A というか B というか (A to iu ka B to iu ka)",
     "shortExplanation": "Means 'rather than say A, it's more like B', or 'whether to call it A or B'.",
     "longExplanation": "The grammar 'A というか B というか' is used when the speaker isn't sure which expression (A or B) describes the situation better. It can be translated as 'rather than A, it's more B' or 'should I call it A or B?'.",
@@ -18878,7 +18878,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_7",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A とも B とも",
     "title": "A とも B とも (A tomo B tomo)",
     "shortExplanation": "Expresses two possibilities; 'either A or B', 'whether A or B'.",
     "longExplanation": "The 'A とも B とも' grammar pattern indicates two possible scenarios. It can be translated as 'whether A or B' or 'either A or B'.",
@@ -18910,7 +18910,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_8",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A にしろ B にしろ",
     "title": "A にしろ B にしろ (A nishiro B nishiro)",
     "shortExplanation": "Means 'whether it is A or B'; 'regardless of A or B'.",
     "longExplanation": "A にしろ B にしろ is used to indicate that even though A and B are different possibilities, the statement or conclusion applies regardless. Often translated as 'whether it’s A or B' or 'regardless of A or B'.",
@@ -18942,7 +18942,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_9",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A にせよ B にせよ",
     "title": "A にせよ B にせよ (A ni seyo B ni seyo)",
     "shortExplanation": "Either A or B; Regardless of whether it's A or B.",
     "longExplanation": "The 〜にせよ 〜にせよ grammar point is used to express two possibilities A and B, indicating that regardless of whether it is A or B, the statement remains valid. It can be translated as 'whether it's A or B.'",
@@ -18974,7 +18974,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_10",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A につけ B につけ",
     "title": "A につけ B につけ (A ni tsuke B ni tsuke)",
     "shortExplanation": "Expresses 'whether... or...', 'both... and...', 'in either case'.",
     "longExplanation": "The ～AにつけBにつけ pattern is used to show that some state or action applies in both situation A and situation B. It often pairs contrasting or related conditions and can be translated as 'whether A or B', 'in either case', etc.",
@@ -19006,7 +19006,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_A_11",
     "language": "ja",
-    "pattern": "A",
+    "pattern": "A のやら B のやら",
     "title": "A のやら B のやら (A no yara B no yara)",
     "shortExplanation": "Used when the speaker is unsure or confused between multiple possibilities.",
     "longExplanation": "The A のやら B のやら grammar expresses the speaker's confusion or inability to decide between possibility A and B. It can be translated roughly as 'whether it's A or B (I don't know).'",
@@ -19038,7 +19038,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun1_12",
     "language": "ja",
-    "pattern": "Noun1",
+    "pattern": "Noun1 が Noun1 なら、 Noun2 も Noun2 だ",
     "title": "Noun1 が Noun1 なら、 Noun2 も Noun2 だ (A ga A nara, B mo B da)",
     "shortExplanation": "Indicates a parallel or matching situation; 'if Noun1 is (truly) Noun1, then Noun2 is also Noun2'.",
     "longExplanation": "This structure conveys a comparison: 'If Noun1 is indeed that kind of thing (Noun1), then naturally Noun2 is also that kind of thing (Noun2)'. It’s often used to show parallels or equivalences in a rhetorical way.",
@@ -19070,7 +19070,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun1_13",
     "language": "ja",
-    "pattern": "Noun1",
+    "pattern": "Noun1 も Noun1 なら、Noun2 も Noun2 だ",
     "title": "Noun1 も Noun1 なら、Noun2 も Noun2 だ (A mo A nara, B mo B da)",
     "shortExplanation": "Highlights two parallel facts or characteristics; 'if it’s said that ~, then it can also be said that ~'.",
     "longExplanation": "This grammar point sets two items or facts side by side, emphasizing that both follow a similar logic or share a parallel characteristic. Often it can be rendered as 'If you say Noun1 is Noun1, then Noun2 is also Noun2.'",
@@ -19102,7 +19102,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_14",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + あっての + Noun",
     "title": "Noun + あっての + Noun (A atte no B)",
     "shortExplanation": "Expresses 'B cannot exist without A'; 'B only exists because of A'.",
     "longExplanation": "The 'Noun + あっての + Noun' pattern emphasizes that the second noun (B) exists only thanks to, or on the foundation of, the first noun (A). It's often translated as 'B is nothing without A' or 'B exists only because of A'.",
@@ -19134,7 +19134,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_15",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun かたがた",
     "title": "Noun かたがた (Noun kata gata)",
     "shortExplanation": "Do one thing while also doing another; 'while', 'and at the same time'.",
     "longExplanation": "「Noun かたがた」 is a somewhat formal expression for doing one thing while also doing another. The first action is often the main purpose, and the second is done simultaneously or incidentally.",
@@ -19166,7 +19166,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_16",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun がてら",
     "title": "Noun がてら (Noun gatera)",
     "shortExplanation": "Means 'while...at the same time', 'on the occasion of', or 'along with'.",
     "longExplanation": "The suffix ～がてら is used to show doing one activity alongside another, taking advantage of the opportunity. It can often be translated as 'while', 'at the same time', 'along with', or 'on the occasion of'.",
@@ -19198,7 +19198,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_17",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun からある",
     "title": "Noun からある (〜kara aru)",
     "shortExplanation": "Used with large numbers or measurements to emphasize 'at least that many' or 'no less than.'",
     "longExplanation": "「Noun + Counter + からある」indicates a large or minimum number, emphasizing that the quantity is at least that high (often more). It conveys the idea that the figure is notably large or impressive.",
@@ -19230,7 +19230,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_18",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun からする",
     "title": "Noun からする (Noun kara suru)",
     "shortExplanation": "Used to indicate that something is judged, estimated, or considered from a certain point or aspect.",
     "longExplanation": "「Noun + からする」expresses a judgment or estimation based on a particular perspective or aspect. It translates to 'judging from', 'based on', or 'from the viewpoint of' in English, allowing the speaker to form an opinion or conclusion from that point.",
@@ -19262,7 +19262,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_19",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun からの",
     "title": "Noun からの (~kara no)",
     "shortExplanation": "Defines the starting point or the origin; 'from'.",
     "longExplanation": "「Noun + からの」indicates the place, source, or origin of something. It simply means 'from (Noun)'.",
@@ -19294,7 +19294,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_20",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun から言わせれば",
     "title": "Noun から言わせれば (~kara iwasereba)",
     "shortExplanation": "Express the perspective of the noun; 'from ~'s point of view.'",
     "longExplanation": "「Noun + から言わせれば」is used to express an opinion or perspective from that noun's point of view. It can translate as 'from ~'s perspective' or 'if ~ had a say...'.",
@@ -19326,7 +19326,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_21",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + ぐるみ",
     "title": "Noun + ぐるみ (〜gurumi)",
     "shortExplanation": "Describes 'entirely', 'all together', or 'as a whole group'.",
     "longExplanation": "「Noun + ぐるみ」emphasizes that an action or state involves the entire group or everything related to that noun. It can mean 'altogether', 'as a whole', or 'with everyone/everything included.'",
@@ -19358,7 +19358,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_22",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun こそあれ",
     "title": "Noun こそあれ (~koso are)",
     "shortExplanation": "Expresses 'though there is ... (some negative or burdensome aspect), still ...'.",
     "longExplanation": "「Noun こそあれ」is a somewhat formal expression meaning 'Though there is X, (still) Y'. It acknowledges one (often negative) aspect while asserting that it does not prevent or change another fact or outcome.",
@@ -19390,7 +19390,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_23",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun こそ～が",
     "title": "Noun こそ～が (~koso~ga)",
     "shortExplanation": "Emphasizes that 'it is precisely Noun that ...', then adds a contrasting or additional point.",
     "longExplanation": "「Noun こそ～が」highlights the importance or uniqueness of the noun. It often translates as 'Yes, Noun is indeed ... , but ...'. The 'が' introduces a second, sometimes contrasting statement.",
@@ -19422,7 +19422,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_24",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun こそすれ",
     "title": "Noun こそすれ (~koso sure)",
     "shortExplanation": "An emphatic pattern meaning 'it may be X, but definitely not Y.' Often pairs with a negative statement.",
     "longExplanation": "「Noun/Verb-ます形 + こそすれ」emphasizes that while one aspect (X) might exist or be true, another aspect (Y) absolutely does not. It's frequently used with negative expressions (e.g., 〜ない、〜できない) to strongly deny the second possibility.",
@@ -19454,7 +19454,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_25",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ごとき / Noun ごとく",
     "title": "Noun ごとき / Noun ごとく (〜gotoki/〜gotoku)",
     "shortExplanation": "Means 'like a...', 'as if...', expressing a simile or metaphor.",
     "longExplanation": "「〜ごとき／〜ごとく」conveys similarity, as if comparing one thing to another. ごとき often modifies nouns, while ごとく can modify verbs or adjectives as well. It's more formal and literary in tone than simple expressions like みたい or よう.",
@@ -19486,7 +19486,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_26",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun じゃあるまいし",
     "title": "Noun じゃあるまいし (~ja aru mai shi)",
     "shortExplanation": "Expressing that something 'is not'; 'it's not like...'. Colloquial/masculine form of ではあるまいし.",
     "longExplanation": "The phrase 「Noun (or Na-Adjective) + じゃあるまいし」 is a somewhat casual, sometimes masculine-sounding expression meaning 'it's not like...', 'it's not as if...', or 'there's no need to...' in certain contexts. It dismisses the idea that the noun or adjective is the reason or cause for something.",
@@ -19518,7 +19518,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_27",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ずくめ",
     "title": "Noun ずくめ (~zukume)",
     "shortExplanation": "Denotes 'entirely' or 'nothing but' the preceding noun.",
     "longExplanation": "「Noun + ずくめ」expresses that something consists entirely of that noun or is 'nothing but' that noun. It describes a situation with a predominance of one thing.",
@@ -19550,7 +19550,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_28",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun だけではすまない",
     "title": "Noun だけではすまない (Noun dake dewa sumanai)",
     "shortExplanation": "Expresses 'it can't be settled with just...', 'cannot be resolved merely by...'.",
     "longExplanation": "「Noun + だけではすまない」indicates that simply doing or providing the noun is not sufficient to resolve or finish a matter. Something more is required.",
@@ -19582,7 +19582,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_29",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun たりとも～ない",
     "title": "Noun たりとも～ない (~tari tomo ~nai)",
     "shortExplanation": "Used to show a strong negative: 'not even ~', 'not a single ~'.",
     "longExplanation": "「Noun + たりとも + Negative Verb」expresses a strong negation such as 'not even one', 'not even once', or 'none at all'.",
@@ -19614,7 +19614,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_30",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun たる Noun",
     "title": "Noun たる Noun (~taru~)",
     "shortExplanation": "Indicates 'being in the position/state of', used for roles or statuses.",
     "longExplanation": "「Noun1 たる Noun2」expresses that the second noun is in the 'role/state/condition' of the first. It often has a formal or literary tone, emphasizing that someone/something rightly holds or embodies that status.",
@@ -19646,7 +19646,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_31",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ですら",
     "title": "Noun ですら (~desura)",
     "shortExplanation": "Means 'even', 'as much as', used for emphasis in formal contexts.",
     "longExplanation": "「Noun + ですら」emphasizes 'even' in a formal or literary tone. It can carry nuance similar to さえ or すら but is used more in writing or formal speech.",
@@ -19678,7 +19678,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_32",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun でなくてなんだろう",
     "title": "Noun でなくてなんだろう (〜de nakute nandarou)",
     "shortExplanation": "A strong rhetorical question: 'If not X, then what is it?'",
     "longExplanation": "「Noun + でなくてなんだろう」expresses the speaker’s strong conviction that something must be that noun—no other possibility. Literally, 'If it isn't Noun, then what is it?'",
@@ -19710,7 +19710,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_33",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ではあるまいし",
     "title": "Noun ではあるまいし (~dewa aru maishi)",
     "shortExplanation": "Means 'it’s not as if...', 'it’s not that...', more formal than じゃあるまいし.",
     "longExplanation": "「Noun + ではあるまいし」indicates that the noun is not the situation or reason being implied. It dismisses a possibility or justification, e.g. 'It’s not as if X, so don’t worry/do that/etc.' This is the more formal counterpart to じゃあるまいし.",
@@ -19742,7 +19742,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_34",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun と Noun を兼ねて",
     "title": "Noun と Noun を兼ねて (Noun to Noun o kanete)",
     "shortExplanation": "Used to indicate doing two things at once or fulfilling two roles/purposes.",
     "longExplanation": "「Noun と Noun を兼ねて」means that one action or thing serves the purpose of both nouns. It can be translated as 'serving as both… and…', or 'for both… and…'.",
@@ -19774,7 +19774,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_35",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun といい Noun といい",
     "title": "Noun といい Noun といい (〜to ii〜to ii)",
     "shortExplanation": "Used to express 'both A and B'; 'whether it's A or B'; 'not to mention A and also B'.",
     "longExplanation": "This grammar structure is used to provide two examples or two situations to demonstrate a certain characteristic or situation. It's a way of mentioning two items of the same theme to generalize or emphasize something applicable to them both. In English, it can be understood as 'both A and B', 'whether it's A or B', or 'not to mention A and also B'.",
@@ -19806,7 +19806,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_36",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun という Noun",
     "title": "Noun という Noun (~to iu~)",
     "shortExplanation": "Used to specify or define one noun with another; 'the noun called', 'the noun that is', or 'a certain'.",
     "longExplanation": "The Noun という Noun construction is used to specify or define one noun with another. It usually translates as 'the noun called', 'the noun that is' or simply 'a certain'. It is a very common pattern for clarifying what something is named or known as.",
@@ -19838,7 +19838,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_37",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun というところだ",
     "title": "Noun というところだ (Noun to iu tokoro da)",
     "shortExplanation": "Means 'it's approximately...' or 'it's about...'. Used to show approximation or a general assessment.",
     "longExplanation": "The というところだ grammar point is used to show an approximation or general assessment of something. It is often translated as 'it's approximately...', 'around...', or 'it's about...'.",
@@ -19870,7 +19870,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_38",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + というもの",
     "title": "Noun + というもの (~ to iu mono)",
     "shortExplanation": "Used to express a generic concept: 'all ~', 'any ~ of that kind'.",
     "longExplanation": "The grammar pattern 'Noun + というもの' refers to the entirety or general nature of that noun—often implying 'all of this category' or 'this thing called...'. It can also highlight a universal truth about the noun mentioned.",
@@ -19902,7 +19902,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_39",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun といったところだ",
     "title": "Noun といったところだ (Noun to itta tokoro da)",
     "shortExplanation": "Expresses 'at most', 'as much as', or 'limited to'.",
     "longExplanation": "Noun といったところだ describes an upper limit or a maximum extent, often translating to 'at most' or 'around...'. It suggests the speaker doesn’t expect anything beyond that limit.",
@@ -19934,7 +19934,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_40",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun といわず Noun といわず",
     "title": "Noun といわず Noun といわず (A to iwazu B to iwazu)",
     "shortExplanation": "Expresses 'both A and B' or 'be it A or B'; applies to both without distinction.",
     "longExplanation": "The grammar pattern AといわずBといわず means 'be it A or B' or 'both A and B.' It emphasizes that something applies widely, without distinguishing between A and B.",
@@ -19966,7 +19966,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_41",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + ときたら",
     "title": "Noun + ときたら (〜tokitara)",
     "shortExplanation": "Expresses strong feelings about a topic; 'speaking of', 'when it comes to'.",
     "longExplanation": "Noun + ときたら emphasizes strong feelings—often frustration, admiration, or surprise—about that noun. It can translate as 'when it comes to...', 'speaking of...', or 'honestly, about...'.",
@@ -19998,7 +19998,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_42",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun とは比べものにならない",
     "title": "Noun とは比べものにならない (~to wa kurabemono ni naranai)",
     "shortExplanation": "Indicates something is not comparable; 'beyond comparison'.",
     "longExplanation": "Use とは比べものにならない to emphasize that two things differ so greatly they cannot be compared—one is vastly superior or different in scale, quality, etc.",
@@ -20030,7 +20030,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_43",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + ともあろう + Noun",
     "title": "Noun + ともあろう + Noun (~tomoarou~)",
     "shortExplanation": "Used to criticize or question unbecoming behavior by someone of a certain status.",
     "longExplanation": "Noun + ともあろう + Noun is used to express that someone with a certain role or status has done something unbefitting their position. It often carries disapproval or surprise: 'For someone who is supposed to be X, how could they...?'",
@@ -20062,7 +20062,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_44",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ともなると",
     "title": "Noun ともなると (〜to mo naru to)",
     "shortExplanation": "'When it comes to...', emphasizes a change of situation or status.",
     "longExplanation": "Noun + ともなると indicates a change of state or circumstances once that noun becomes relevant or once one attains that position. It conveys that 'once it’s X, things change' or 'when it comes to X...'.",
@@ -20094,7 +20094,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_45",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ともなれば",
     "title": "Noun ともなれば (〜to mo nareba)",
     "shortExplanation": "Expresses 'if it comes to', 'when', or 'once'.",
     "longExplanation": "The grammar point ～ともなれば is used to stress the likelihood of a change or consequence that comes about due to the situation expressed before ともなれば. It can be translated as 'when it comes to', 'once', or 'if it comes to' in English. It's usually used with nouns.",
@@ -20126,7 +20126,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_46",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun と相まって",
     "title": "Noun と相まって (~ to aimatte)",
     "shortExplanation": "Used to express 'in combination with', 'together with', 'along with'.",
     "longExplanation": "The Noun と相まって grammar point is used to indicate that something happens or is the result of two or more factors working together. It can be translated as 'in combination with', 'together with' or 'along with' in English. It is used with nouns.",
@@ -20158,7 +20158,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_47",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun なくして～はない",
     "title": "Noun なくして～はない (Noun nakushite ~ wa nai)",
     "shortExplanation": "Expresses 'without ~, there can't be ~'; 'can't do ~ without first doing ~'.",
     "longExplanation": "The なくして grammar point is used to indicate that something is indispensable or necessary for something else to occur. 'Without' the first noun, the second part 'cannot exist/occur'. It demonstrates the principle of causality or necessity.",
@@ -20190,7 +20190,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_48",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun なしでは～ない",
     "title": "Noun なしでは～ない (Noun nashi de wa ~nai)",
     "shortExplanation": "Expresses the necessity of something; 'cannot do without', 'not possible without'.",
     "longExplanation": "Noun なしでは～ない is used to emphasize that something is indispensable. It can be translated as 'cannot do without' or 'not possible without.'",
@@ -20222,7 +20222,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_49",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun なしには～ない",
     "title": "Noun なしには～ない (Noun nashi ni wa ~nai)",
     "shortExplanation": "Means 'without', 'cannot do without', 'not possible without'.",
     "longExplanation": "The なしには～ない grammar point is used to express that without the mentioned noun, something is not possible. It can be translated as 'cannot (do) without ~', or 'not possible without ~'.",
@@ -20254,7 +20254,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_50",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ならいざ知らず",
     "title": "Noun ならいざ知らず (~nara izashirazu)",
     "shortExplanation": "Expresses 'maybe X is possible, but Y is definitely not'. Often 'let alone...'.",
     "longExplanation": "「Xならいざ知らず、Yは…」 emphasizes that while X might be possible or acceptable, Y is out of the question or even more difficult. It can be translated as 'I could understand X, but Y is impossible' or 'Maybe X, but definitely not Y.'",
@@ -20286,7 +20286,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_51",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + ならでは",
     "title": "Noun + ならでは (~nara de wa)",
     "shortExplanation": "Expresses something unique or characteristic only of that noun; 'only found in', 'only possible with'.",
     "longExplanation": "The pattern Noun + ならでは highlights something that is unique or distinctive to that noun, suggesting that only this place, person, or thing could possess or create it.",
@@ -20318,7 +20318,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_52",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun なり Noun なり",
     "title": "Noun なり Noun なり (A nari B nari)",
     "shortExplanation": "Lists alternatives of the same kind; 'either A or B', 'A or B, for example'.",
     "longExplanation": "The pattern AなりBなり is used to suggest alternatives or options, usually of the same category. It can be translated as 'whether A or B' or 'A or B, for example'.",
@@ -20350,7 +20350,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_53",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun なりとも",
     "title": "Noun なりとも (~nari tomo)",
     "shortExplanation": "Indicates even a small amount or degree; 'at least', 'even a little'.",
     "longExplanation": "Noun + なりとも is used to show that even a small amount or degree is valuable or needed. It translates as 'at least' or 'even a little' in English.",
@@ -20382,7 +20382,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_54",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に Noun を重ねて",
     "title": "Noun に Noun を重ねて (A ni B wo kasanete)",
     "shortExplanation": "This expression is used to describe repeated actions or states, 'one after another' or 'pile up'.",
     "longExplanation": "The structure Noun に Noun を重ねて is used to indicate the repetition of actions or states. In English, this could be translated as 'one after another' or 'pile up'. It's typically used to emphasize a great deal of continuation or accumulation of something.",
@@ -20414,7 +20414,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_55",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にあっては",
     "title": "Noun にあっては (Noun ni atte ha)",
     "shortExplanation": "Indicates a specific situation or environment in which something happens or is the case.",
     "longExplanation": "The にあっては grammar point is used after a noun that indicates a specific situation or environment. It expresses the context in which an event takes place, or the circumstances that pertain to the information to be explained or highlighted. It can be translated as 'in', 'at' or 'under' in English.",
@@ -20446,7 +20446,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_56",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にあるまじき Noun",
     "title": "Noun にあるまじき Noun (Noun ni aru majiki Noun)",
     "shortExplanation": "Expresses the idea of 'unfitting', 'unbecoming' or 'inappropriate'.",
     "longExplanation": "The grammar point Noun にあるまじき Noun is used to express that the noun doesn't fit or is inappropriate in some way for the other noun. It can translate loosely as 'unfitting for', 'unbecoming of' or 'something that must not be for a/ the noun'.",
@@ -20478,7 +20478,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_57",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にして",
     "title": "Noun にして (Noun ni shite)",
     "shortExplanation": "Expresses the idea 'even for', 'even though', or 'in spite of'.",
     "longExplanation": "The grammar point Noun にして expresses a sense of surprise, disbelief or unexpectedness in response to a situation or circumstance. Generally, it is used when the speaker wants to convey that something is unexpected even for someone (noun) or in their situation.",
@@ -20510,7 +20510,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_58",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にして初めて",
     "title": "Noun にして初めて (Noun nishite hajimete)",
     "shortExplanation": "Expresses 'only when/after... for the first time'.",
     "longExplanation": "The phrase Noun にして初めて is used to express a sense of realization or experience that only came about or was felt after reaching that particular stage or status. In English, it could be translated as 'only when/after... for the first time'.",
@@ -20542,7 +20542,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_59",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にすら",
     "title": "Noun にすら (〜ni sura)",
     "shortExplanation": "Expresses the concept of 'even'; 'even in', 'even as', 'even to'.",
     "longExplanation": "The 〜にすら grammar point is used to show surprise that an action or situation applies even to the noun in question. It can be translated into English as 'even in', 'even as', or 'even to'. It's often used with negative or unexpected statements, emphasizing that 'even' in this particular case something can't or doesn't happen.",
@@ -20574,7 +20574,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_60",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にとどまらず～も",
     "title": "Noun にとどまらず～も (~ ni todomarazu ~ mo)",
     "shortExplanation": "This expresses the idea of 'not only...but also', 'not stopping at...'.",
     "longExplanation": "This grammar point is used to express that something is not limited to just one thing (the thing before にとどまらず), but also includes other things (the thing after も). It can be translated as 'not only... but also...' or 'not stopping at...'.",
@@ -20606,7 +20606,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_61",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にひきかえ Noun は",
     "title": "Noun にひきかえ Noun は (~ni hikikae ~ wa)",
     "shortExplanation": "Represents 'in contrast to', 'as opposed to'.",
     "longExplanation": "The grammar point Noun にひきかえ Noun は is used in Japanese to express contrast or opposition between two nouns. It translates to 'as opposed to' or 'in contrast to' in English. The first noun represents what is being contrasted against and the second noun represents the main subject.",
@@ -20638,7 +20638,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_62",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun にもまして",
     "title": "Noun にもまして (〜ni mo mashite)",
     "shortExplanation": "This expresses 'Even more than; exceeding'.",
     "longExplanation": "The Nounにもまして grammar point is used to express that something is even more or exceeds the noun that it’s being compared to. It translates to expressions like 'even more than' or 'exceeding' in English. It is used when making a comparison to emphasize the greater degree of something.",
@@ -20670,7 +20670,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_63",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun によらず",
     "title": "Noun によらず (～ni yorazu)",
     "shortExplanation": "Regardless of, irrespective of.",
     "longExplanation": "The ～によらず grammar point is used to express the meaning 'regardless of' or 'irrespective of' in English. It is used when the outcome does not change regardless of differences in conditions.",
@@ -20702,7 +20702,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_64",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に先駆けて",
     "title": "Noun に先駆けて (〜ni saki gakete)",
     "shortExplanation": "Meaning 'ahead of', 'before', or 'preceding in time'.",
     "longExplanation": "The grammar point 〜に先駆けて indicates something happening ahead or before something else in terms of time. Typically used in written language or formal speech.",
@@ -20734,7 +20734,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_65",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に即した Noun",
     "title": "Noun に即した Noun (A ni sokushita B)",
     "shortExplanation": "Expresses the idea of 'in accordance with', 'based on'.",
     "longExplanation": "The grammar point 'Noun に即した Noun' is used to express the idea of something being done in accordance with or based on something else. Usually, the first noun is principle, rule, reality, etc. and the second noun could be action, method, plan, etc.",
@@ -20766,7 +20766,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_66",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に即して Verb",
     "title": "Noun に即して Verb (〜ni soku shite ~)",
     "shortExplanation": "The grammar point Noun に即して Verb is used to mean 'to act in accordance with', 'in line with' or 'based on'.",
     "longExplanation": "The formation Noun に即して Verb is used when someone is doing something based on or in accordance with some norms, rules, decisions or principles. This structure is often used in business or official contexts.",
@@ -20798,7 +20798,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_67",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に言わせれば",
     "title": "Noun に言わせれば (Noun ni iwasereba)",
     "shortExplanation": "Expresses 'according to', 'if you ask', 'in the opinion of'.",
     "longExplanation": "The に言わせれば grammar point is used when we want to express someone's opinion or viewpoint. It can be translated as 'according to', 'if you ask', or 'in the opinion of'. This form is mostly used in formal or written language.",
@@ -20830,7 +20830,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_68",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に限ったことではない",
     "title": "Noun に限ったことではない (〜ni kagitta koto dewa nai)",
     "shortExplanation": "Indicates that something is not only limited to; 'not only', 'not just'.",
     "longExplanation": "This grammar point is used to express that the statement is not only limited to the noun mentioned before it. In English, it can be translated as 'not only', 'not just', or sometimes 'not necessarily'. It underscores that what is being said is also true for other things or situations, not just for the specific noun stated.",
@@ -20862,7 +20862,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_69",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に限ったことでもない",
     "title": "Noun に限ったことでもない (~ni kagitta koto demo nai)",
     "shortExplanation": "'Not limited to'; 'not just', 'not exclusively'.",
     "longExplanation": "The grammar point 'Noun に限ったことでもない' typically expresses that something is not only limited to a specific instance or category. It insinuates that there are also other instances or categories involved. In English, it can be translated as 'not limited to', 'not just', or 'not exclusively'.",
@@ -20894,7 +20894,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_70",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun に限る",
     "title": "Noun に限る (~ni kagiru)",
     "shortExplanation": "Expresses the idea that 'nothing but', 'nothing is better than'.",
     "longExplanation": "The noun に限る grammar point is used to express the idea that there is nothing better than the noun mentioned in the specific context. It is often used to give personal opinions, advice, or recommendations.",
@@ -20926,7 +20926,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_71",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun ぬいた Noun",
     "title": "Noun ぬいた Noun (A nuita B)",
     "shortExplanation": "Expresses the idea of 'taking something out from something else'.",
     "longExplanation": "This grammar point is used to denote the action of removing or taking out one thing from another. It is usually used with nouns.",
@@ -20958,7 +20958,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_72",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + ぬいて（~nuite)",
     "title": "Noun + ぬいて（~nuite)",
     "shortExplanation": "This is a way to express 'minus' or 'except for' some specific noun.",
     "longExplanation": "The grammar point Noun + ぬいて is used when you want to exclude a certain noun from the whole or mention something about everything else except for a specific noun. It's usually translated in English as 'minus' or 'except for'. ",
@@ -21054,7 +21054,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_75",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のいかんでは",
     "title": "Noun のいかんでは (Noun no ikan de wa)",
     "shortExplanation": "It depends on the Noun",
     "longExplanation": "The のいかんでは grammar point is used when you want to express that the outcome or decision hinges on the condition described in the noun preceding this phrase. It can be translated as 'depending on ___' or 'it depends on ___' in English.",
@@ -21086,7 +21086,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_76",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のいかんにかかわらず",
     "title": "Noun のいかんにかかわらず (Noun no ikan ni kakawarazu)",
     "shortExplanation": "Regardless of, irrespective of.",
     "longExplanation": "The phrase 'Noun のいかんにかかわらず' is used to express that something is the case irrespective of a certain condition. It can be translated as 'regardless of' or 'irrespective of' in English. This phrase is used with nouns.",
@@ -21118,7 +21118,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_77",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のいかんによっては",
     "title": "Noun のいかんによっては (Noun no ikan ni yotte wa)",
     "shortExplanation": "Depending on the matter; depending on noun",
     "longExplanation": "The phrase のいかんによっては (no ikan ni yotte wa) is used to express the concept of 'depending on the matter or situation'. It is used to indicate that the outcome may change based on the condition or quality of the noun (matter) in question.",
@@ -21150,7 +21150,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_78",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のいかんによらず",
     "title": "Noun のいかんによらず (~ no ikan ni yorazu)",
     "shortExplanation": "Means 'regardless of', 'irrespective of', or 'no matter'",
     "longExplanation": "The Noun のいかんによらず grammar point is used to express that something is happening, will occur, or is true, regardless of a particular situation or condition. It is often translated as 'irrespective of', 'regardless of', or 'no matter' in English.",
@@ -21182,7 +21182,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_79",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のごとき Noun",
     "title": "Noun のごとき Noun (A no gotoki B)",
     "shortExplanation": "Expresses 'like' or 'as if'; something/someone resembles something else strongly.",
     "longExplanation": "The のごとき pattern is used to convey the concept of 'just like' or 'as if'. The comparison here is strong, indicating that the thing/person is very similar to or almost the same as the thing/person compared to. It is a bit archaic and thus is more often found in writings than in everyday conversation.",
@@ -21214,7 +21214,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_80",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun のことだから",
     "title": "Noun のことだから (〜no koto dakara)",
     "shortExplanation": "Because it is about ~, considering it's ~",
     "longExplanation": "The のことだから grammar point is used to express an expectation or decision that is made specifically because of the person or thing mentioned. Usually it implies that the speaker is familiar with the character or typical behavior of the person or thing being talked about.",
@@ -21246,7 +21246,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_81",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の 嫌いがある",
     "title": "Noun の 嫌いがある (Noun no kirai ga aru)",
     "shortExplanation": "Have a dislike for a particular Noun",
     "longExplanation": "The grammar point 'Nounの嫌いがある' is used to express a dislike for a particular thing, action or situation, indicated by the noun. This structure is somewhat formal or old-fashioned. In casual speech, people more commonly say 'Noun が嫌い'.",
@@ -21278,7 +21278,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_82",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の手前",
     "title": "Noun の手前 (~no temae)",
     "shortExplanation": "Expresses the idea of 'Before doing something; on the verge of'.",
     "longExplanation": "This grammar point is used to express the idea of being on the verge of doing something, or just before some major action/event. Nouns that are frequently used with this structure often denote an action or event (試験の手前, 選挙の手前, etc.).",
@@ -21310,7 +21310,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_83",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の極み",
     "title": "Noun の極み (〜no kiwami)",
     "shortExplanation": "Used to express the extreme or utmost point of something.",
     "longExplanation": "The の極み grammar point is used to express the highest level or the extreme of something. It often describes an extreme state or condition. The noun before の極み usually indicates some situation, state, or quality (e.g., 美の極み, 感動の極み).",
@@ -21342,7 +21342,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_84",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun の 至り",
     "title": "Noun の 至り (~no itari)",
     "shortExplanation": "Expresses 'the height of', 'the extreme of' something.",
     "longExplanation": "The 'Nounの至り' grammar point is used to emphasize an extreme or the highest level of something, often an emotional state or an honor. Common nouns include 光栄, 若気, 感激, 恥, etc.",
@@ -21374,7 +21374,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_85",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun はいざ知らず",
     "title": "Noun はいざ知らず (~ wa iza shirazu)",
     "shortExplanation": "‘I can understand it for ~, but for …? (surprising)’",
     "longExplanation": "The はいざ知らず grammar point is used when contrasting two scenarios: the first being understandable, and the second being unexpected or surprising by comparison. It often translates as “Well, for A, I can understand, but for B…?!”",
@@ -21406,7 +21406,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_86",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun はおろか～すら",
     "title": "Noun はおろか～すら (Noun wa oroka ～sura)",
     "shortExplanation": "Expresses 'not to mention ~, even ~'.",
     "longExplanation": "The grammar point Noun はおろか～すら is used to emphasize that a particular statement applies not only to the first noun mentioned, but even more so to what comes after すら or さえ. It can be translated as ‘let alone ~, even ~’.",
@@ -21438,7 +21438,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_87",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun はおろか～まで",
     "title": "Noun はおろか～まで (~wa oroka ~made)",
     "shortExplanation": "Means 'not just A, but even B'; 'let alone A, even B'.",
     "longExplanation": "The phrase 'Noun はおろか' emphasizes something beyond the obvious. It can be translated as 'not only ..., but even ...'. The '～まで' part extends that idea further to show an unexpected or more advanced case.",
@@ -21470,7 +21470,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_88",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun はおろか～も",
     "title": "Noun はおろか～も (Noun wa oroka ～ mo)",
     "shortExplanation": "'Not only...but also', 'not to mention', 'to say nothing of'",
     "longExplanation": "The 'Noun はおろか～も' grammar point is used to list items with an emphasis on how far the situation extends. It often appears in negative contexts to show that something supposedly more advanced (first part) is out of the question, and even something simpler (second part) is also not possible. It can be translated as 'Needless to say X, (he/she) can't even do Y.'",
@@ -21502,7 +21502,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_89",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun はさておき",
     "title": "Noun はさておき (~ wa sateoki)",
     "shortExplanation": "Means 'putting aside', 'aside from', 'notwithstanding'.",
     "longExplanation": "The grammar point 'Noun はさておき' is used when highlighting something as an exception from an overall generalization, or when putting aside a particular matter before progressing to another point of discussion. The literal translation would be 'putting Noun aside', 'aside from Noun' or 'notwithstanding Noun.'",
@@ -21534,7 +21534,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_90",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + はどうであれ",
     "title": "Noun + はどうであれ (~ wa dou de are)",
     "shortExplanation": "This phrase means 'regardless of' or 'no matter how…'.",
     "longExplanation": "It is used to convey indifference about the state or condition of a certain thing or matter. You can think of it as 'no matter what' or 'regardless of' in English. The phrase shows the speaker’s strong intention to do something or an assertion that doesn’t change regardless of the noun’s state or condition.",
@@ -21566,7 +21566,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_91",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun まみれ",
     "title": "Noun まみれ (~mamire)",
     "shortExplanation": "Expresses a state in which something is entirely covered or filled with something else.",
     "longExplanation": "The まみれ grammar point is used to express a state where someone or something is completely covered, smeared, or filled with another thing. The noun before まみれ indicates what the person or thing is covered in. This grammar point often has a negative connotation.",
@@ -21598,7 +21598,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_92",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun もさることながら Noun も",
     "title": "Noun もさることながら Noun も (A mo saru koto nagara B mo)",
     "shortExplanation": "Means 'not only... but also'; the second noun is especially emphasized.",
     "longExplanation": "The grammar point 'Noun もさることながら Noun も' is used to express that both Nouns are true, important, or relevant. It can be translated as 'not only... but also' in English. However, among the two nouns, the one coming after もさることながら is more emphasized in comparison to the one before it.",
@@ -21630,7 +21630,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_93",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun も兼ねて",
     "title": "Noun も兼ねて (~mo kanete)",
     "shortExplanation": "Used to express 'as well as', 'also', or 'at the same time'.",
     "longExplanation": "The も兼ねて grammar point indicates that two actions or purposes are being served simultaneously. The noun before も兼ねて tells what the additional action or purpose is.",
@@ -21662,7 +21662,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_94",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun も相まって",
     "title": "Noun も相まって (~mo aimatte)",
     "shortExplanation": "Used to express that combined with something else, it caused a certain outcome.",
     "longExplanation": "The grammar point Noun も相まって is used to express the meaning that, combined with something else, it caused a certain result. Literally, it translates to 'also contributes to'. It is generally used with nouns and points out that there are multiple contributing factors.",
@@ -21694,7 +21694,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_95",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を おいて他に Verb ない",
     "title": "Noun を おいて他に Verb ない (〜wo oite hoka ni〜nai)",
     "shortExplanation": "Means 'apart from ~ there's nothing else,' implying the Noun is the best or most suitable choice.",
     "longExplanation": "The structure Nounをおいて他に〜ない is used to express that there is no substitute for the Noun, no other choice, or that the Noun is the best or the only one to choose among various options. This form is often used in praising or making strong positive comments about someone or something.",
@@ -21726,7 +21726,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_96",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun をもって",
     "title": "Noun をもって (~wo motte)",
     "shortExplanation": "Used to indicate means, methods, or time; 'with', 'by means of', 'at'.",
     "longExplanation": "The をもって grammar is used to express a means or method to achieve something, or to indicate a point in time. It can be translated as 'with' or 'by means of' when indicating means, and 'at' when indicating a point in time.",
@@ -21758,7 +21758,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_97",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun をものともせずに",
     "title": "Noun をものともせずに (Noun wo mono tomo sezu ni)",
     "shortExplanation": "Expresses the idea that 'despite something, action was carried out', translating to 'without being fazed by something'.",
     "longExplanation": "The 'Nounをものともせずに' grammar point indicates that something which could potentially be a hindrance or challenge was not taken into account when carrying out an action. The literal idea is ‘not making something an obstacle’, meaning actions were performed without being fazed or distracted by it.",
@@ -21790,7 +21790,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_98",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun をよそに",
     "title": "Noun をよそに (~wo yoso ni)",
     "shortExplanation": "Despite; Notwithstanding; Regardless of",
     "longExplanation": "The Japanese phrase 'Nounをよそに' is used to express a situation where, despite some circumstance (represented by the noun), a certain action takes place. It can convey a feeling of disregard or nonchalance. In English, it can be translated as 'despite', 'notwithstanding', or 'regardless of'.",
@@ -21822,7 +21822,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_99",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を余儀なくされる",
     "title": "Noun を余儀なくされる (Noun wo yogi naku sareru)",
     "shortExplanation": "Expresses the idea of being forced into a certain situation, 'to be compelled', 'to be obliged'.",
     "longExplanation": "The grammar pattern 'Noun を余儀なくされる' is used to describe circumstances where a person or party is compelled or obliged to do something due to necessity or unavoidable circumstances. It translates as 'to be forced to', 'to be compelled to', or 'to have no choice but to'. This form is often used in formal or written Japanese.",
@@ -21854,7 +21854,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_100",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を前提として",
     "title": "Noun を前提として (Noun wo zentei toshite)",
     "shortExplanation": "Used to express 'on the assumption of', 'based on'.",
     "longExplanation": "The grammar point 'Noun を前提として' is used to convey that something is done based on or assuming something else. It indicates a preconceived condition or assumption on which the following action or plan relies.",
@@ -21886,7 +21886,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_101",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を前提にして",
     "title": "Noun を前提にして (Noun wo zentei ni shite)",
     "shortExplanation": "Assuming; presupposing; on the assumption of.",
     "longExplanation": "The grammar point 'Noun を前提にして' is used to show that something is done assuming or presupposing the noun that comes before it. In English, it can be translated as 'on the assumption of', 'assuming', or 'presupposing'.",
@@ -21918,7 +21918,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_102",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を境にして",
     "title": "Noun を境にして (Noun wo sakai ni shite)",
     "shortExplanation": "Means 'as a turning point', 'since (time)', or 'from (time) on'.",
     "longExplanation": "The grammar point 'Noun を境にして' is used to indicate a significant change or turning point marked by a specific event or time. It means that after this boundary, some situation changes or a new state begins.",
@@ -21950,7 +21950,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_103",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を機にして",
     "title": "Noun を機にして (~wo ki ni shite)",
     "shortExplanation": "To take the opportunity to; taking the occasion to; on the occasion of.",
     "longExplanation": "The grammar pattern 'Noun を機にして' expresses the idea of using a certain event or situation as an opportunity to do something else. It is often used when some change or new step is taken as a result of a specific event.",
@@ -21982,7 +21982,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_104",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を皮切りに / を皮切りにして",
     "title": "Noun を皮切りに / を皮切りにして (Noun wo kawakiri ni / wo kawakiri ni shite)",
     "shortExplanation": "Used to indicate the starting point of some series of events or actions; 'starting with', 'beginning with'.",
     "longExplanation": "The grammar point 'Noun を皮切りに / を皮切りにして' is used to convey the idea of something beginning or starting with a certain event or action. This pattern is often used when the speaker wants to highlight the starting point of a series or string of events.",
@@ -22014,7 +22014,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_105",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を皮切りにして",
     "title": "Noun を皮切りにして (Noun wo kawakiri ni shite)",
     "shortExplanation": "Used to express 'Starting with', 'Beginning with'",
     "longExplanation": "'Noun を皮切りにして' is a Japanese grammatical form used when one wants to express that something begins with a certain event or action, then continues on in a sequence. It is the same as saying 'starting with...' or 'beginning with...' in English.",
@@ -22046,7 +22046,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_106",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を禁じ得ない",
     "title": "Noun を禁じ得ない (〜wo kinjienai)",
     "shortExplanation": "'Cannot help but do', or 'inevitable'",
     "longExplanation": "The 〜を禁じ得ない (wo kinjienai) grammar point is used to express a situation or emotion that is so strong it can't be helped or is inevitable. It is used with nouns to express an uncontrollable feeling or action.",
@@ -22078,7 +22078,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_107",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を経て",
     "title": "Noun を経て (〜wo hete)",
     "shortExplanation": "Expresses the idea of 'through' or 'via'; going through some process or phase.",
     "longExplanation": "The を経て grammar point is used to express the concept of going through some process, phase, place, or period of time as a means of achieving something or reaching some end point. It can be literally translated as 'through' or 'via' in English, and can be used both literally and metaphorically.",
@@ -22110,7 +22110,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_108",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を踏まえて",
     "title": "Noun を踏まえて (〜wo fumaete)",
     "shortExplanation": "Based on; taking into account; in light of",
     "longExplanation": "The verb 踏まえる (fumaeru) means 'to be based on' or 'to take into consideration'. When ～を踏まえて is connected with a noun, it implies that actions or decisions are made based on or taking into account the noun. It also expresses looking at a situation from the standpoint of the noun before proceeding to the following action.",
@@ -22142,7 +22142,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_109",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun を限りに",
     "title": "Noun を限りに (Noun wo kagiri ni)",
     "shortExplanation": "Expresses the idea of 'as of', 'with', or 'from', indicating the end of something or a point of change.",
     "longExplanation": "The grammar point Noun を限りに is used to indicate the end point of something or a point of change from that time onward. The noun preceding this expression usually refers to a point in time, signifying that something ends or changes starting at that point.",
@@ -22174,7 +22174,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_110",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun 並み",
     "title": "Noun 並み (~nami)",
     "shortExplanation": "Indicates 'like' or 'as' something or someone; 'equivalent to', 'around'.",
     "longExplanation": "The Noun 並み grammar point is used to show a comparison, often translated as 'like' or 'equivalent to'. It can also indicate approximate quantity or extent, similar to 'around'.",
@@ -22206,7 +22206,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Noun_111",
     "language": "ja",
-    "pattern": "Noun",
+    "pattern": "Noun + 前提で",
     "title": "Noun + 前提で (Noun + zentei de)",
     "shortExplanation": "Expresses a condition or requirement for something to be established: 'on the assumption that', 'under the condition of'.",
     "longExplanation": "The Noun + 前提で grammar point is used to define the premise, assumption, or requirement necessary for some event or action. It translates to 'on the assumption that', 'under the condition of', or 'with the understanding that'. The following clause is based on that premise.",
@@ -22238,7 +22238,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_112",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる / Noun(である) + 限り(は) (kagiri (wa))",
     "title": "Verbる / Noun(である) + 限り(は) (kagiri (wa))",
     "shortExplanation": "Expresses 'as long as', 'while this condition is true'.",
     "longExplanation": "This grammar is used to express that something holds true as long as a particular condition remains in effect. When using a noun, it can appear as Noun(である) + 限り(は). With a verb, use the dictionary form + 限り(は).",
@@ -22270,7 +22270,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_113",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb がてら",
     "title": "Verb がてら (~ gatera)",
     "shortExplanation": "Expresses doing something while doing another; 'while', 'on the occasion of'.",
     "longExplanation": "The ～がてら grammar point is used to express doing something else in the middle of or on the occasion of another activity. Often used with verbs of movement or activities that easily combine with a second action.",
@@ -22302,7 +22302,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_114",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb こそすれ",
     "title": "Verb こそすれ (~koso sure)",
     "shortExplanation": "Often used in the pattern 'Xこそすれ、Y〜ない', meaning 'One might do X, but definitely not Y'.",
     "longExplanation": "Verb-ますstem + こそすれ is typically used to emphasize that while someone might certainly do or be X, there's no way they would do or be Y. The sentence that follows is usually a strong negative, denying the possibility of Y.",
@@ -22334,7 +22334,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_115",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb させられる",
     "title": "Verb させられる (~saserareru)",
     "shortExplanation": "Expresses 'being forced to do something' or 'being made to do something'.",
     "longExplanation": "The させられる grammar point is used to express the passive causative form in Japanese. This form is used when you are forced or made to do something by someone or something else. It's a combination of causative and passive form, and it often implies having been made to do something against one's will.",
@@ -22366,7 +22366,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_116",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ざるを得ない",
     "title": "Verb ざるを得ない (~ zaru wo enai)",
     "shortExplanation": "'Cannot but', 'have no choice but to', 'forced to'",
     "longExplanation": "The Verb ざるを得ない construction is used when the subject is compelled or forced to do something out of necessity, leaving no other choice. It conveys the idea of 'cannot but...' or 'have no choice but...' in English.",
@@ -22398,7 +22398,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_117",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ずじまい",
     "title": "Verb ずじまい (~zu jimai)",
     "shortExplanation": "Expressing regret for not having done something; not being able to; missing the chance to do it.",
     "longExplanation": "The grammar point ～ずじまい (~zu jimai) is used to express regret for not doing something, not being able to do it, or not getting the chance to do it. It highlights an action that ultimately never happened, despite intentions or opportunities.",
@@ -22430,7 +22430,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_118",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ずとも",
     "title": "Verb ずとも (〜zu tomo)",
     "shortExplanation": "Means 'Even without doing (X), (Y) can still happen'.",
     "longExplanation": "The ～ずとも grammar point is used to express that, even if something isn't done, the desired result can still be achieved or the situation remains unaffected. It can be translated as 'even without' or 'even if not'.",
@@ -22462,7 +22462,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_119",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ずにはおかない",
     "title": "Verb ずにはおかない (~zuni wa okanai)",
     "shortExplanation": "Expresses 'cannot help but...', 'will definitely...', or 'must do something'.",
     "longExplanation": "The ずにはおかない grammar point conveys the sentiment of an inevitable action or a strong emotional compulsion. It can mean 'I can’t let it pass without doing X' or 'I definitely will do X'.",
@@ -22494,7 +22494,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_120",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ずにはすまない",
     "title": "Verb ずにはすまない (Verb zuni wa sumanai)",
     "shortExplanation": "'Cannot do without...', 'unavoidable', 'have to'.",
     "longExplanation": "The grammar point ずにはすまない is used when something must be done due to social/moral obligation, necessity, or rules. It implies that there is no way around taking that action.",
@@ -22526,7 +22526,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_121",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb そうにない",
     "title": "Verb そうにない (Verb sou ni nai)",
     "shortExplanation": "Expresses unlikelihood or that something does not seem likely to happen.",
     "longExplanation": "The そうにない grammar point is typically formed from the verb’s ます-stem plus そうにない, and is used to express that something seems unlikely to happen or that someone seems unlikely to do something.",
@@ -22558,7 +22558,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_122",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb そうもない",
     "title": "Verb そうもない (〜sou mo nai)",
     "shortExplanation": "Expresses negative potential; 'it doesn't seem like...', 'it's not likely...'.",
     "longExplanation": "～そうもない is used to express a low possibility or unlikelihood of something happening. It is typically attached to the ます-stem of a verb, similar to そうにない but with an even stronger sense of improbability in many contexts.",
@@ -22590,7 +22590,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_123",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb そばから",
     "title": "Verb そばから (〜soba kara)",
     "shortExplanation": "Expresses that as soon as one action finishes, another begins immediately.",
     "longExplanation": "The 〜そばから grammar point is used to indicate that right after a certain action is completed, another action takes place—often suggesting a repetitive or frustrating cycle.",
@@ -22622,7 +22622,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_124",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たが最後",
     "title": "Verb たが最後 (〜ta ga saigo)",
     "shortExplanation": "Emphasizes 'once something happens, there is no going back'; 'once', 'as soon as', etc.",
     "longExplanation": "The 〜たが最後 grammar point indicates that once an action is taken or event occurs, some (often irreversible) consequence follows. In English, it can be translated as 'once', 'as soon as', or 'the moment that...'.",
@@ -22654,7 +22654,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_125",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たことにしてください",
     "title": "Verb たことにしてください (~ ta koto ni shite kudasai)",
     "shortExplanation": "Asking someone to pretend or accept that something has already happened or taken a certain state.",
     "longExplanation": "The grammar point 'Verb たことにしてください' is used to request someone to act as if or pretend that a certain action has already occurred or a certain state exists. It is used in various contexts to express the idea of accepting a hypothetical situation for convenience or to avoid conflicts.",
@@ -22686,7 +22686,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_126",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たら Verb たで",
     "title": "Verb たら Verb たで (~ tara ~ tade)",
     "shortExplanation": "Conveys that if something happens (or doesn’t happen), there is a particular consequence or situation either way.",
     "longExplanation": "The pattern VerbたらVerbたで is used for scenarios where doing something creates a certain issue or reaction, and not doing it also creates a different concern. It often shows that no matter which side of the condition you end up on, there’s some related result or trouble.",
@@ -22718,7 +22718,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_127",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たら きりがない",
     "title": "Verb たら きりがない (Verb tara kiri ga nai)",
     "shortExplanation": "Indicates an endless or unending cycle once an action is started; 'if one starts doing something, it will not stop.'",
     "longExplanation": "The たらきりがない grammar pattern is used when something negative or undesirable continues indefinitely once it begins. The implication is that you should avoid initiating the action because it’ll just go on and on.",
@@ -22750,7 +22750,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_128",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb たら最後",
     "title": "Verb たら最後 (〜tara saigo)",
     "shortExplanation": "Expresses that once a certain action happens, the situation changes irreversibly—usually in a negative way.",
     "longExplanation": "The たら最後 grammar point indicates that once an action (in た-form) occurs, there is no going back and an unpleasant or unavoidable state follows. Often translated as 'once...then it's all over' or 'the moment...there’s no turning back.'",
@@ -22782,7 +22782,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_129",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb つ Verb つ",
     "title": "Verb つ Verb つ (Verb tsu Verb tsu)",
     "shortExplanation": "Expresses two alternating actions happening repeatedly.",
     "longExplanation": "The 〜つ〜つ pattern is used with two verb ます-stems to express two ongoing, repeated or alternating actions. For example, 'push and pull,' 'go and come back,' 'eat and play,' etc. The same subject is typically implied for both verbs.",
@@ -22814,7 +22814,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_130",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てからというもの",
     "title": "Verb てからというもの (Verb te kara to iu mono)",
     "shortExplanation": "Expresses that ever since a certain event happened, a condition has continued until now.",
     "longExplanation": "The てからというもの grammar point indicates that from the time a certain action happened, a significant change or condition has persisted continuously. It emphasizes that the new situation contrasts with what came before.",
@@ -22846,7 +22846,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_131",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てこそ",
     "title": "Verb てこそ (Verb te koso)",
     "shortExplanation": "Emphasizes 'only by doing something, a certain result or realization can occur.'",
     "longExplanation": "The ～てこそ grammar point is used to highlight that only by performing the verb in て-form can a certain important outcome be achieved or recognized. It often translates as 'only by (doing)' or 'only when (doing).'",
@@ -22878,7 +22878,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_132",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ては",
     "title": "Verb ては (～te wa)",
     "shortExplanation": "Expresses a repeated pattern or cycle, often implying a frustrating outcome; 'whenever X happens, Y happens again.'",
     "longExplanation": "The grammar ～ては is used to show that whenever one action or situation occurs, another action or situation repeatedly follows. It can also be used in an alternating pattern: 'do this, then that, then this, then that.'",
@@ -22910,7 +22910,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_133",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ては Verb",
     "title": "Verb ては Verb (~ te wa ~)",
     "shortExplanation": "Expresses a repeated pattern of action; translates as 'every time', 'whenever', etc.",
     "longExplanation": "This grammar point is used when you want to express a repeated or cyclical pattern of actions or events. It can be translated as 'every time', 'whenever', or 'if at all'. The typical formation is a verb in the て-form, followed by は, and then another verb (often in the same tense or a continuing action).",
@@ -22942,7 +22942,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_134",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てまでも",
     "title": "Verb てまでも (~ temademo)",
     "shortExplanation": "Expresses 'even if it means doing...', 'no matter what it takes'.",
     "longExplanation": "This grammar point is used when the speaker wants to emphasize the lengths they would go to in order to achieve something. It attaches to the verb's て-form to mean 'even if it means doing X', 'even at the cost of X', or 'no matter what it takes'.",
@@ -22974,7 +22974,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_135",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てみせる",
     "title": "Verb てみせる (Verb te miseru)",
     "shortExplanation": "'Show by doing', 'demonstrate', 'prove by action'.",
     "longExplanation": "The ～てみせる grammar point is used to express the action of demonstrating or proving something by actually doing it. It can be translated as 'show by doing', 'demonstrate', or 'prove by action' in English.",
@@ -23006,7 +23006,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_136",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb てやまない",
     "title": "Verb てやまない (Verb te yamanai)",
     "shortExplanation": "Used with certain emotional/mental verbs to show a strong, unceasing emotion: 'can't stop', 'never cease to'.",
     "longExplanation": "The grammar ～てやまない is typically used with verbs like 願う, 祈る, 愛する, 尊敬する, 期待する, etc., expressing a deep, continuous emotional state (love, respect, hope, prayer). It emphasizes that the feeling 'never ceases.'",
@@ -23038,7 +23038,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_137",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないではおかない",
     "title": "Verb ないではおかない (~ nai de wa okanai)",
     "shortExplanation": "Means 'cannot help but do', 'will definitely do', or 'is bound to happen'.",
     "longExplanation": "The pattern Verb ないではおかない indicates that something definitely occurs as a logical or emotional consequence. It can be translated as 'cannot not do', 'can’t help but do', or 'will inevitably do'. The verb is put in the negative form followed by ないではおかない.",
@@ -23070,7 +23070,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_138",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないではすまない",
     "title": "Verb ないではすまない (Verb nai dewa sumanai)",
     "shortExplanation": "'Cannot end without doing', 'must do'—an unavoidable moral or social necessity.",
     "longExplanation": "The grammar Verb ないではすまない expresses that something must be done (often for moral, social, or personal reasons) and cannot be left undone. It implies an obligation or inevitability, akin to 'I can't get away without doing it.'",
@@ -23102,7 +23102,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_139",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないまでも",
     "title": "Verb ないまでも (Verb nai made mo)",
     "shortExplanation": "'Even if not to the extent of...', 'although not completely...'.",
     "longExplanation": "The pattern ないまでも is used when acknowledging that something doesn’t reach a certain extreme, but at least some part or degree of it applies. Often translated as 'even if not entirely...' or 'though not as far as...'.",
@@ -23134,7 +23134,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_140",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないものだろうか",
     "title": "Verb ないものだろうか (Verb nai mono darou ka)",
     "shortExplanation": "Expressing hope or wonder if something can be done: 'Isn't there a way...?', 'Can't we...?'",
     "longExplanation": "This grammar point is used when the speaker expresses the hope, wish, or wonder if an action could be possible. It creates the nuance of 'Isn't there some way...?' or 'Can't I/you/we...?' in English, often with the negative potential form.",
@@ -23166,7 +23166,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_141",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ないものでもない",
     "title": "Verb ないものでもない (Verb nai mono demo nai)",
     "shortExplanation": "Expresses the idea that it's not entirely impossible or non-existent: 'It's not that I don't...', 'It's not that there aren't...'",
     "longExplanation": "The grammar point Verbないものでもない is used to express that a situation is not completely impossible or nonexistent. Literally, it can be translated as 'it's not that there aren't...' or 'it's not that I never...'. It implies that some possibility or partial truth exists.",
@@ -23198,7 +23198,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_142",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb の ない Noun",
     "title": "Verb の ない Noun (~ no nai ~)",
     "shortExplanation": "Used to modify a noun with a negative verb form; 'a Noun without (Verb)'.",
     "longExplanation": "VerbのないNoun modifies a noun by describing the absence of the verb's action. It indicates 'a Noun where the action does not happen' or 'a Noun without that action.'",
@@ -23230,7 +23230,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_143",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ば きりがない",
     "title": "Verb ば きりがない (〜ba kiri ga nai)",
     "shortExplanation": "Indicates there's no end once you start listing, doing, or saying something: 'If one starts to..., there will be no end.'",
     "longExplanation": "The pattern ～ばきりがない is used when expressing that if you start an action—like listing examples or complaining—there is no end. It literally means 'if (you) do X, there's no limit/end.'",
@@ -23262,7 +23262,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_144",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb もしないで",
     "title": "Verb もしないで (~ mo shinai de)",
     "shortExplanation": "Means 'without even doing'.",
     "longExplanation": "This pattern is used to express that one has not done (or not even tried to do) some action before proceeding to do something else. It emphasizes doing something 'without even' doing the prior action.",
@@ -23294,7 +23294,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_145",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb やしない",
     "title": "Verb やしない (~ yashinai)",
     "shortExplanation": "Expresses a strong denial or refusal: 'I would never...', 'No way I would...'.",
     "longExplanation": "This grammar adds a nuance of strong denial or dismissal of the idea that the speaker (or someone) would do the action. Formed by adding やしない to the verb's stem, it often appears in casual or spoken language.",
@@ -23326,7 +23326,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_146",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb よう",
     "title": "Verb よう (~ you / ~ you ni)",
     "shortExplanation": "Expresses 'the way/manner of doing something' or 'in order to / so that / try to'.",
     "longExplanation": "This usage of よう most commonly appears as 「Verb辞書形 + ように」. It can mean 'in order to do something', 'so that something happens', or 'in the way someone does something'. It is also used in expressions like ～ようにする (to make an effort to) or ～ように言う (to tell someone to do something).",
@@ -23358,7 +23358,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_147",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようか Verbるまいか",
     "title": "Verb ようか Verbるまいか (Verb you ka Verb ru mai ka)",
     "shortExplanation": "Expresses indecision: 'Should I do it or not?'.",
     "longExplanation": "This grammar shows hesitation about whether to do something or not. The volitional form plus まい (negative volitional) suggests an internal debate about two opposite choices of the *same* verb.",
@@ -23390,7 +23390,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_148",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようが Verb るまいが",
     "title": "Verb ようが Verb るまいが (Verb you ga Verb ru mai ga)",
     "shortExplanation": "Expresses 'whether or not', 'no matter if something happens or not'.",
     "longExplanation": "Verbようが Verbるまいが indicates that whatever happens—whether the action is done or not—the outcome remains unchanged or the speaker's stance remains the same.",
@@ -23422,7 +23422,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_149",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようがない",
     "title": "Verb ようがない (〜you ga nai)",
     "shortExplanation": "Expresses 'no way to do something,' 'impossible to do'.",
     "longExplanation": "〜ようがない is used to say that there's no way or method to do something, even if you wanted to.",
@@ -23454,7 +23454,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_150",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようと Verbる まいと",
     "title": "Verb ようと Verbる まいと (Verb you to Verb ru mai to)",
     "shortExplanation": "This structure indicates that regardless of whether one does (verb) or not, the outcome/attitude remains unchanged.",
     "longExplanation": "The expression 'Verb-volitional form + と + Verb-negative volitional (～まい) + と' means 'regardless of whether one does X or not, it doesn't change the situation'. It shows the speaker's firm stance or the unchanging nature of some outcome.",
@@ -23486,7 +23486,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_151",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようにも",
     "title": "Verb ようにも (〜you ni mo)",
     "shortExplanation": "Used to express 'even though one wants to do something, one can't for some reason'.",
     "longExplanation": "The ～ようにも grammar point indicates that a person wants or tries to do something (volitional form), but for some reason cannot. Often, there's a second clause explaining what prevents the action.",
@@ -23518,7 +23518,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_152",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようにも Verb れない",
     "title": "Verb ようにも Verb れない (〜you ni mo 〜renai)",
     "shortExplanation": "Expresses the inability to do something even if one wants/tries.",
     "longExplanation": "This grammar shows that you want (or try) to do something (volitional form), but cannot due to some obstacle. Often it appears as 'Verb-volitional + にも + Verb (potential negative)' or simply 'Verb-volitional + にも + (reason you can't)'.",
@@ -23550,7 +23550,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verb_153",
     "language": "ja",
-    "pattern": "Verb",
+    "pattern": "Verb ようもない",
     "title": "Verb ようもない (~you mo nai)",
     "shortExplanation": "Expresses 'it's impossible to do something'.",
     "longExplanation": "～ようもない typically attaches to the verb's ます-stem, adding ようもない to indicate that there is 'no way' or 'no method' to perform the action. It’s the same nuance as 'Verbようがない' in many references.",
@@ -23582,7 +23582,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_154",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる がままに",
     "title": "Verbる がままに (〜ga mama ni)",
     "shortExplanation": "Expresses 'letting something happen as it is'; 'just as something does'.",
     "longExplanation": "がままに describes an action happening exactly 'as is,' without intervention or change, often suggesting doing something passively or naturally.",
@@ -23614,7 +23614,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_155",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる が早いか",
     "title": "Verbる が早いか (verb-ru ga hayai ka)",
     "shortExplanation": "Expresses 'as soon as...' or 'the moment when...'.",
     "longExplanation": "Verbる が早いか indicates that something happens immediately after something else. It's similar to 'as soon as...' or 'no sooner than...'.",
@@ -23646,7 +23646,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_156",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる くらいなら",
     "title": "Verbる くらいなら (〜ru kurai nara)",
     "shortExplanation": "Expresses preference to avoid something: 'rather than...', 'if it comes to doing X, I'd rather...'.",
     "longExplanation": "This grammar is used when the speaker would rather not do something or chooses another option rather than face the stated action. It’s often translated as 'rather than... I'd prefer...' or 'if it comes down to doing X, I'd rather...'.",
@@ -23678,7 +23678,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_157",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる こと なし に",
     "title": "Verbる こと なし に (Verb-ru koto nashi ni)",
     "shortExplanation": "Used to express 'without doing something'.",
     "longExplanation": "Verbることなしに indicates doing something else 'without' performing the stated action. It can imply skipping or omitting the verb action entirely.",
@@ -23710,7 +23710,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_158",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる ことのないように",
     "title": "Verbる ことのないように (Verb-ru koto no nai you ni)",
     "shortExplanation": "Expresses the desire or effort to prevent something: 'so as not to...', 'to avoid...'.",
     "longExplanation": "Verbる ことのないように is used to show that one is trying or intending to prevent some action from happening. It's like 'so that this doesn't happen' or 'in order not to...'.",
@@ -23742,7 +23742,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_159",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる ときりがない",
     "title": "Verbる ときりがない (verb-ru to kiri ga nai)",
     "shortExplanation": "Used to indicate that something can go on endlessly or without limits.",
     "longExplanation": "The ～るときりがない grammar point is used to express that once you start doing the verb, there’s no end or limit. The phrase 'きりがない' means 'no end' or 'endless.'",
@@ -23774,7 +23774,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_160",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる ともなく Verb",
     "title": "Verbる ともなく Verb (Verb-ru tomonaku Verb)",
     "shortExplanation": "Used to express 'without a particular intention', 'unconsciously', or 'before one knows it'.",
     "longExplanation": "The phrase VerbるともなくVerb indicates doing something unintentionally or unconsciously— you just find yourself doing it without a clear aim or intention.",
@@ -23806,7 +23806,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_161",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる ともなしに Verb",
     "title": "Verbる ともなしに Verb (Verb-ru tomonashi ni Verb)",
     "shortExplanation": "Expresses doing something unintentionally or without conscious thought.",
     "longExplanation": "VerbるともなしにVerb is used to show that you do some action without particularly intending to. Often you ‘end up doing’ something by habit or casually.",
@@ -23838,7 +23838,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_162",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる なり",
     "title": "Verbる なり (Verb-ru nari)",
     "shortExplanation": "Expresses 'as soon as' or 'the moment'.",
     "longExplanation": "Verbるなり indicates that the following action happens immediately after the verb action. It can be translated as 'no sooner than...', 'as soon as...', or 'the moment...'.",
@@ -23870,7 +23870,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_163",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる にとどまらず～も",
     "title": "Verbる にとどまらず～も (Verb-ru ni todomarazu ~ mo)",
     "shortExplanation": "Expresses 'not only… but also', 'not limited to…'.",
     "longExplanation": "にとどまらず is used to indicate that something goes beyond just the stated verb or noun. It can be translated as 'not just… but also…' or 'not limited to…'.",
@@ -23902,7 +23902,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_164",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる にはあたらない",
     "title": "Verbる にはあたらない (Verb-ru ni wa ataranai)",
     "shortExplanation": "Used to say 'there is no need to...', 'it’s not necessary to...'.",
     "longExplanation": "Verbる にはあたらない expresses that something is not worth the reaction or there is no need to do the verb. It's somewhat formal and often used in writing.",
@@ -23934,7 +23934,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_165",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる にも",
     "title": "Verbる にも (Verb-ru ni mo)",
     "shortExplanation": "Indicates that doing the verb is impossible or difficult, even if one wants to.",
     "longExplanation": "Verbる にも is often used with an additional clause explaining why the action can’t be done. It can be translated as 'even if (I) want to do X, I can’t (because...)'.",
@@ -23966,7 +23966,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_166",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる にも Verb れない",
     "title": "Verbる にも Verb れない (Verb-ru ni mo Verb-re nai)",
     "shortExplanation": "Expresses: 'Even if I try/want to do something, I cannot.'",
     "longExplanation": "This pattern emphasizes that a person wants or attempts to do something (often in volitional form), but is incapable of doing so. It is often used with potential verbs in negative form: 'Even if I try to ~, I can't ~.'",
@@ -23998,7 +23998,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_167",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる べからざる Noun",
     "title": "Verbる べからざる Noun (Verb-ru bekara zaru Noun)",
     "shortExplanation": "Used to express what should not be done; 'must not', 'should not'.",
     "longExplanation": "The Japanese grammar point Verbる べからざる Noun is used to indicate something that should not be done, or is not allowed to be done. It translates to 'must not' or 'should not' in English. It is often used in formal written Japanese or in formal speeches. It is constructed by using the verb in its dictionary form followed by 'べからざる' and a noun, usually related to behavior or events.",
@@ -24030,7 +24030,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_168",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる べからず",
     "title": "Verbる べからず (〜ru bekara zu)",
     "shortExplanation": "Expresses the idea of 'must not do' or 'should not do'.",
     "longExplanation": "The ～るべからず grammar point is used to express a strong prohibition or firmly established rule. It can be translated as 'must not do' or 'should not do'. It is common in formal or instructive settings (e.g., signs, notices). The formation is straightforward with verbs in dictionary form followed by べからず.",
@@ -24062,7 +24062,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_169",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる べく",
     "title": "Verbる べく (Verb-ru beku)",
     "shortExplanation": "Expresses the meaning of 'in order to', 'for the purpose of'.",
     "longExplanation": "The 'Verbる べく' grammar point is used to indicate a strong intention or purpose of the speaker. It can be translated as 'in order to' or 'for the purpose of' in English. It is more common in written language or formal contexts.",
@@ -24094,7 +24094,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_170",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる べくもない",
     "title": "Verbる べくもない (Verb-ru beku mo nai)",
     "shortExplanation": "Means 'it's impossible to...' or 'there's no way to...'.",
     "longExplanation": "This grammar point is used when you want to express that something is impossible or there is no way to do something. The verb before 'べくもない' should be in its dictionary form.",
@@ -24126,7 +24126,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_171",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる までもない",
     "title": "Verbる までもない (〜ru made mo nai)",
     "shortExplanation": "It's not necessary to the extent of; no need to.",
     "longExplanation": "The 〜るまでもない grammar point is used to express that something is not necessary to the extent of doing that action. It can be translated as 'no need to' in English.",
@@ -24158,7 +24158,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_172",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる ものとする",
     "title": "Verbる ものとする (〜ru mono to suru)",
     "shortExplanation": "Assuming or deciding something as...",
     "longExplanation": "The ～るものとする grammar point is often used in formal or legal contexts to express a decision or assumption. It can be translated as 'it is decided/assumed that...' or 'shall be deemed that...'.",
@@ -24190,7 +24190,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_173",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる や否や",
     "title": "Verbる や否や (Verb-ru ya ina ya)",
     "shortExplanation": "Expresses the idea of 'as soon as', 'the moment...'.",
     "longExplanation": "The grammar point Verbる や否や is used to express something happening immediately after another action or event. It can be translated as 'as soon as...' or 'the moment...'. The verb must be in dictionary form.",
@@ -24222,7 +24222,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_174",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる 始末だ",
     "title": "Verbる 始末だ (〜ru shimatsu da)",
     "shortExplanation": "Indicates a (often unfortunate) result or conclusion of an action.",
     "longExplanation": "The ～る始末だ grammar point expresses the outcome or conclusion of an action, typically a negative or unfortunate result. It can be translated as 'end up...', 'the result is...', or 'the conclusion is...'.",
@@ -24254,7 +24254,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_Verbる_175",
     "language": "ja",
-    "pattern": "Verbる",
+    "pattern": "Verbる 嫌いがある",
     "title": "Verbる 嫌いがある (～ru kirai ga aru)",
     "shortExplanation": "Tendency to do a negative action; have a bad habit of ~.",
     "longExplanation": "The ～る嫌いがある grammar point is used to express a negative tendency or habit. It often carries a critical or disapproving tone and points out someone's habitual action.",
@@ -24318,7 +24318,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_が_177",
     "language": "ja",
-    "pattern": "～が",
+    "pattern": "～が Verb られる",
     "title": "～が Verb られる (〜ga Verb rareru)",
     "shortExplanation": "Expresses potential or ability to do something; 'can', 'able to'.",
     "longExplanation": "The ～が Verb られる grammar pattern generally refers to the potential form of Japanese verbs (i.e., 'can do something'). However, the exact formation depends on the verb group. For most Group 1 (五段) verbs, potential form changes the final -u to -eru (e.g., 書く→書ける). For Group 2 (一段) verbs, you often see ～られる (e.g., 食べる→食べられる). In English, it translates as 'can' or 'able to'.",
@@ -24414,7 +24414,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_がゆえの_180",
     "language": "ja",
-    "pattern": "～がゆえの",
+    "pattern": "～がゆえの Noun",
     "title": "～がゆえの Noun (〜ga yue no Noun)",
     "shortExplanation": "Expresses the reason or cause for something; 'because of', 'due to'.",
     "longExplanation": "The ～がゆえの Noun pattern is used to describe a noun that exists or occurs due to some cause. It is often used in more literary or formal contexts.",
@@ -24446,7 +24446,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_から_181",
     "language": "ja",
-    "pattern": "～から",
+    "pattern": "～から Noun に 至る まで",
     "title": "～から Noun に 至る まで (〜kara 〜ni itaru made)",
     "shortExplanation": "Expressing range from one thing to another; 'from...to', 'ranging from...to'.",
     "longExplanation": "The ～から〜に至るまで grammar point emphasizes a range or scope extending from one extreme to another. It can be translated as 'from...to...' or 'ranging from...to...' in English. It can apply to people, places, times, objects, and so on.",
@@ -25406,7 +25406,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_と言わんばかりの_211",
     "language": "ja",
-    "pattern": "～と言わんばかりの",
+    "pattern": "～と言わんばかりの Noun",
     "title": "～と言わんばかりの Noun (～to iwan bakari no Noun)",
     "shortExplanation": "Expresses the concept of 'as if to say'; 'almost says'; 'suggests'.",
     "longExplanation": "The ～と言わんばかりの Noun grammar point is used to express that someone's action or a situation suggests a certain message, even though it is not explicitly said. It can be translated as 'as if to say', 'almost says', or 'suggests'. It is typically used to convey an unspoken message through someone's demeanor or behavior.",
@@ -25470,7 +25470,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_ながらの_213",
     "language": "ja",
-    "pattern": "～ながらの",
+    "pattern": "～ながらの Noun",
     "title": "～ながらの Noun (〜nagara no Noun)",
     "shortExplanation": "Indicates one action or state happening at the same time as the noun in question (e.g. 'dinner while watching TV').",
     "longExplanation": "The ～ながらの Noun grammar point is used to modify a noun by describing an action happening simultaneously. For example, テレビを見ながらの夕食 means 'dinner while watching TV.' It can be translated as 'while ~ing' or 'during ~.'",
@@ -25854,7 +25854,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_のは_225",
     "language": "ja",
-    "pattern": "～のは",
+    "pattern": "～のは Noun ぐらいのものだ",
     "title": "～のは Noun ぐらいのものだ (〜no wa Noun gurai no mono da)",
     "shortExplanation": "Conveys that 'only (Noun) is the case' or 'nothing but (Noun)'.",
     "longExplanation": "The ～のは Noun ぐらいのものだ pattern indicates that something is exclusively or solely that particular Noun, conveying the sense of 'That's the only thing...' or 'There's nothing but...' about a situation.",
@@ -26430,7 +26430,7 @@ export const GRAMMAR_JA: GrammarPattern[] = [
   {
     "id": "ja_n1_足る_243",
     "language": "ja",
-    "pattern": "～足る",
+    "pattern": "～足る Noun",
     "title": "～足る Noun (〜taru Noun)",
     "shortExplanation": "Indicates that something is worthy or sufficient to be called/used as ~; 'worthy of', 'enough to ~'.",
     "longExplanation": "The classical pattern 'Noun + に足る + Noun' or 'Verb + に足る + Noun' means 'something is worthy of or sufficient for ~.' For instance, '信頼に足る人物' means 'a person worthy of trust.' It’s different from the everyday verb 足りる ('to be enough').",

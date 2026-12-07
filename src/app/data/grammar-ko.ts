@@ -198,7 +198,7 @@ export const GRAMMAR_KO: GrammarPattern[] = [
     ]
   },
   {
-    "id": "ko_고_6",
+    "id": "ko_고_6_k1",
     "language": "ko",
     "pattern": "고",
     "title": "고 [go] (And)",
@@ -2566,7 +2566,7 @@ export const GRAMMAR_KO: GrammarPattern[] = [
     ]
   },
   {
-    "id": "ko_게_1",
+    "id": "ko_게_1_k2",
     "language": "ko",
     "pattern": "~게 하다",
     "title": "~게 하다 [ge hada] (Make/let someone do)",
@@ -6054,7 +6054,7 @@ export const GRAMMAR_KO: GrammarPattern[] = [
     ]
   },
   {
-    "id": "ko__110",
+    "id": "ko__110_k2",
     "language": "ko",
     "pattern": "~(으)ㄹ라고",
     "title": "~(으)ㄹ라고 [(eu)llago] (Intend to)",
@@ -10086,7 +10086,7 @@ export const GRAMMAR_KO: GrammarPattern[] = [
     ]
   },
   {
-    "id": "ko_지_118",
+    "id": "ko_지_118_k3",
     "language": "ko",
     "pattern": "~지 않다",
     "title": "~지 않다 [ji anta] (Negative form)",
@@ -18325,7 +18325,7 @@ export const GRAMMAR_KO: GrammarPattern[] = [
     ]
   },
   {
-    "id": "ko_지_61",
+    "id": "ko_지_61_k5",
     "language": "ko",
     "pattern": "~지 않을테니",
     "title": "~지 않을테니 [ji anheulteni] (Won't, wouldn't)",

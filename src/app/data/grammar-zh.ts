@@ -4909,7 +4909,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "regardless of Q. Pinyin: wúlùn/ bùguǎn Q dōu",
     "formation": "wúlùn/ bùguǎn Q dōu",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "无论天气怎么样，我都会去跑步。",
+        "romanization": "Wúlùn tiānqì zěnmeyàng, wǒ dōu huì qù pǎobù.",
+        "translation": "No matter what the weather is like, I will go for a run."
+      },
+      {
+        "sentence": "不管多忙，他每天都会练习中文。",
+        "romanization": "Bùguǎn duō máng, tā měitiān dōu huì liànxí Zhōngwén.",
+        "translation": "No matter how busy he is, he practices Chinese every day."
+      }
+    ]
   },
   {
     "id": "zh_然而_294",
@@ -4920,7 +4931,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "but. Pinyin: rán'ér",
     "formation": "rán'ér",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我们准备了很久，然而结果并不理想。",
+        "romanization": "Wǒmen zhǔnbèi le hěn jiǔ, rán’ér jiéguǒ bìng bù lǐxiǎng.",
+        "translation": "We prepared for a long time; however, the result was not ideal."
+      },
+      {
+        "sentence": "这个方案听起来不错，然而实际操作很困难。",
+        "romanization": "Zhège fāng’àn tīng qǐlái bùcuò, rán’ér shíjì cāozuò hěn kùnnan.",
+        "translation": "This plan sounds good; however, putting it into practice is difficult."
+      }
+    ]
   },
   {
     "id": "zh_同时_298",
@@ -4965,7 +4987,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "and V. Pinyin: bìng/ bìngqiě V",
     "formation": "bìng/ bìngqiě V",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "他完成了作业，并且检查了一遍。",
+        "romanization": "Tā wánchéng le zuòyè, bìngqiě jiǎnchá le yí biàn.",
+        "translation": "He finished his homework and checked it over once."
+      },
+      {
+        "sentence": "我们参观了博物馆，并拍了很多照片。",
+        "romanization": "Wǒmen cānguān le bówùguǎn, bìng pāi le hěn duō zhàopiàn.",
+        "translation": "We visited the museum and took lots of photos."
+      }
+    ]
   },
   {
     "id": "zh_再也_303",
@@ -4993,7 +5026,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "regarding N. Pinyin: duìyú N",
     "formation": "duìyú N",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "对于这个问题，大家的看法不太一样。",
+        "romanization": "Duìyú zhège wèntí, dàjiā de kànfǎ bú tài yíyàng.",
+        "translation": "Regarding this issue, everyone has somewhat different views."
+      },
+      {
+        "sentence": "对于初学者来说，发音非常重要。",
+        "romanization": "Duìyú chūxuézhě lái shuō, fāyīn fēicháng zhòngyào.",
+        "translation": "For beginners, pronunciation is very important."
+      }
+    ]
   },
   {
     "id": "zh_关于N_307",
@@ -5038,7 +5082,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "on the other hand, …. Pinyin: xiāngfǎn，……",
     "formation": "xiāngfǎn，……",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "他并没有生气，相反，还笑了出来。",
+        "romanization": "Tā bìng méiyǒu shēngqì, xiāngfǎn, hái xiào le chūlái.",
+        "translation": "He did not get angry; on the contrary, he laughed."
+      },
+      {
+        "sentence": "运动不会让人更累，相反，它会让你更有精神。",
+        "romanization": "Yùndòng bú huì ràng rén gèng lèi, xiāngfǎn, tā huì ràng nǐ gèng yǒu jīngshén.",
+        "translation": "Exercise does not make you more tired; on the contrary, it energizes you."
+      }
+    ]
   },
   {
     "id": "zh_和跟N相反_314",
@@ -5066,7 +5121,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "probably/perhaps V/A. Pinyin: dàgài/ yěxǔ V/A",
     "formation": "dàgài/ yěxǔ V/A",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "天这么阴，下午大概会下雨。",
+        "romanization": "Tiān zhème yīn, xiàwǔ dàgài huì xiàyǔ.",
+        "translation": "The sky is so overcast; it will probably rain this afternoon."
+      },
+      {
+        "sentence": "他还没回复，也许正在开会。",
+        "romanization": "Tā hái méi huífù, yěxǔ zhèngzài kāihuì.",
+        "translation": "He has not replied yet; maybe he is in a meeting."
+      }
+    ]
   },
   {
     "id": "zh_大概的N_317",
@@ -5094,7 +5160,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "about #. Pinyin: dàgài #",
     "formation": "dàgài #",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "从这里到机场大概三十分钟。",
+        "romanization": "Cóng zhèlǐ dào jīchǎng dàgài sānshí fēnzhōng.",
+        "translation": "It takes about thirty minutes from here to the airport."
+      },
+      {
+        "sentence": "今天来参加活动的大概有五十个人。",
+        "romanization": "Jīntiān lái cānjiā huódòng de dàgài yǒu wǔshí gè rén.",
+        "translation": "About fifty people came to join the event today."
+      }
+    ]
   },
   {
     "id": "zh_偶尔_320",
@@ -5105,7 +5182,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "occasionally. Pinyin: ǒu'ěr",
     "formation": "ǒu'ěr",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我平时自己做饭，偶尔在外面吃。",
+        "romanization": "Wǒ píngshí zìjǐ zuòfàn, ǒu’ěr zài wàimiàn chī.",
+        "translation": "I usually cook at home and occasionally eat out."
+      },
+      {
+        "sentence": "周末我偶尔会去山里散步。",
+        "romanization": "Zhōumò wǒ ǒu’ěr huì qù shānlǐ sànbù.",
+        "translation": "On weekends I occasionally go for a walk in the mountains."
+      }
+    ]
   },
   {
     "id": "zh_由SV_322",
@@ -5116,7 +5204,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V’ed by S. Pinyin: yóu S V",
     "formation": "yóu S V",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "这次会议由王经理主持。",
+        "romanization": "Zhè cì huìyì yóu Wáng jīnglǐ zhǔchí.",
+        "translation": "This meeting is chaired by Manager Wang."
+      },
+      {
+        "sentence": "所有的费用由公司承担。",
+        "romanization": "Suǒyǒu de fèiyòng yóu gōngsī chéngdān.",
+        "translation": "All expenses are covered by the company."
+      }
+    ]
   },
   {
     "id": "zh_进行_324",
@@ -5161,7 +5260,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "with N (as N happens). Pinyin: suízhe N",
     "formation": "suízhe N",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "随着时间推移，他慢慢适应了新生活。",
+        "romanization": "Suízhe shíjiān tuīyí, tā mànmàn shìyìng le xīn shēnghuó.",
+        "translation": "As time passed, he gradually adapted to his new life."
+      },
+      {
+        "sentence": "随着科技的发展，学习外语越来越方便。",
+        "romanization": "Suízhe kējì de fāzhǎn, xuéxí wàiyǔ yuèláiyuè fāngbiàn.",
+        "translation": "With the development of technology, learning foreign languages is getting easier."
+      }
+    ]
   },
   {
     "id": "zh_够_328",
@@ -5274,7 +5384,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "now that. Pinyin: jìrán",
     "formation": "jìrán",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "既然你已经来了，就留下来吃晚饭吧。",
+        "romanization": "Jìrán nǐ yǐjīng lái le, jiù liú xiàlái chī wǎnfàn ba.",
+        "translation": "Since you are already here, stay for dinner."
+      },
+      {
+        "sentence": "既然决定去留学，就应该提前准备好。",
+        "romanization": "Jìrán juédìng qù liúxué, jiù yīnggāi tíqián zhǔnbèi hǎo.",
+        "translation": "Now that you have decided to study abroad, you should prepare in advance."
+      }
+    ]
   },
   {
     "id": "zh_于是_336",
@@ -5285,7 +5406,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "consequently…. Pinyin: yúshì……",
     "formation": "yúshì……",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "外面突然下起大雨，于是我们决定在家看电影。",
+        "romanization": "Wàimiàn tūrán xià qǐ dàyǔ, yúshì wǒmen juédìng zài jiā kàn diànyǐng.",
+        "translation": "It suddenly poured outside, so we decided to watch a movie at home."
+      },
+      {
+        "sentence": "他觉得原来的工作太枯燥，于是辞职去创业了。",
+        "romanization": "Tā juéde yuánlái de gōngzuò tài kūzào, yúshì cízhí qù chuàngyè le.",
+        "translation": "He felt his old job was too dull, so he quit to start a business."
+      }
+    ]
   },
   {
     "id": "zh_因此_338",
@@ -5330,7 +5462,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V up. Pinyin: V qilai",
     "formation": "V qilai",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "大家聊着聊着就笑起来了。",
+        "romanization": "Dàjiā liáo zhe liáo zhe jiù xiào qǐlái le.",
+        "translation": "As everyone kept chatting, they started laughing."
+      },
+      {
+        "sentence": "这首歌听起来非常轻松。",
+        "romanization": "Zhè shǒu gē tīng qǐlái fēicháng qīngsōng.",
+        "translation": "This song sounds very relaxing."
+      }
+    ]
   },
   {
     "id": "zh_想起来_342",
@@ -5341,7 +5484,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "remember, call to mind. Pinyin: xiǎngqilai",
     "formation": "xiǎngqilai",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我突然想起来今天是她的生日。",
+        "romanization": "Wǒ tūrán xiǎng qǐlái jīntiān shì tā de shēngrì.",
+        "translation": "I suddenly remembered that today is her birthday."
+      },
+      {
+        "sentence": "我想不起来把钥匙放在哪儿了。",
+        "romanization": "Wǒ xiǎng bù qǐlái bǎ yàoshi fàng zài nǎr le.",
+        "translation": "I cannot remember where I put my keys."
+      }
+    ]
   },
   {
     "id": "zh_弄AO_344",
@@ -5403,7 +5557,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "must V, must be A. Pinyin: yīdìngyào/ dé V/A",
     "formation": "yīdìngyào/ dé V/A",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "明天有面试，你一定要早点休息。",
+        "romanization": "Míngtiān yǒu miànshì, nǐ yídìng yào zǎodiǎn xiūxi.",
+        "translation": "You have an interview tomorrow, so you must get some early rest."
+      },
+      {
+        "sentence": "这趟火车人很多，我们一定得提前买票。",
+        "romanization": "Zhè tàng huǒchē rén hěn duō, wǒmen yídìng děi tíqián mǎipiào.",
+        "translation": "This train is crowded, so we definitely have to buy tickets early."
+      }
+    ]
   },
   {
     "id": "zh_一定会VA_350",
@@ -5482,7 +5647,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V through N. Pinyin: tōngguò/ yòng N lái V",
     "formation": "tōngguò/ yòng N lái V",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我每天通过看视频来练习听力。",
+        "romanization": "Wǒ měitiān tōngguò kàn shìpín lái liànxí tīnglì.",
+        "translation": "I practice listening every day by watching videos."
+      },
+      {
+        "sentence": "你可以用这个方法记住更多生词。",
+        "romanization": "Nǐ kěyǐ yòng zhège fāngfǎ jìzhù gèng duō shēngcí.",
+        "translation": "You can use this method to memorize more new words."
+      }
+    ]
   },
   {
     "id": "zh_左右_356",
@@ -5493,7 +5669,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "around #. Pinyin: # zuǒyòu",
     "formation": "# zuǒyòu",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我们晚上七点左右在地铁站见吧。",
+        "romanization": "Wǒmen wǎnshang qī diǎn zuǒyòu zài dìtiězhàn jiàn ba.",
+        "translation": "Let us meet at the subway station around seven in the evening."
+      },
+      {
+        "sentence": "这双鞋花了三百块左右。",
+        "romanization": "Zhè shuāng xié huā le sānbǎi kuài zuǒyòu.",
+        "translation": "This pair of shoes cost around 300 yuan."
+      }
+    ]
   },
   {
     "id": "zh_可VA了_359",
@@ -5759,7 +5946,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "# times (of trips). Pinyin: # tàng",
     "formation": "# tàng",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "我下周要出差，去一趟上海。",
+        "romanization": "Wǒ xiàzhōu yào chūchāi, qù yí tàng Shànghǎi.",
+        "translation": "I have a business trip next week and will make a trip to Shanghai."
+      },
+      {
+        "sentence": "这趟公交车直达市中心。",
+        "romanization": "Zhè tàng gōngjiāochē zhídá shìzhōngxīn.",
+        "translation": "This bus route goes straight to downtown."
+      }
+    ]
   },
   {
     "id": "zh_次_377",
@@ -5787,7 +5985,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V2 in order to V1. Pinyin: wèile V1 ér V2",
     "formation": "wèile V1 ér V2",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "为了通过考试，他每天努力复习。",
+        "romanization": "Wèile tōngguò kǎoshì, tā měitiān nǔlì fùxí.",
+        "translation": "In order to pass the exam, he studies hard every day."
+      },
+      {
+        "sentence": "许多人为了实现梦想而来到这座城市。",
+        "romanization": "Xǔduō rén wèile shíxiàn mèngxiǎng ér láidào zhè zuò chéngshì.",
+        "translation": "Many people come to this city in order to realize their dreams."
+      }
+    ]
   },
   {
     "id": "zh_为了N而V_381",
@@ -5968,7 +6177,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V out (an outcome is produced). Pinyin: V chūlái",
     "formation": "V chūlái",
     "level": "HSK 4",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "这道题太难了，我算不出来。",
+        "romanization": "Zhè dào tí tài nán le, wǒ suàn bù chūlái.",
+        "translation": "This problem is too hard; I cannot work out the answer."
+      },
+      {
+        "sentence": "你听出来这是谁的声音了吗？",
+        "romanization": "Nǐ tīng chūlái zhè shì shéi de shēngyīn le ma?",
+        "translation": "Did you recognize whose voice this is?"
+      }
+    ]
   },
   {
     "id": "zh_总的来说_393",
@@ -6761,7 +6981,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "maybe. Pinyin: shuōbudìng",
     "formation": "shuōbudìng",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "多试几次，说不定就能成功。",
+        "romanization": "Duō shì jǐ cì, shuōbúdìng jiù néng chénggōng.",
+        "translation": "Try a few more times; maybe you will succeed."
+      },
+      {
+        "sentence": "你带把伞吧，说不定一会儿会下雨。",
+        "romanization": "Nǐ dài bǎ sǎn ba, shuōbúdìng yíhuìr huì xiàyǔ.",
+        "translation": "Bring an umbrella; it might rain in a little while."
+      }
+    ]
   },
   {
     "id": "zh_N似的_441",
@@ -6976,7 +7207,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "contrary to logic. Pinyin: dǎo/ fǎndào",
     "formation": "dǎo/ fǎndào",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "吃了药以后，头疼反倒更厉害了。",
+        "romanization": "Chī le yào yǐhòu, tóuténg fǎndào gèng lìhai le.",
+        "translation": "After taking the medicine, the headache actually got worse."
+      },
+      {
+        "sentence": "他没帮忙，倒添了不少麻烦。",
+        "romanization": "Tā méi bāngmáng, dào tiān le bùshǎo máfan.",
+        "translation": "He did not help; on the contrary, he added a lot of trouble."
+      }
+    ]
   },
   {
     "id": "zh_倒_455",
@@ -7633,7 +7875,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "V up. Pinyin: V qǐ",
     "formation": "V qǐ",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "提起那次旅行，我们都很怀念。",
+        "romanization": "Tí qǐ nà cì lǚxíng, wǒmen dōu hěn huáiniàn.",
+        "translation": "Whenever we mention that trip, we all miss it fondly."
+      },
+      {
+        "sentence": "他弯腰捡起了地上的钱包。",
+        "romanization": "Tā wānyāo jiǎn qǐ le dìshàng de qiánbāo.",
+        "translation": "He bent down and picked up the wallet from the ground."
+      }
+    ]
   },
   {
     "id": "zh_V得过_495",
@@ -7882,7 +8135,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "extremely. Pinyin: jíqí",
     "formation": "jíqí",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "这个地方的风景极其迷人。",
+        "romanization": "Zhège dìfang de fēngjǐng jíqí mírén.",
+        "translation": "The scenery in this place is extremely enchanting."
+      },
+      {
+        "sentence": "在沙漠里，水资源极其宝贵。",
+        "romanization": "Zài shāmò lǐ, shuǐ zīyuán jíqí bǎoguì.",
+        "translation": "In the desert, water resources are extremely precious."
+      }
+    ]
   },
   {
     "id": "zh_其余_511",
@@ -8165,7 +8429,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "once (something happens). Pinyin: yīdàn V",
     "formation": "yīdàn V",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "机会一旦错过，就很难再找到。",
+        "romanization": "Jīhuì yídàn cuòguò, jiù hěn nán zài zhǎodào.",
+        "translation": "Once an opportunity is missed, it is hard to find again."
+      },
+      {
+        "sentence": "一旦做出承诺，就必须信守诺言。",
+        "romanization": "Yídàn zuòchū chéngnuò, jiù bìxū xìnshǒu nuòyán.",
+        "translation": "Once you make a promise, you must keep your word."
+      }
+    ]
   },
   {
     "id": "zh_难免_529",
@@ -8295,7 +8570,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "thankfully…. Pinyin: xìngkuī……",
     "formation": "xìngkuī……",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "幸亏你提醒了我，不然我就忘了带护照。",
+        "romanization": "Xìngkuī nǐ tíxǐng le wǒ, bùrán wǒ jiù wàng le dài hùzhào.",
+        "translation": "Thankfully you reminded me; otherwise I would have forgotten my passport."
+      },
+      {
+        "sentence": "幸亏赶上了最后一班车，否则只能走回去了。",
+        "romanization": "Xìngkuī gǎnshàng le zuìhòu yì bān chē, fǒuzé zhǐnéng zǒu huíqù le.",
+        "translation": "Thankfully we caught the last bus; otherwise we would have had to walk back."
+      }
+    ]
   },
   {
     "id": "zh_行动_538",
@@ -8306,7 +8592,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "activity, action. Pinyin: xíngdòng",
     "formation": "xíngdòng",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "与其空谈，不如立刻采取行动。",
+        "romanization": "Yǔqí kōngtán, bùrú lìkè cǎiqǔ xíngdòng.",
+        "translation": "Rather than empty talk, it is better to take action right away."
+      },
+      {
+        "sentence": "大家的行动证明了这个计划很有效。",
+        "romanization": "Dàjiā de xíngdòng zhèngmíng le zhège jìhuà hěn yǒuxiào.",
+        "translation": "Everyone’s actions proved that this plan is very effective."
+      }
+    ]
   },
   {
     "id": "zh_行动_540",
@@ -8385,7 +8682,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "toward. Pinyin: cháo",
     "formation": "cháo",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "她朝我微笑着挥了挥手。",
+        "romanization": "Tā cháo wǒ wēixiào zhe huī le huī shǒu.",
+        "translation": "She smiled and waved toward me."
+      },
+      {
+        "sentence": "沿着这条路一直朝北走就到了。",
+        "romanization": "Yánzhe zhè tiáo lù yìzhí cháo běi zǒu jiù dào le.",
+        "translation": "Walk straight north along this road and you will get there."
+      }
+    ]
   },
   {
     "id": "zh_朝_546",
@@ -8821,7 +9129,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "indeed. Pinyin: díquè",
     "formation": "díquè",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "这家餐厅的菜的确名不虚传。",
+        "romanization": "Zhè jiā cāntīng de cài díquè míngbùxūchuán.",
+        "translation": "The food at this restaurant truly lives up to its reputation."
+      },
+      {
+        "sentence": "你提出的建议的确很有道理。",
+        "romanization": "Nǐ tíchū de jiànyì díquè hěn yǒu dàolǐ.",
+        "translation": "The suggestion you raised indeed makes a lot of sense."
+      }
+    ]
   },
   {
     "id": "zh_嗯_573",
@@ -9053,7 +9372,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "Instead of… it’s better to…. Pinyin: yǔqí……( dǎo) bùrú……",
     "formation": "yǔqí……( dǎo) bùrú……",
     "level": "HSK 5",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "与其在这里干等，倒不如先去吃点东西。",
+        "romanization": "Yǔqí zài zhèlǐ gānděng, dàobùrú xiān qù chī diǎn dōngxi.",
+        "translation": "Instead of waiting around here, it is better to go grab something to eat first."
+      },
+      {
+        "sentence": "与其抱怨环境，不如努力改变自己。",
+        "romanization": "Yǔqí bàoyuàn huánjìng, bùrú nǔlì gǎibiàn zìjǐ.",
+        "translation": "Rather than complaining about the environment, it is better to work on changing yourself."
+      }
+    ]
   },
   {
     "id": "zh_总之_588",
@@ -10832,7 +11162,18 @@ export const GRAMMAR_ZH: GrammarPattern[] = [
     "longExplanation": "rather than V, it’s better to V. Pinyin: ( yǔqí) V dǎo bùrú V",
     "formation": "( yǔqí) V dǎo bùrú V",
     "level": "HSK 6",
-    "examples": []
+    "examples": [
+      {
+        "sentence": "与其花钱买新的，倒不如把旧的修好。",
+        "romanization": "Yǔqí huāqián mǎi xīn de, dàobùrú bǎ jiù de xiūhǎo.",
+        "translation": "Rather than spending money on a new one, it is better to repair the old one."
+      },
+      {
+        "sentence": "与其整天担心失败，倒不如大胆尝试一次。",
+        "romanization": "Yǔqí zhěngtiān dānxīn shībài, dàobùrú dàdǎn chángshì yí cì.",
+        "translation": "Rather than worrying about failure all day, it is better to give it a bold try."
+      }
+    ]
   },
   {
     "id": "zh_以免_695",

@@ -14789,5 +14789,105 @@ export const GRAMMAR_KO_VI: Record<string, GrammarTranslation> = {
         "translation": "Giá mà mình đã luyện tập nhiều hơn nữa thì tốt biết bao, có như vậy thì thành tích của mình mới tiến bộ vượt bậc hơn."
       }
     ]
+  },
+  "ko_고_6_k1": {
+    "title": "고 (Và, rồi)",
+    "shortExplanation": "Liên từ nối hai hay nhiều mệnh đề hoặc hành động ngang hàng; tương đương với \"và\", \"rồi\".",
+    "longExplanation": "\"고\" gắn vào thân động từ hoặc tính từ để liệt kê các hành động, sự việc hay trạng thái nối tiếp nhau hoặc đồng thời, tương tự \"và\" trong tiếng Việt.",
+    "formation": "Thân động từ/tính từ + 고 + Mệnh đề sau",
+    "examples": [
+      {
+        "translation": "Hôm nay tôi đi học, học bài và ăn trưa cùng bạn bè."
+      },
+      {
+        "translation": "Anh ấy nhảy múa, ca hát và vui chơi rất thích thú."
+      },
+      {
+        "translation": "Tôi về nhà, làm bài tập rồi đọc sách."
+      },
+      {
+        "translation": "Chúng tôi ăn trưa xong rồi đi xem phim."
+      }
+    ]
+  },
+  "ko_게_1_k2": {
+    "title": "~게 하다 (Khiến / để / bắt ai đó làm gì)",
+    "shortExplanation": "Cấu trúc sai khiến diễn tả việc yêu cầu, cho phép hoặc khiến người khác làm một hành động.",
+    "longExplanation": "\"~게 하다\" gắn sau thân động từ hoặc tính từ để tạo câu sai khiến, biểu thị chủ ngữ khiến, bắt buộc hoặc cho phép đối tượng khác thực hiện hành động hoặc đạt trạng thái nào đó.",
+    "formation": "Thân động từ/tính từ + 게 하다",
+    "examples": [
+      {
+        "translation": "Mẹ bắt tôi luyện đàn piano mỗi ngày một tiếng."
+      },
+      {
+        "translation": "Giáo viên bắt học sinh học bài vì nghĩ đó là cách duy nhất để đạt điểm cao."
+      },
+      {
+        "translation": "Bố khiến tôi phải suy nghĩ về việc này. Việc này cần một quyết định quan trọng."
+      },
+      {
+        "translation": "Tôi đã bảo bạn mình nói rằng cậu ấy sẽ đi Seoul. Anh ấy cần biết thông tin đó."
+      }
+    ]
+  },
+  "ko__110_k2": {
+    "title": "~(으)ㄹ라고 (Định làm gì — khẩu ngữ)",
+    "shortExplanation": "Biến thể khẩu ngữ của ~(으)려고, diễn tả ý định hoặc kế hoạch làm một việc gì đó.",
+    "longExplanation": "\"~(으)ㄹ라고\" là dạng nói thân mật của \"~(으)려고\", gắn vào thân động từ để nêu mục đích hoặc dự định của người nói. Thân kết thúc bằng nguyên âm hoặc ㄹ dùng ㄹ라고; có patchim khác dùng 을라고.",
+    "formation": "Thân động từ + ㄹ라고 / 을라고",
+    "examples": [
+      {
+        "translation": "Anh ấy đặt báo thức vì định dậy sớm vào sáng mai."
+      },
+      {
+        "translation": "Jimin đang luyện tập mỗi ngày với ý định vô địch giải bóng đá."
+      },
+      {
+        "translation": "Seoyeon đang lên kế hoạch mua nhà vì dự định kết hôn."
+      },
+      {
+        "translation": "Tháng này tôi đang tiết kiệm tiền vì định mua một chiếc xe mới."
+      }
+    ]
+  },
+  "ko_지_118_k3": {
+    "title": "~지 않다 (Phủ định dài: không...)",
+    "shortExplanation": "Dạng phủ định dài dùng sau thân động từ hoặc tính từ, mang nghĩa \"không\".",
+    "longExplanation": "\"~지 않다\" là cấu trúc phủ định chuẩn (tương đương \"안 + V/A\") dùng được cho cả động từ lẫn tính từ, thường tạo sắc thái trang trọng hoặc rõ ràng hơn trong cả văn nói và văn viết.",
+    "formation": "Thân động từ/tính từ + 지 않다",
+    "examples": [
+      {
+        "translation": "Mỗi sáng tôi không ăn cơm sáng, thay vào đó tôi ăn trái cây."
+      },
+      {
+        "translation": "Bà tôi không sống ở Hàn Quốc mà sống ở Mỹ."
+      },
+      {
+        "translation": "Tôi không thích những tình huống như thế này, nó khiến tôi căng thẳng."
+      },
+      {
+        "translation": "Bạn không biết người đó sao? Ông ấy là giáo viên nổi tiếng ở trường chúng tôi."
+      }
+    ]
+  },
+  "ko_지_61_k5": {
+    "title": "~지 않을테니 (Vì sẽ không... nên...)",
+    "shortExplanation": "Diễn tả sự dự đoán hoặc đảm bảo chắc chắn rằng một việc sẽ không xảy ra, làm căn cứ trấn an hoặc khuyên nhủ ở vế sau.",
+    "longExplanation": "\"~지 않을테니\" kết hợp phủ định \"~지 않다\" với \"~(으)ㄹ 테니\", dùng khi người nói tin chắc điều gì đó sẽ không xảy ra để đưa ra lời khuyên, đề nghị hoặc trấn an người nghe.",
+    "formation": "Thân động từ/tính từ + 지 않을테니",
+    "examples": [
+      {
+        "translation": "Cơm sẽ không nguội đâu nên cứ từ từ mà đến nhé."
+      },
+      {
+        "translation": "Trời sẽ không nóng lên nữa đâu nên hôm nay không cần mặc áo dài tay đâu."
+      },
+      {
+        "translation": "Bài này sẽ không quá khó đâu nên đừng lo lắng nhé."
+      },
+      {
+        "translation": "Anh ấy sẽ không tìm cậu đâu nên cứ yên tâm đi."
+      }
+    ]
   }
 };
