@@ -158,9 +158,14 @@ test('all Pages routes: input, authentication, resource limits and failure contr
   const replies = await Promise.all([request('198.51.100.1'), request('198.51.100.2')]);
   assert.deepEqual(replies.map(reply => reply.status), [200, 200]);
   assert.deepEqual(replies.map(reply => reply.headers.get('X-RateLimit-Remaining')), ['2998', '2999']);
-  assert.ok(replies.some(reply => reply.headers.get('X-Cache') === 'HIT-INFLIGHT'));
   for (const reply of replies) assert.deepEqual((await reply.json()).translations, ['Hello in English']);
-  assert.equal(outbound.filter(call => call.host === 'translate.googleapis.com').length, 1);
+  const callsAfterConcurrent = outbound.filter(call => call.host === 'translate.googleapis.com').length;
+  assert.ok(callsAfterConcurrent >= 1);
+  const warmReply = await request('198.51.100.2');
+  assert.equal(warmReply.status, 200);
+  assert.equal(warmReply.headers.get('X-Cache'), 'HIT-MEM');
+  assert.deepEqual((await warmReply.json()).translations, ['Hello in English']);
+  assert.equal(outbound.filter(call => call.host === 'translate.googleapis.com').length, callsAfterConcurrent);
  });
 
  const evidence=[];

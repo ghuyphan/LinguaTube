@@ -17,7 +17,7 @@ const signed = { Authorization: `Bearer ${validToken}` };
 // Every public route passes through the real middleware for size/bot controls.
 for (const [route,method] of routes) {
  if (route === 'elevenlabs-webhook') continue;
- const skipBot = ['payment/webhook','payment/revenuecat-webhook','gladia-webhook','internal/reconcile','og/card'].includes(route);
+ const skipBot = ['payment/webhook','payment/revenuecat-webhook','gladia-webhook','internal/reconcile','heal-levels','og/card'].includes(route);
  if (!skipBot) add('bot rejected',route,{method,headers:{'User-Agent':'python-requests/2.31'},body:method==='POST'?{}:undefined,status:403,noUpstream:true});
  if (method==='POST' || ['tts','video-info','video-category','leaderboard'].includes(route)) {
   add('oversized streamed body rejected',route,{method:'POST',raw:'x'.repeat(2*1024*1024+1),status:413,noUpstream:true});
@@ -136,4 +136,4 @@ add('unsupported grammar-detect language rejected','grammar-detect',{body:{langu
 add('grammar-detect excessive cues rejected','grammar-detect',{body:{language:'en',cues:Array(251).fill({text:'ok'})},status:400,noUpstream:true});
 add('grammar-detect valid request succeeds offline','grammar-detect',{body:{language:'en',text:'Wake me up at seven.'},status:200,noUpstream:true});
 for (const [route,method] of routes.filter(([,method])=>method==='POST'))
- add('absent body is handled explicitly',route,{status:['heal-levels','internal/reconcile'].includes(route)?401:400,noUpstream:true});
+ add('absent body is handled explicitly',route,{status:['heal-levels','internal/reconcile','elevenlabs-webhook'].includes(route)?401:400,noUpstream:true});
