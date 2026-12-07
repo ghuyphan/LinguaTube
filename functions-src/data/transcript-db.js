@@ -134,9 +134,9 @@ export async function reserveAiJob(db, { videoId, language, userId = null, clien
  * @param {string} gladiaJobId
  */
 export async function activateAiJob(db, jobId, gladiaJobId) {
-    if (!db || !jobId) return;
+    if (!db || !jobId) return false;
     try {
-        await db.prepare(`
+        const res = await db.prepare(`
             UPDATE ai_transcription_jobs
             SET status = CASE WHEN status = 'queued' THEN 'processing' ELSE status END,
                 gladia_job_id = COALESCE(gladia_job_id, ?),
@@ -145,8 +145,10 @@ export async function activateAiJob(db, jobId, gladiaJobId) {
                 updated_at = strftime('%s', 'now')
             WHERE id = ? AND status NOT IN ('completed', 'failed') AND (gladia_job_id IS NULL OR gladia_job_id = ?)
         `).bind(gladiaJobId, jobId, gladiaJobId).run();
+        return res?.success !== false;
     } catch (err) {
         console.error('[D1] activateAiJob error:', err.message);
+        return false;
     }
 }
 
@@ -168,6 +170,8 @@ export const ASR_SUBMISSION_TIMEOUT_MESSAGE = 'Could not confirm AI transcriptio
 
 export const SCRIBE_UNCONFIRMED_TIMEOUT_SECONDS = 15 * 60;
 export const SCRIBE_ACCEPTED_TIMEOUT_SECONDS = 60 * 60;
+export const GLADIA_UNCONFIRMED_TIMEOUT_SECONDS = 20 * 60;
+export const GLADIA_ACCEPTED_TIMEOUT_SECONDS = 90 * 60;
 
 export async function expireStalledScribeJobs(db, jobId = null) {
     const { results } = await db.prepare(`
@@ -177,13 +181,21 @@ export async function expireStalledScribeJobs(db, jobId = null) {
         WHERE id IN (
             SELECT j.id FROM ai_transcription_jobs j
             WHERE (? IS NULL OR j.id=?) AND j.status IN ('queued','processing')
-              AND j.asr_provider='elevenlabs'
+              AND j.asr_provider IN ('elevenlabs', 'gladia')
               AND j.charge_status='confirmed' AND j.refund_status='none'
               AND (
-                  (j.gladia_job_id IS NULL AND j.submission_state IN ('submitting','uncertain')
-                      AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
-                  OR (j.gladia_job_id IS NOT NULL AND j.submission_state='accepted'
-                      AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
+                  (j.asr_provider='elevenlabs' AND (
+                      (j.gladia_job_id IS NULL AND j.submission_state IN ('submitting','uncertain')
+                          AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
+                      OR (j.gladia_job_id IS NOT NULL AND j.submission_state='accepted'
+                          AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
+                  ))
+                  OR (j.asr_provider='gladia' AND (
+                      (j.gladia_job_id IS NULL AND j.submission_state IN ('submitting','uncertain')
+                          AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
+                      OR (j.gladia_job_id IS NOT NULL AND j.submission_state='accepted'
+                          AND COALESCE(j.submission_started_at,j.created_at)<=unixepoch()-?)
+                  ))
               )
               AND (j.ingestion_lease_until IS NULL OR j.ingestion_lease_until<unixepoch())
               AND NOT EXISTS (SELECT 1 FROM gladia_callback_inbox i WHERE i.job_id=j.id AND i.status='pending')
@@ -191,9 +203,12 @@ export async function expireStalledScribeJobs(db, jobId = null) {
         )
         RETURNING id
     `).bind(ASR_SUBMISSION_TIMEOUT, ASR_SUBMISSION_TIMEOUT_MESSAGE, jobId, jobId,
-        SCRIBE_UNCONFIRMED_TIMEOUT_SECONDS, SCRIBE_ACCEPTED_TIMEOUT_SECONDS).all();
+        SCRIBE_UNCONFIRMED_TIMEOUT_SECONDS, SCRIBE_ACCEPTED_TIMEOUT_SECONDS,
+        GLADIA_UNCONFIRMED_TIMEOUT_SECONDS, GLADIA_ACCEPTED_TIMEOUT_SECONDS).all();
     return results || [];
 }
+
+export const expireStalledAsrJobs = expireStalledScribeJobs;
 
 /**
  * Get active job by videoId and language (queued or processing)

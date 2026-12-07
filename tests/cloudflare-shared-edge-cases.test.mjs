@@ -139,12 +139,12 @@ test('optional enrichment preserves metadata and refuses concurrent R2 replaceme
  }};
  assert.equal(await enrichPublishedTranscript(bucket,'abcdefghijk','en'),false);assert.equal(puts,1);
 });
-test('optional enrichment reuses overlapping work and clears ownership after failure',async()=>{
- let release;let reads=0;const gate=new Promise(resolve=>release=resolve);
- const bucket={get:async()=>{reads++;await gate;throw Error('fixture outage');}};
+test('optional enrichment isolates request I/O and returns false cleanly after failure',async()=>{
+ let reads=0;
+ const bucket={get:async()=>{reads++;throw Error('fixture outage');}};
  const one=enrichPublishedTranscript(bucket,'bcdefghijkl','en');const two=enrichPublishedTranscript(bucket,'bcdefghijkl','en');
- release();assert.deepEqual(await Promise.all([one,two]),[false,false]);assert.equal(reads,1);
- assert.equal(await enrichPublishedTranscript(bucket,'bcdefghijkl','en'),false);assert.equal(reads,2);
+ assert.deepEqual(await Promise.all([one,two]),[false,false]);assert.equal(reads,2);
+ assert.equal(await enrichPublishedTranscript(bucket,'bcdefghijkl','en'),false);assert.equal(reads,3);
 });
 test('cleaned transcript timing stays finite, ordered and bounded for repeated multilingual cues',()=>{
  const cues=[];for(let i=0;i<120;i++)cues.push({text:['Hello world.','日本語です。','한국어예요.','中文学习。'][i%4],start:(i%60)*2,duration:10});

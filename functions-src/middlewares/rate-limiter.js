@@ -20,7 +20,6 @@
 // In-memory rate limiting map across warm Worker isolate requests
 // Prevents burning daily Cloudflare KV write quota (1,000 writes/day free limit)
 const memRateLimits = new Map();
-const initializing = new Map();
 
 export const TRANSLATION_RATE_LIMIT = {
     max: { anonymous: 3000, free: 8000, pro: 35000, premium: 100000 },
@@ -71,23 +70,22 @@ export async function consumeRateLimitUnits(cache, clientIP, config, units = 1, 
     // 1. In-memory check (0ms, preserves KV read quota)
     let mem = memRateLimits.get(key);
     if (!mem || now >= mem.resetAt) {
-        let pending = initializing.get(key);
-        if (!pending) {
-            pending = (async () => {
-                let count = 0, resetAt = now + config.windowSeconds * 1000;
-                try {
-                    const stored = await cache?.get(key, 'json');
-                    if (stored && now < stored.resetAt && Number.isFinite(stored.count)) {
-                        count = stored.count; resetAt = stored.resetAt;
-                    }
-                } catch { /* General abuse quotas remain approximate if KV is unavailable. */ }
-                const entry = { count, resetAt, lastKvSync: now, kvKnownCount: count, syncing: null };
-                memRateLimits.set(key, entry);
-                return entry;
-            })().finally(() => initializing.delete(key));
-            initializing.set(key, pending);
+        let count = 0, resetAt = now + config.windowSeconds * 1000;
+        try {
+            const stored = await cache?.get(key, 'json');
+            if (stored && now < stored.resetAt && Number.isFinite(stored.count)) {
+                count = stored.count; resetAt = stored.resetAt;
+            }
+        } catch { /* General abuse quotas remain approximate if KV is unavailable. */ }
+        // Re-check in case another request initialized this isolate bucket while awaiting KV
+        const existing = memRateLimits.get(key);
+        if (existing && now < existing.resetAt) {
+            existing.count = Math.max(existing.count, count);
+            mem = existing;
+        } else {
+            mem = { count, resetAt, lastKvSync: now, kvKnownCount: count, syncing: null };
+            memRateLimits.set(key, mem);
         }
-        mem = await pending;
     }
 
     // 2. Increment in memory
@@ -100,7 +98,8 @@ export async function consumeRateLimitUnits(cache, clientIP, config, units = 1, 
     const blockedPeriodicSync = !allowed && (now - mem.lastKvSync >= 60 * 1000);
     const approachingLimit = allowed && mem.count >= config.max * 0.8 && (now - mem.lastKvSync >= 30 * 1000);
     const midQuotaReached = allowed && mem.count >= config.max * 0.5;
-    const unitThresholdReached = (mem.count - mem.kvKnownCount) >= KV_SYNC_SAMPLE_RATE;
+    const syncStride = Math.min(KV_SYNC_SAMPLE_RATE, Math.max(1, Math.floor(config.max / 2)));
+    const unitThresholdReached = (mem.count - mem.kvKnownCount) >= syncStride;
 
     const shouldSyncKv = cache && (mem.persistFailed || justBreached || blockedPeriodicSync || approachingLimit || (midQuotaReached && unitThresholdReached));
 

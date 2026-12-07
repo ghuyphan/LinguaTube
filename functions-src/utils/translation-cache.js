@@ -26,13 +26,26 @@ const log = (...args) => DEBUG && console.log('[R2 Translations]', ...args);
 const CACHE_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 const CACHE_VERSION = '2';
 
+// Single source of truth for Edge translation target languages
+export const SUPPORTED_TRANSLATION_TARGETS = Object.freeze([
+    'ja', 'zh', 'ko', 'en', 'vi', 'ru', 'de', 'es', 'fr'
+]);
+
+// Excludes strictly Vietnamese letters while allowing French/Spanish/German diacritics (â/ê/ô/é/ä/ö/ü/ñ)
+const STRICTLY_VIETNAMESE_REGEX = /[ăằắẳẵặầấẩẫậềếểễệồốổỗộơờớởỡợưừứửữựđảãạẻẽẹỉĩịỏõọủũụỷỹỵ]/iu;
+const isWesternLatin = text =>
+    SCRIPT_REGEX.latin.test(text) && !SCRIPT_REGEX.nonLatin.test(text) && !STRICTLY_VIETNAMESE_REGEX.test(text);
+
 // Script checks only: enough to reject a cache written in another target language.
 const TARGET_SCRIPT = {
     ja: text => SCRIPT_REGEX.kana.test(text) || SCRIPT_REGEX.han.test(text),
     zh: text => SCRIPT_REGEX.han.test(text) && !SCRIPT_REGEX.kana.test(text),
     ko: text => SCRIPT_REGEX.hangul.test(text),
     ru: text => SCRIPT_REGEX.cyrillic.test(text),
-    en: text => SCRIPT_REGEX.latin.test(text) && !SCRIPT_REGEX.vietnameseAny.test(text) && !SCRIPT_REGEX.nonLatin.test(text)
+    en: text => SCRIPT_REGEX.latin.test(text) && !SCRIPT_REGEX.vietnameseAny.test(text) && !SCRIPT_REGEX.nonLatin.test(text),
+    de: isWesternLatin,
+    es: isWesternLatin,
+    fr: isWesternLatin
 };
 
 /** True unless most translated segments are written in a script other than tgtLang's. */
@@ -181,29 +194,17 @@ export async function getTranslation(bucket, videoId, srcLang, tgtLang) {
  * @param {number} quality - Translation quality percentage (0-100)
  * @param {string} source - Translation provider (default: lingva)
  */
-// Isolate-level write mutex to serialize concurrent Read-Modify-Write operations to R2
-const inFlightSaves = new Map();
-
-export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segments, quality = 100, source = 'lingva', { requireCanonical = false, gzip = false, compact = false } = {}) {
+export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segments, quality = 100, source = 'lingva', { requireCanonical = false, canonicalSegments = null, gzip = false, compact = false } = {}) {
     if (!bucket || !videoId || !segments?.length) return null;
     if (!translationsMatchLanguage(segments, tgtLang)) return null;
 
-    const lockKey = `${videoId}:${srcLang}:${tgtLang}`;
-    const prevLock = inFlightSaves.get(lockKey) || Promise.resolve();
-    let releaseLock;
-    const currentLock = new Promise(resolve => { releaseLock = resolve; });
-    inFlightSaves.set(lockKey, currentLock);
+    const key = `translations/${videoId}/${srcLang}-${tgtLang}.json`;
+    const now = Date.now();
 
     try {
-        await prevLock.catch(() => {});
-
-        const key = `translations/${videoId}/${srcLang}-${tgtLang}.json`;
-        const now = Date.now();
-
-        try {
-            for (let attempt = 0; attempt < 5; attempt++) {
-                // R2 preconditions protect across isolates; the mutex only reduces local contention.
-                const existingObject = await bucket.get(key);
+        for (let attempt = 0; attempt < 5; attempt++) {
+            // R2 ETag conditional writes protect against concurrent Read-Modify-Write races across requests/isolates.
+            const existingObject = await bucket.get(key);
                 const existingData = existingObject ? await readTranscriptObject(existingObject) : null;
                 const cueKey = (seg, idx) => JSON.stringify([
                     Number.isFinite(seg?.start) ? Math.round(seg.start * 1000) : `idx:${idx}`,
@@ -215,10 +216,15 @@ export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segment
                     const segs = obj ? (await readTranscriptObject(obj))?.segments : null;
                     return segs?.length ? { segs, known: new Set(segs.map(cueKey)) } : null;
                 };
-                let canon = await loadCanon('.json');
-                if (!canon || !matches(canon.known)) {
-                    const aiCanon = await loadCanon('.ai.json');
-                    if (aiCanon && matches(aiCanon.known)) canon = aiCanon;
+                let canon = Array.isArray(canonicalSegments) && canonicalSegments.length
+                    ? { segs: canonicalSegments, known: new Set(canonicalSegments.map(cueKey)) }
+                    : null;
+                if (!canon) {
+                    canon = await loadCanon('.json');
+                    if (!canon || !matches(canon.known)) {
+                        const aiCanon = await loadCanon('.ai.json');
+                        if (aiCanon && matches(aiCanon.known)) canon = aiCanon;
+                    }
                 }
                 const canonical = canon?.segs || null;
                 if (requireCanonical && !canonical?.length) return null;
@@ -258,19 +264,11 @@ export async function saveTranslation(bucket, videoId, srcLang, tgtLang, segment
                 if (saved === null) continue;
                 return { segments: finalSegments, quality: computedQuality, validCount, totalCount: finalSegments.length };
             }
-            console.warn('[R2 Translations] Conditional save contention exhausted');
-            return null;
-        } catch (err) {
-            console.error('[R2 Translations] Write error:', err.message);
-            return null;
-        }
-    } finally {
-        if (typeof releaseLock === 'function') {
-            releaseLock();
-        }
-        if (inFlightSaves.get(lockKey) === currentLock) {
-            inFlightSaves.delete(lockKey);
-        }
+        console.warn('[R2 Translations] Conditional save contention exhausted');
+        return null;
+    } catch (err) {
+        console.error('[R2 Translations] Write error:', err.message);
+        return null;
     }
 }
 

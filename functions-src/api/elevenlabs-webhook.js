@@ -4,12 +4,21 @@ import { ASR_SUBMISSION_TIMEOUT } from '../data/transcript-db.js';
 import { readBoundedBody } from '../utils/response-body.js';
 import { jsonResponse } from '../utils/utils.js';
 
-async function verifySignature(bytes, signature, secret) {
-    const params = new URLSearchParams((signature || '').replaceAll(',', '&'));
+function parseSignatureHeader(signature) {
+    if (typeof signature !== 'string' || !signature) return null;
+    const params = new URLSearchParams(signature.replaceAll(',', '&'));
     const timestamp = params.get('t');
     const digest = params.get('v0');
-    if (!secret || !/^\d{1,12}$/.test(timestamp || '') || !/^[a-f0-9]{64}$/i.test(digest || '') ||
-        Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+    if (!/^\d{1,12}$/.test(timestamp || '') || !/^[a-f0-9]{64}$/i.test(digest || '') ||
+        Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) {
+        return null;
+    }
+    return { timestamp, digest };
+}
+
+async function verifySignature(bytes, parsed, secret) {
+    if (!secret || !parsed) return false;
+    const { timestamp, digest } = parsed;
     const encoder = new TextEncoder();
     const prefix = encoder.encode(`${timestamp}.`);
     const message = new Uint8Array(prefix.length + bytes.length);
@@ -23,14 +32,25 @@ async function verifySignature(bytes, signature, secret) {
 export async function onRequestPost(context) {
     const { request, env } = context;
     if (!env.ELEVENLABS_WEBHOOK_SECRET) return jsonResponse({ error: 'Webhook unavailable' }, 503);
+    const parsedSignature = parseSignatureHeader(request.headers.get('elevenlabs-signature'));
+    if (!parsedSignature) {
+        return jsonResponse({ error: 'Unauthorized webhook signature' }, 401);
+    }
+    const contentLength = Number(request.headers.get('Content-Length'));
+    if (Number.isFinite(contentLength) && contentLength > ELEVENLABS_MAX_RESULT_BYTES) {
+        return jsonResponse({ error: 'Payload too large' }, 413);
+    }
     let bytes;
     try {
         bytes = await readBoundedBody(request, AbortSignal.timeout(10000), ELEVENLABS_MAX_RESULT_BYTES);
-    } catch {
+    } catch (error) {
+        if (/too large|limit|exceeded/i.test(error?.message || '')) {
+            return jsonResponse({ error: 'Payload too large' }, 413);
+        }
         return jsonResponse({ error: 'Callback body unavailable' }, 503);
     }
     if (!bytes.length) return jsonResponse({ error: 'Callback body required' }, 400);
-    if (!(await verifySignature(bytes, request.headers.get('elevenlabs-signature'), env.ELEVENLABS_WEBHOOK_SECRET))) {
+    if (!(await verifySignature(bytes, parsedSignature, env.ELEVENLABS_WEBHOOK_SECRET))) {
         return jsonResponse({ error: 'Unauthorized webhook signature' }, 401);
     }
 

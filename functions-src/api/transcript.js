@@ -44,7 +44,7 @@ import { TranscriptService } from '../services/transcript.service.js';
 import { verifyTurnstileToken } from '../services/turnstile.service.js';
 import { playbackAvailability, viewerCountry } from '../services/video-playback.service.js';
 
-const DEBUG = true;
+const DEBUG = false;
 
 function log(...args) { if (DEBUG) console.log('[Transcript API]', ...args); }
 function timer() { const start = Date.now(); return () => Date.now() - start; }
@@ -555,6 +555,12 @@ export async function onRequestPost(context) {
         if (videoEligibilityEnabled(context.env)) {
             const failure = videoEligibilityFailure(error, jsonResponse);
             if (failure) return failure;
+        }
+        if (error?.message === 'DIAMOND_BALANCE_UNAVAILABLE') {
+            return jsonResponse({ success: false, error: 'Diamond balance temporarily unavailable' }, 503, {
+                'Cache-Control': 'no-store',
+                'Retry-After': '15'
+            });
         }
         logError('Transcript', error, { endpoint: 'onRequestPost' });
         return errorResponse(error.message);

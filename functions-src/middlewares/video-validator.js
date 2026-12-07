@@ -2,8 +2,6 @@ import { resolveVerifiedVideoMetadata } from '../services/video-metadata.service
 import { readBoundedBody } from '../utils/response-body.js';
 import { SUPPORTED_LEARNING_LANGUAGES } from '../utils/utils.js';
 
-const inFlightDetails = new Map();
-
 /**
  * Video Validation Utilities
  * Shared validation for language and duration before expensive API calls
@@ -24,13 +22,7 @@ export const MAX_DURATION = {
  * @returns {Promise<{duration: number | null, isLive: boolean}>} Duration in seconds and livestream flag
  */
 export async function fetchYouTubeVideoDetails(videoId) {
-    const existing = inFlightDetails.get(videoId);
-    if (existing) return existing;
-    const pending = loadYouTubeVideoDetails(videoId);
-    if (inFlightDetails.size >= 100) return pending;
-    inFlightDetails.set(videoId, pending);
-    try { return await pending; }
-    finally { if (inFlightDetails.get(videoId) === pending) inFlightDetails.delete(videoId); }
+    return loadYouTubeVideoDetails(videoId);
 }
 
 async function loadYouTubeVideoDetails(videoId) {
@@ -130,37 +122,45 @@ export async function fetchChannelAvatar(authorUrl) {
     }
 
     try {
+        const initialSignal = AbortSignal.timeout(4500);
         const res = await fetch(cleanUrl, {
             headers: {
                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
                 'Accept': 'text/html'
             },
-            signal: AbortSignal.timeout(4500),
+            signal: initialSignal,
             redirect: 'manual'
         });
         let targetRes = res;
+        let readSignal = initialSignal;
         if (res.status >= 300 && res.status < 400) {
             const loc = res.headers.get('location');
+            void res.body?.cancel?.().catch(() => {});
             if (loc && (loc.startsWith('https://www.youtube.com/') || loc.startsWith('https://youtube.com/') || loc.startsWith('/@') || loc.startsWith('/channel/'))) {
                 const targetUrl = loc.startsWith('/') ? `https://www.youtube.com${loc}` : loc;
                 if (targetUrl.includes('/redirect')) return null;
+                readSignal = AbortSignal.timeout(3000);
                 targetRes = await fetch(targetUrl, {
                     headers: {
                         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
                         'Accept': 'text/html'
                     },
-                    signal: AbortSignal.timeout(3000),
+                    signal: readSignal,
                     redirect: 'manual'
                 });
                 if (targetRes.status >= 300 && targetRes.status < 400) {
+                    void targetRes.body?.cancel?.().catch(() => {});
                     return null;
                 }
             } else {
                 return null;
             }
         }
-        if (!targetRes.ok) return null;
-        const html = await targetRes.text();
+        if (!targetRes.ok) {
+            void targetRes.body?.cancel?.().catch(() => {});
+            return null;
+        }
+        const html = new TextDecoder().decode(await readBoundedBody(targetRes, readSignal, 2 * 1024 * 1024));
         const match = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)
             || html.match(/<link\s+rel=["']image_src["']\s+href=["']([^"']+)["']/i);
         if (match && match[1]) {

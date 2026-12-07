@@ -7,8 +7,11 @@ import { jsonResponse, sanitizeVideoId, getRequestJson } from '../utils/utils.js
 import { consumeRateLimit, getClientIdentifier, rateLimitResponse } from '../middlewares/rate-limiter.js';
 import { markVideoEmbedBlocked } from '../data/video-info-db.js';
 import { readBoundedBody } from '../utils/response-body.js';
+import { SimpleLRUCache } from '../utils/cache-manager.js';
 
-const RATE_LIMIT = { max: 30, windowSeconds: 60, keyPrefix: 'video_unplayable' };
+const RATE_LIMIT = { max: 10, windowSeconds: 60, keyPrefix: 'video_unplayable' };
+const VIDEO_COOLDOWN_MS = 5 * 60 * 1000;
+const memCheckedVideos = new SimpleLRUCache(500, VIDEO_COOLDOWN_MS);
 const REPORTABLE_CODES = new Set([100, 101, 150]);
 // Never match country restrictions ("available in your country") or generic "Video unavailable"
 // (which YouTube embed also serves for geo-blocked IPs).
@@ -59,8 +62,22 @@ export async function onRequestPost(context) {
         return jsonResponse({ success: true, videoId, delisted: false }, 200, { 'Cache-Control': 'no-store' });
     }
 
+    if (env?.VOCAB_DB) {
+        const known = await env.VOCAB_DB.prepare('SELECT embed_blocked FROM video_languages WHERE video_id=?')
+            .bind(videoId)
+            .first();
+        if (!known || known.embed_blocked === 1) {
+            return jsonResponse({ success: true, videoId, delisted: false }, 200, { 'Cache-Control': 'no-store' });
+        }
+    }
+
+    if (memCheckedVideos.get(videoId)) {
+        return jsonResponse({ success: true, videoId, delisted: false }, 200, { 'Cache-Control': 'no-store' });
+    }
+
     const reason = await verifyBlocked(videoId, context._fetchImpl);
     if (!reason) {
+        memCheckedVideos.set(videoId, true);
         return jsonResponse({ success: true, videoId, delisted: false }, 200, { 'Cache-Control': 'no-store' });
     }
 

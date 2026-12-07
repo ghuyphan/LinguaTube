@@ -1,7 +1,18 @@
+const IS_CLOUDFLARE_WORKER =
+    globalThis.navigator?.userAgent === 'Cloudflare-Workers' ||
+    typeof globalThis.WebSocketPair !== 'undefined' ||
+    Boolean(globalThis.process?.versions?.workerd);
+
+const TEST_FALLBACK_SUPABASE_URL = (!IS_CLOUDFLARE_WORKER && globalThis.process?.versions?.node)
+    ? 'https://edbkvzviqeulwzcnrrlb.supabase.co'
+    : '';
+
 /** Bounded server-only Supabase REST calls. Mutations are never retried implicitly. */
 export async function serviceRoleRequest(env, path, { method = 'GET', body, prefer, timeoutMs = 5000 } = {}) {
-    if (!env.SUPABASE_SERVICE_ROLE_KEY) throw new Error('Supabase service unavailable');
-    const response = await fetch(`${env.SUPABASE_URL || 'https://edbkvzviqeulwzcnrrlb.supabase.co'}/rest/v1/${path}`, {
+    const rawUrl = env?.SUPABASE_URL || TEST_FALLBACK_SUPABASE_URL;
+    if (!env?.SUPABASE_SERVICE_ROLE_KEY || !rawUrl) throw new Error('Supabase service unavailable');
+    const baseUrl = rawUrl.replace(/\/$/, '');
+    const response = await fetch(`${baseUrl}/rest/v1/${path}`, {
         method,
         headers: {
             apikey: env.SUPABASE_SERVICE_ROLE_KEY,

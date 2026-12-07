@@ -117,25 +117,11 @@ export async function generateDerivedWebhookToken(secretKey, jobId, videoId, lan
 }
 
 /**
- * Constant-time verification of derived webhook token
- * Supports both signatures: (secretKey, jobId, videoId, lang, token) and (token, secretKey, jobId, videoId, lang)
+ * Constant-time verification of derived webhook token:
+ * (secretKey, jobId, videoId, lang, token)
  */
-export async function verifyDerivedWebhookToken(arg1, arg2, arg3, arg4, arg5) {
-    let secretKey, jobId, videoId, lang, token;
-    if (typeof arg5 === 'string') {
-        secretKey = arg1;
-        jobId = arg2;
-        videoId = arg3;
-        lang = arg4;
-        token = arg5;
-    } else {
-        token = arg1;
-        secretKey = arg2;
-        jobId = arg3;
-        videoId = arg4;
-        lang = arg5;
-    }
-
+export async function verifyDerivedWebhookToken(secretKey, jobId, videoId, lang, token) {
+    if (typeof secretKey !== 'string' || typeof jobId !== 'string' || typeof token !== 'string') return false;
     if (!token || !secretKey || !jobId) return false;
     const expected = await generateDerivedWebhookToken(secretKey, jobId, videoId, lang);
     if (!expected || expected.length !== token.length) return false;

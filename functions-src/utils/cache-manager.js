@@ -7,9 +7,8 @@
  * @returns {Promise<any>}
  */
 
-// Module-level warm in-memory cache and in-flight coalescing map (Rule 2: In-Memory First)
+// Module-level warm in-memory cache (Rule 2: In-Memory First)
 const memCache = new Map();
-const inFlightFetches = new Map();
 const MAX_MEM_CACHE_ENTRIES = 500;
 const textEncoder = new TextEncoder();
 
@@ -39,12 +38,9 @@ export function writeKvJson(kv, key, value, { ttlSeconds, maxBytes, context } = 
     return true;
 }
 
-/** Share pending work by cache key within a warm isolate. */
-export function coalesceCacheFetch(key, fetchFn) {
-    if (inFlightFetches.has(key)) return inFlightFetches.get(key);
-    const pending = Promise.resolve().then(fetchFn).finally(() => inFlightFetches.delete(key));
-    inFlightFetches.set(key, pending);
-    return pending;
+/** Execute cache fetch within the caller's request IoContext (never share live I/O across requests). */
+export function coalesceCacheFetch(_key, fetchFn) {
+    return Promise.resolve().then(fetchFn);
 }
 
 function setMemCache(key, data, ttl, timestamp = Date.now()) {

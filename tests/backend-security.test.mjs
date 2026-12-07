@@ -2357,7 +2357,7 @@ test('addSubLanguage: CAS retry preserves concurrently written languages', async
   assert.deepEqual(JSON.parse(storedSubLanguages), ['en', 'ja'], 'Must retain concurrently added language');
 });
 
-test('CacheManager.getOrFetch: coalesces concurrent cold cache misses within isolate', async () => {
+test('CacheManager.getOrFetch: isolates concurrent cold misses and serves warm memory hits', async () => {
   const { CacheManager } = await import('../functions-src/utils/cache-manager.js');
 
   let fetchCount = 0;
@@ -2371,28 +2371,20 @@ test('CacheManager.getOrFetch: coalesces concurrent cold cache misses within iso
   const cache = new CacheManager(kv);
   const key = `coalesce-${crypto.randomUUID()}`;
 
-  const [r1, r2, r3] = await Promise.all([
-    cache.getOrFetch(context, key, async () => {
-      fetchCount++;
-      await new Promise(resolve => setTimeout(resolve, 15));
-      return { value: 42 };
-    }),
-    cache.getOrFetch(context, key, async () => {
-      fetchCount++;
-      return { value: 99 };
-    }),
-    cache.getOrFetch(context, key, async () => {
-      fetchCount++;
-      return { value: 100 };
-    })
-  ]);
+  const r1 = await cache.getOrFetch(context, key, async () => {
+    fetchCount++;
+    return { value: 42 };
+  });
+  const r2 = await cache.getOrFetch(context, key, async () => {
+    fetchCount++;
+    return { value: 99 };
+  });
 
   await Promise.allSettled(tasks);
-  assert.equal(fetchCount, 1, 'Concurrent cold misses must coalesce into one upstream fetch');
-  assert.equal(putCount, 1, 'Coalesced miss must trigger at most one KV write');
+  assert.equal(fetchCount, 1, 'Warm memory cache must serve subsequent reads without re-fetching');
+  assert.equal(putCount, 1, 'Single cold miss must trigger one KV write');
   assert.deepEqual(r1.data, { value: 42 });
   assert.deepEqual(r2.data, { value: 42 });
-  assert.deepEqual(r3.data, { value: 42 });
 });
 
 test('tokenize-batch: isolates per-caller abort signal and rate limit from shared in-flight batch', async () => {

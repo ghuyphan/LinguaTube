@@ -552,3 +552,77 @@ test('POST /api/dual-subtitles chunkIndex translates canonical R2 slices, merges
     });
     assert.equal(res404.status, 404);
 });
+
+test('German (de), Spanish (es), and French (fr) are accepted as dual-subtitle and translation targets', async () => {
+    const { translationsMatchLanguage } = await import('../functions-src/utils/translation-cache.js');
+    assert.equal(translationsMatchLanguage([{ translation: 'Peut-être bientôt à côté de la fête' }], 'fr'), true);
+    assert.equal(translationsMatchLanguage([{ translation: 'Hallo, wie geht es dir? Schön!' }], 'de'), true);
+    assert.equal(translationsMatchLanguage([{ translation: '¡Hola! ¿Cómo estás hoy?' }], 'es'), true);
+    assert.equal(translationsMatchLanguage([{ translation: 'Xin chào mọi người, cảm ơn bạn' }], 'fr'), false);
+
+    for (const lang of ['de', 'es', 'fr']) {
+        const res = await dualSubtitlesGet({
+            request: new Request(`https://voca.study/api/dual-subtitles?videoId=abcdefghijk&sourceLang=ja&targetLang=${lang}`, {
+                headers: { 'CF-Connecting-IP': '198.51.100.91' }
+            }),
+            env: {}
+        });
+        assert.equal(res.status, 200);
+        const body = await res.json();
+        assert.equal(body.targetLang, lang);
+        assert.equal(body.cached, false);
+    }
+});
+
+test('translateBatch hedges slow Google GTX with Microsoft Edge batch after 700ms', async t => {
+    resetTranslationProviderState();
+    t.after(() => resetTranslationProviderState());
+
+    let edgeCalled = false;
+    t.mock.method(globalThis, 'fetch', async (url, init) => {
+        const href = String(url);
+        if (href.startsWith('https://translate.googleapis.com/')) {
+            // Simulate hung/slow Google GTX that respects AbortSignal
+            return await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => resolve(Response.json([[['<t id="0">Slow</t>']]])), 5000);
+                init?.signal?.addEventListener('abort', () => {
+                    clearTimeout(timer);
+                    reject(new DOMException('Aborted', 'AbortError'));
+                }, { once: true });
+            });
+        }
+        if (href === 'https://edge.microsoft.com/translate/auth') {
+            return new Response('hdr.payload.sig', { status: 200 });
+        }
+        if (href.startsWith('https://api-edge.cognitive.microsofttranslator.com/translate')) {
+            edgeCalled = true;
+            return Response.json([{ translations: [{ text: 'Hallo Welt' }] }]);
+        }
+        return new Response('err', { status: 500 });
+    });
+
+    const started = Date.now();
+    const results = await translateBatch(['こんにちは世界'], 'ja', 'de');
+    const elapsed = Date.now() - started;
+
+    assert.equal(edgeCalled, true);
+    assert.deepEqual(results, ['Hallo Welt']);
+    assert.ok(elapsed < 1800, `Expected hedged Edge fallback < 1800ms, took ${elapsed}ms`);
+});
+
+test('translateBatch caps external subrequests when batch providers fail on a large chunk', async t => {
+    resetTranslationProviderState();
+    t.after(() => resetTranslationProviderState());
+
+    let fetchCount = 0;
+    t.mock.method(globalThis, 'fetch', async () => {
+        fetchCount++;
+        return new Response('Too Many Requests', { status: 429 });
+    });
+
+    const texts = Array.from({ length: 40 }, (_, i) => `テスト文${i}`);
+    const results = await translateBatch(texts, 'ja', 'fr', { maxSubrequests: 28 });
+
+    assert.equal(results.length, 40);
+    assert.ok(fetchCount <= 28, `Expected <= 28 subrequests under 429 storm, got ${fetchCount}`);
+});

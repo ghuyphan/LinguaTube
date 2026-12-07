@@ -13,6 +13,8 @@ const COOLDOWN_TTL = 300; // 5 minutes cooldown for failed keys
 // In-memory counter & cooldowns per worker isolate to avoid consuming Cloudflare KV quotas (Rule 2)
 const memKeyIndices = new Map();
 const memKeyCooldowns = new Map(); // cooldownKey -> expiresAt
+const memKeyHealthyUntil = new Map(); // cooldownKey -> expiresAt (60s negative cache for healthy KV checks)
+const HEALTHY_CACHE_TTL_MS = 60 * 1000;
 
 /**
  * Get the next available API key using round-robin rotation
@@ -41,14 +43,11 @@ export async function getNextApiKey(cache, prefix, keys, excludeKeys = []) {
         return candidates[0];
     }
 
-    // Try to get available keys (not in cooldown)
-    const availableKeys = [];
-    for (const key of candidates) {
-        const isInCooldown = await isKeyCoolingDown(cache, prefix, key);
-        if (!isInCooldown) {
-            availableKeys.push(key);
-        }
-    }
+    // Try to get available keys (not in cooldown) in parallel
+    const checks = await Promise.all(
+        candidates.map(async key => ({ key, coolingDown: await isKeyCoolingDown(cache, prefix, key) }))
+    );
+    const availableKeys = checks.filter(c => !c.coolingDown).map(c => c.key);
 
     // If all candidate keys are in cooldown, use the first un-excluded candidate as fallback
     if (availableKeys.length === 0) {
@@ -76,6 +75,7 @@ export async function markKeyRateLimited(cache, prefix, key, cooldownSeconds = C
 
     const keyHash = hashKey(key);
     const cooldownKey = `${prefix}:cooldown:${keyHash}`;
+    memKeyHealthyUntil.delete(cooldownKey);
     memKeyCooldowns.set(cooldownKey, Date.now() + cooldownSeconds * 1000);
 
     if (!cache) return;
@@ -109,17 +109,25 @@ async function isKeyCoolingDown(cache, prefix, key) {
         memKeyCooldowns.delete(cooldownKey);
     }
 
-    // 2. If no cooldowns recorded across the isolate, healthy by default (0 KV reads)
-    if (!cache || memKeyCooldowns.size === 0) {
+    // 1b. Fast in-memory healthy negative cache (avoids repeated KV reads on warm isolates)
+    const healthyExpiry = memKeyHealthyUntil.get(cooldownKey);
+    if (healthyExpiry && now < healthyExpiry) {
+        return false;
+    }
+
+    // 2. Check KV for cross-isolate cooldowns when cache is available
+    if (!cache) {
         return false;
     }
 
     try {
         const value = await cache.get(cooldownKey);
         if (value) {
+            memKeyHealthyUntil.delete(cooldownKey);
             memKeyCooldowns.set(cooldownKey, now + 60 * 1000);
             return true;
         }
+        memKeyHealthyUntil.set(cooldownKey, now + HEALTHY_CACHE_TTL_MS);
         return false;
     } catch {
         return false;
@@ -127,12 +135,16 @@ async function isKeyCoolingDown(cache, prefix, key) {
 }
 
 /**
- * Get a short hash of the key for logging (don't log full keys!)
+ * Get a short non-reversible hash of the key for logging and KV keys (never log raw key characters)
  */
 function hashKey(key) {
     if (!key) return 'unknown';
-    // Use last 6 characters as identifier
-    return key.slice(-6);
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+        h ^= key.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return `k_${(h >>> 0).toString(16).padStart(8, '0')}`;
 }
 
 /**

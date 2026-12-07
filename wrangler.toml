@@ -1,7 +1,10 @@
 name = "lingua-tube"
 pages_build_output_dir = "dist/lingua-tube/browser"
-compatibility_date = "2026-07-30"
+compatibility_date = "2026-11-29"
 compatibility_flags = ["nodejs_compat"]
+
+[placement]
+mode = "smart"
 
 # KV Namespace for caching transcripts
 [[kv_namespaces]]

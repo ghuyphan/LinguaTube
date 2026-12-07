@@ -11,7 +11,6 @@ const MOZHI_INSTANCES = [
 const providerCooldown = new Map();
 let mozhiCursor = 0;
 let edgeTokenCache = { token: null, expiresAt: 0 };
-let edgeTokenInFlight = null;
 
 const isCoolingDown = key => (providerCooldown.get(key) || 0) > Date.now();
 const markCooldown = (key, ms = 60000) => providerCooldown.set(key, Date.now() + ms);
@@ -19,7 +18,6 @@ const markCooldown = (key, ms = 60000) => providerCooldown.set(key, Date.now() +
 export function resetTranslationProviderState() {
     providerCooldown.clear();
     edgeTokenCache = { token: null, expiresAt: 0 };
-    edgeTokenInFlight = null;
 }
 
 function mapEdgeLanguage(lang) {
@@ -36,48 +34,45 @@ async function getEdgeTranslateToken(options) {
         return edgeTokenCache.token;
     }
     if (Date.now() >= options.deadline || options.signal?.aborted) return null;
-    if (!edgeTokenInFlight) {
-        // Decouple shared token fetch from any single caller's AbortSignal/deadline
-        edgeTokenInFlight = (async () => {
-            try {
-                const signal = requestSignal(Date.now() + 2500, 2500);
-                const response = await fetch('https://edge.microsoft.com/translate/auth', {
-                    headers: { 'User-Agent': 'Mozilla/5.0' },
-                    signal,
-                    redirect: 'manual'
-                });
-                if (!response.ok) {
-                    void response.body?.cancel().catch(() => {});
-                    if (response.status === 403 || response.status === 404 || response.status === 429 || response.status >= 500) {
-                        markCooldown('ms:edge');
-                    }
-                    return null;
-                }
-                const token = new TextDecoder().decode(await readBoundedBody(response, signal, 8192)).trim();
-                if (!token || token.split('.').length !== 3) {
-                    markCooldown('ms:edge');
-                    return null;
-                }
-                edgeTokenCache = { token, expiresAt: Date.now() + 5 * 60 * 1000 };
-                providerCooldown.delete('ms:edge');
-                return token;
-            } catch {
-                markCooldown('ms:edge', 30000);
-                return null;
-            }
-        })().finally(() => { edgeTokenInFlight = null; });
+    if (options.budget) {
+        if (options.budget.fetches <= 0) return null;
+        options.budget.fetches--;
     }
-    const token = await edgeTokenInFlight;
-    return (Date.now() >= options.deadline || options.signal?.aborted) ? null : token;
+    try {
+        const signal = requestSignal(options.deadline, 2500, options.signal);
+        const response = await fetch('https://edge.microsoft.com/translate/auth', {
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            signal,
+            redirect: 'manual'
+        });
+        if (!response.ok) {
+            void response.body?.cancel().catch(() => {});
+            if (response.status === 403 || response.status === 404 || response.status === 429 || response.status >= 500) {
+                markCooldown('ms:edge');
+            }
+            return null;
+        }
+        const token = new TextDecoder().decode(await readBoundedBody(response, signal, 8192)).trim();
+        if (!token || token.split('.').length !== 3) {
+            markCooldown('ms:edge');
+            return null;
+        }
+        edgeTokenCache = { token, expiresAt: Date.now() + 5 * 60 * 1000 };
+        providerCooldown.delete('ms:edge');
+        return (Date.now() >= options.deadline || options.signal?.aborted) ? null : token;
+    } catch {
+        markCooldown('ms:edge', 30000);
+        return null;
+    }
 }
 
 /** Batch translate using Microsoft Edge's free Cognitive Translator endpoint (no API key required). */
-export async function translateBatchWithEdge(texts, source, target, { deadline = Date.now() + 20000, signal } = {}) {
+export async function translateBatchWithEdge(texts, source, target, { deadline = Date.now() + 20000, signal, budget } = {}) {
     if (!Array.isArray(texts) || !texts.length || isCoolingDown('ms:edge')) return null;
     const to = mapEdgeLanguage(target);
     if (!to) return null;
     const from = mapEdgeLanguage(source);
-    const options = { deadline, signal };
+    const options = { deadline, signal, budget };
 
     for (let attempt = 0; attempt < 2; attempt++) {
         const token = await getEdgeTranslateToken(options);
@@ -124,6 +119,10 @@ export async function translateBatchWithEdge(texts, source, target, { deadline =
 
 async function fetchTranslationJson(url, init, options, timeout = 3500) {
     if (Date.now() >= options.deadline || options.signal?.aborted) throw new Error('Translation budget exhausted');
+    if (options.budget) {
+        if (options.budget.fetches <= 0) throw new Error('Translation subrequest budget exhausted');
+        options.budget.fetches--;
+    }
     const signal = requestSignal(options.deadline, timeout, options.signal);
     const response = await fetch(url, { ...init, signal, redirect: 'manual' });
     if (!response.ok) {
@@ -134,23 +133,28 @@ async function fetchTranslationJson(url, init, options, timeout = 3500) {
 }
 
 /** One provider order and time budget for dictionary and subtitle callers. */
-export async function translateText(text, source, target, { deadline = Date.now() + 20000, signal } = {}) {
+export async function translateText(text, source, target, { deadline = Date.now() + 20000, signal, budget } = {}) {
     if (!text?.trim()) return '';
     if (source === target) return text;
-    const options = { deadline, signal };
+    const options = { deadline, signal, budget };
     const headers = { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' };
 
-    for (const client of ['gtx', 'dict-chrome-ex']) {
+    const isTaggedBatch = text.startsWith('<t id="');
+    const googleClients = (isTaggedBatch && !isCoolingDown('ms:edge'))
+        ? ['gtx']
+        : ['gtx', 'dict-chrome-ex'];
+
+    for (const client of googleClients) {
         const key = `google:${client}`;
         if (isCoolingDown(key)) continue;
         try {
             const query = new URLSearchParams({ client, sl: source, tl: target, dt: 't', q: text });
             const url = 'https://translate.googleapis.com/translate_a/single';
             let data;
-            const post = () => fetchTranslationJson(url, { method: 'POST', headers, body: query }, options);
+            const post = () => fetchTranslationJson(url, { method: 'POST', headers, body: query }, options, 2200);
             if (query.toString().length > 6000) data = await post();
             else {
-                try { data = await fetchTranslationJson(`${url}?${query}`, { headers }, options); }
+                try { data = await fetchTranslationJson(`${url}?${query}`, { headers }, options, 2200); }
                 catch (error) { if (error.status !== 414) throw error; data = await post(); }
             }
             const value = Array.isArray(data?.[0]) ? data[0].map(item => item?.[0] || '').join('') : '';
@@ -159,7 +163,7 @@ export async function translateText(text, source, target, { deadline = Date.now(
             if (error.status === 302 || error.status === 403 || error.status === 429) markCooldown(key);
         }
     }
-    if (!text.startsWith('<t id="')) {
+    if (!isTaggedBatch) {
         if (!isCoolingDown('ms:edge')) {
             const edgeBatch = await translateBatchWithEdge([text], source, target, options);
             if (edgeBatch?.[0]) return edgeBatch[0];
@@ -226,11 +230,56 @@ export function decodeTaggedTranslations(translatedText, expectedCount) {
     return map;
 }
 
+const HEDGE_DELAY_MS = 700;
+const HEDGE_PENDING = Symbol('hedge_pending');
+
+async function translateChunkGoogle(items, source, target, options) {
+    const translated = await translateText(
+        encodeTaggedTexts(items.map(item => item.text)),
+        source,
+        target,
+        options
+    );
+    const decoded = decodeTaggedTranslations(translated, items.length);
+    const lines = translated?.split(/\n+/).map(line => line.trim()).filter(Boolean) || [];
+    return items.map((item, index) => {
+        const cleanLine = lines[index];
+        const fallback = (decoded.size === 0 && lines.length === items.length && cleanLine && !/<[\s]*\/?t\b/i.test(cleanLine)) ? cleanLine : null;
+        return decoded.get(index) || fallback || null;
+    });
+}
+
+/** Races Google GTX with a 700ms hedged Microsoft Edge batch call. */
+async function translateChunkHedged(items, source, target, { deadline, signal, budget }) {
+    const ctrl = new AbortController();
+    const combined = signal ? AbortSignal.any([signal, ctrl.signal]) : ctrl.signal;
+    const ok = arr => Array.isArray(arr) && arr.some(v => typeof v === 'string' && v.trim());
+
+    const google = translateChunkGoogle(items, source, target, { deadline, signal: combined, budget }).catch(() => null);
+    let timer;
+    try {
+        const fast = await Promise.race([
+            google,
+            new Promise(resolve => { timer = setTimeout(() => resolve(HEDGE_PENDING), HEDGE_DELAY_MS); })
+        ]);
+        if (fast !== HEDGE_PENDING) return fast;
+
+        const edge = translateBatchWithEdge(items.map(i => i.text), source, target, { deadline, signal: combined, budget }).catch(() => null);
+        return await Promise.any([
+            google.then(arr => ok(arr) ? arr : Promise.reject()),
+            edge.then(arr => ok(arr) ? arr : Promise.reject())
+        ]).catch(() => null);
+    } finally {
+        clearTimeout(timer);
+        ctrl.abort();
+    }
+}
+
 /** Preserve positional results, with two chunk workers and five shared recovery slots. */
-export async function translateBatch(texts, source, target, { deadline = Date.now() + 20000, signal } = {}) {
+export async function translateBatch(texts, source, target, { deadline = Date.now() + 20000, signal, maxSubrequests = 36 } = {}) {
     if (!texts?.length) return [];
     if (source === target) return [...texts];
-    const options = { deadline, signal };
+    const options = { deadline, signal, budget: { fetches: maxSubrequests } };
     const results = texts.map(text => text?.trim() ? null : text);
     const chunks = [];
     let chunk = [], size = 0;
@@ -255,33 +304,31 @@ export async function translateBatch(texts, source, target, { deadline = Date.no
             }
         }));
     };
+    const applyChunk = (items, values) => {
+        if (!Array.isArray(values)) return;
+        items.forEach((item, index) => {
+            const value = values[index];
+            if (!results[item.index] && typeof value === 'string' && value.trim()) {
+                results[item.index] = value.trim();
+            }
+        });
+    };
     const worker = async () => {
         while (chunks.length && Date.now() < deadline && !signal?.aborted) {
             const items = chunks.shift();
-            if (!isCoolingDown('google:gtx') || !isCoolingDown('google:dict-chrome-ex')) {
-                const translated = await translateText(encodeTaggedTexts(items.map(item => item.text)), source, target, options);
-                const decoded = decodeTaggedTranslations(translated, items.length);
-                const lines = translated?.split(/\n+/).map(line => line.trim()).filter(Boolean) || [];
-                items.forEach((item, index) => {
-                    const cleanLine = lines[index];
-                    const fallback = (decoded.size === 0 && lines.length === items.length && cleanLine && !/<[\s]*\/?t\b/i.test(cleanLine)) ? cleanLine : null;
-                    results[item.index] = decoded.get(index) || fallback;
-                });
+            const googleReady = !isCoolingDown('google:gtx') || !isCoolingDown('google:dict-chrome-ex');
+            const edgeReady = !isCoolingDown('ms:edge');
+            if (googleReady && edgeReady) {
+                applyChunk(items, await translateChunkHedged(items, source, target, options));
+            } else if (googleReady) {
+                applyChunk(items, await translateChunkGoogle(items, source, target, options));
             }
             let missing = items.filter(item => !results[item.index]);
             if (missing.length && !isCoolingDown('ms:edge') && Date.now() < deadline && !signal?.aborted) {
-                const edgeResults = await translateBatchWithEdge(missing.map(item => item.text), source, target, options);
-                if (Array.isArray(edgeResults)) {
-                    missing.forEach((item, index) => {
-                        const value = edgeResults[index];
-                        if (typeof value === 'string' && value.trim()) {
-                            results[item.index] = value.trim();
-                        }
-                    });
-                    missing = items.filter(item => !results[item.index]);
-                }
+                applyChunk(missing, await translateBatchWithEdge(missing.map(item => item.text), source, target, options));
+                missing = items.filter(item => !results[item.index]);
             }
-            if (missing.length) await recover(missing);
+            if (missing.length && options.budget.fetches > 0) await recover(missing);
         }
     };
     await Promise.all(Array.from({ length: Math.min(2, chunks.length) }, worker));

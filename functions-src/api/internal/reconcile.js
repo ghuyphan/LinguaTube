@@ -33,23 +33,30 @@ export async function onRequestPost({ request, env }) {
             if (outcome === 'confirmed') subscriptions++;
             else subscriptionsDeferred++;
         }
+        const tailDeadline = started + 22000;
         let indexedVideos = 0;
-        try {
-            indexedVideos = await indexPendingVideoSearchText(db);
-        } catch (error) {
-            console.warn('[Recovery] Video search indexing unavailable', { message: error.message });
+        if (Date.now() < tailDeadline) {
+            try {
+                indexedVideos = await indexPendingVideoSearchText(db);
+            } catch (error) {
+                console.warn('[Recovery] Video search indexing unavailable', { message: error.message });
+            }
         }
         let checkedVideoAvailability = 0;
-        try {
-            checkedVideoAvailability = await refreshCatalogVideoAvailability(env);
-        } catch (error) {
-            console.warn('[Recovery] Video availability refresh unavailable', { message: error.message });
+        if (Date.now() < tailDeadline) {
+            try {
+                checkedVideoAvailability = await refreshCatalogVideoAvailability(env);
+            } catch (error) {
+                console.warn('[Recovery] Video availability refresh unavailable', { message: error.message });
+            }
         }
         let videoAssetCleanup = { candidates: 0, purged: 0 };
-        try {
-            videoAssetCleanup = await reconcileRetiredVideoAssets(env);
-        } catch (error) {
-            console.warn('[Recovery] Video asset cleanup deferred', { error: error.name });
+        if (Date.now() < tailDeadline) {
+            try {
+                videoAssetCleanup = await reconcileRetiredVideoAssets(env);
+            } catch (error) {
+                console.warn('[Recovery] Video asset cleanup deferred', { error: error.name });
+            }
         }
         console.log(JSON.stringify({ event: 'backend_recovery', callbacks, refunds, subscriptions, subscriptionsDeferred, indexedVideos, checkedVideoAvailability, videoAssetCleanup, elapsedMs: Date.now()-started }));
         return jsonResponse({ success: true, callbacks, refunds, subscriptions, subscriptionsDeferred }, 200, { 'Cache-Control': 'no-store' });

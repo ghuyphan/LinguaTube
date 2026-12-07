@@ -16,7 +16,7 @@ import {
 } from '../../middlewares/rate-limiter.js';
 import { translateBatch } from '../../providers/lingva.js';
 import { validateAuthToken, getUserTier } from '../../middlewares/auth.js';
-import { translationsMatchLanguage } from '../../utils/translation-cache.js';
+import { translationsMatchLanguage, SUPPORTED_TRANSLATION_TARGETS } from '../../utils/translation-cache.js';
 
 const MAX_BATCH_SIZE = 80;
 const BATCH_CACHE_TTL_SECONDS = 3 * 24 * 3600;
@@ -37,7 +37,6 @@ function setInMemCache(source, target, text, translation) {
 }
 
 const memBatchCache = new SimpleLRUCache(200, BATCH_CACHE_TTL_SECONDS * 1000);
-const inFlightBatches = new Map();
 
 export async function onRequestPost(context) {
     const { request, env } = context;
@@ -56,8 +55,8 @@ export async function onRequestPost(context) {
         }
 
         const texts = body.texts;
-        const source = sanitizeLanguage(body.source, ['ja', 'zh', 'ko', 'en', 'vi', 'ru', 'auto']);
-        const target = sanitizeLanguage(body.target, ['ja', 'zh', 'ko', 'en', 'vi', 'ru']);
+        const source = sanitizeLanguage(body.source, [...SUPPORTED_TRANSLATION_TARGETS, 'auto']);
+        const target = sanitizeLanguage(body.target, SUPPORTED_TRANSLATION_TARGETS);
 
         if (!source || !target) {
             return jsonResponse({ error: 'Invalid source or target language' }, 400);
@@ -143,13 +142,6 @@ export async function onRequestPost(context) {
             });
         }
 
-        const existing = batchKey && inFlightBatches.get(batchKey);
-        if (existing) {
-            return jsonResponse({ translations: await existing }, 200, {
-                'X-Cache': 'HIT-INFLIGHT',
-                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
-            });
-        }
         const run = async () => {
             // 3. Translate only uncached items
             if (uncachedTexts.length > 0) {
@@ -196,18 +188,11 @@ export async function onRequestPost(context) {
             return translations;
         };
 
-        const pending = run();
-        if (batchKey && inFlightBatches.size < 100) {
-            inFlightBatches.set(batchKey, pending);
-        }
-        try {
-            return jsonResponse({ translations: await pending }, 200, {
-                'X-Cache': consumeAmount ? 'MISS' : 'HIT-MEM',
-                ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
-            });
-        } finally {
-            if (inFlightBatches.get(batchKey) === pending) inFlightBatches.delete(batchKey);
-        }
+        const translations = await run();
+        return jsonResponse({ translations }, 200, {
+            'X-Cache': consumeAmount ? 'MISS' : 'HIT-MEM',
+            ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
+        });
 
     } catch (error) {
         console.error('[Translate Batch] Error:', error);

@@ -116,9 +116,13 @@ export function makeConnectionId() {
  */
 async function openWebSocket(url, headers, signal) {
   const g = globalThis;
+  const isCloudflareWorker =
+    g.navigator?.userAgent === 'Cloudflare-Workers' ||
+    typeof g.WebSocketPair !== 'undefined' ||
+    Boolean(g.process?.versions?.workerd);
 
-  // 1. Node.js environment with global WebSocket
-  if (typeof g.process !== 'undefined' && g.process?.versions?.node && typeof g.WebSocket !== 'undefined') {
+  // 1. Node.js environment with global WebSocket (never match workerd nodejs_compat_v2)
+  if (!isCloudflareWorker && typeof g.process !== 'undefined' && g.process?.versions?.node && typeof g.WebSocket !== 'undefined') {
     return new g.WebSocket(url, { headers });
   }
 
@@ -213,8 +217,10 @@ export async function synthesizeEdgeTts(text, options = {}) {
 
   const ws = await openWebSocket(url, headers, signal);
 
+  const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
   return new Promise((resolve, reject) => {
     const audioChunks = [];
+    let totalAudioBytes = 0;
     let isSettled = false;
 
     const timer = setTimeout(() => {
@@ -294,6 +300,12 @@ export async function synthesizeEdgeTts(text, options = {}) {
           const headerStr = new TextDecoder().decode(headerBytes);
           if (headerStr.includes('Path:audio')) {
             const audioData = arrayBuffer.slice(2 + headerLen);
+            totalAudioBytes += audioData.byteLength;
+            if (totalAudioBytes > MAX_AUDIO_BYTES) {
+              cleanup();
+              reject(new Error('Edge TTS audio exceeded size limit'));
+              return;
+            }
             audioChunks.push(audioData);
           }
         }
@@ -306,8 +318,9 @@ export async function synthesizeEdgeTts(text, options = {}) {
     };
 
     const onClose = () => {
-      if (!isSettled && audioChunks.length > 0) {
-        cleanup();
+      if (isSettled) return;
+      cleanup();
+      if (audioChunks.length > 0) {
         const totalLength = audioChunks.reduce((acc, chunk) => acc + chunk.byteLength, 0);
         const result = new Uint8Array(totalLength);
         let offset = 0;
@@ -316,6 +329,8 @@ export async function synthesizeEdgeTts(text, options = {}) {
           offset += chunk.byteLength;
         }
         resolve(result);
+      } else {
+        reject(new Error('Edge TTS WebSocket closed without audio'));
       }
     };
 

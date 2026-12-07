@@ -21,8 +21,9 @@ async function resolveViewerKey(request, env) {
     if (authHeader && authHeader.toLowerCase().startsWith('bearer ')) {
         try {
             const auth = await authenticateIdentity(request, env);
-            const userId = auth?.authenticated && typeof auth?.user?.id === 'string'
-                ? auth.user.id.trim()
+            const rawUserId = auth?.valid ? (auth.userId || auth.user?.id) : null;
+            const userId = typeof rawUserId === 'string'
+                ? rawUserId.trim()
                 : '';
             if (userId) {
                 return `u:${(await sha256Hex(`user:${userId}`)).slice(0, 24)}`;

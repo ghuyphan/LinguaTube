@@ -48,7 +48,7 @@ async function serveStaticFallback(request, env, fallbackPath) {
 }
 
 export async function handleOgCardProxy(context, { fetchImpl = fetch, cacheStorage = null } = {}) {
-  const { request, env, waitUntil } = context;
+  const { request, env } = context;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return jsonResponse({ error: 'Method Not Allowed' }, 405, SECURITY_HEADERS, request);
   }
@@ -114,7 +114,7 @@ export async function handleOgCardProxy(context, { fetchImpl = fetch, cacheStora
         const response = new Response(pngBody, { status: 200, headers });
         if (edgeCache) {
           const putPromise = edgeCache.put(cacheKey, response.clone()).catch(() => {});
-          if (typeof waitUntil === 'function') waitUntil(putPromise);
+          if (typeof context.waitUntil === 'function') context.waitUntil(putPromise);
         }
         return request.method === 'HEAD'
           ? new Response(null, { status: 200, headers })

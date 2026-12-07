@@ -22,7 +22,7 @@ export async function onRequestPost(context) {
     // -------------------------------------------------------------
     let isAuthorized = false;
 
-    // 1. Primary: Svix HMAC-SHA256 Webhook Verification
+    // 1. Primary: Svix HMAC-SHA256 Webhook Verification (fail closed when configured)
     if (env.GLADIA_WEBHOOK_SECRET) {
         const svixId = request.headers.get('svix-id') || request.headers.get('webhook-id');
         const svixTimestamp = request.headers.get('svix-timestamp') || request.headers.get('webhook-timestamp');
@@ -39,10 +39,8 @@ export async function onRequestPost(context) {
         } else {
             console.warn('[Gladia Webhook] Svix verification failed:', svixCheck.reason);
         }
-    }
-
-    // 2. Fallback: Query parameter derived HMAC token verification
-    if (!isAuthorized && queryToken && env.GLADIA_API_KEY && jobId && videoId) {
+    } else if (queryToken && env.GLADIA_API_KEY && jobId && videoId) {
+        // 2. Legacy fallback only when GLADIA_WEBHOOK_SECRET is not configured
         const derivedValid = await verifyDerivedWebhookToken(
             env.GLADIA_API_KEY,
             jobId,

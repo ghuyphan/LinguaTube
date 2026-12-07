@@ -66,7 +66,8 @@ async function invokeTask(origin, secret, task) {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${secret}`,
-                Accept: 'application/json'
+                Accept: 'application/json',
+                'User-Agent': 'VocaMaintenanceCron/1.0'
             },
             redirect: 'manual',
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
@@ -128,6 +129,9 @@ export default {
         });
     },
     async scheduled(controller, env) {
-        await runMaintenance(env, controller?.cron ?? null);
+        const outcome = await runMaintenance(env, controller?.cron ?? null);
+        if (!outcome.ok) {
+            throw new Error(`Maintenance cron failed: ${outcome.reason || 'task_error'}`);
+        }
     }
 };

@@ -147,10 +147,12 @@ export async function ingestGladiaJob(env, jobId, provider = new GladiaProvider(
     }
 }
 
+const MAX_CALLBACK_ATTEMPTS = 12;
+
 export async function recoverGladiaBatch(env, limit = 25, deadline = Date.now() + 8000) {
     const db = env.VOCAB_DB;
     const { results } = await db.prepare(`SELECT * FROM gladia_callback_inbox WHERE status='pending'
-        AND next_attempt<=strftime('%s','now') ORDER BY next_attempt,id LIMIT ?`).bind(Math.min(25, limit)).all();
+        AND attempts < ? AND next_attempt<=strftime('%s','now') ORDER BY next_attempt,id LIMIT ?`).bind(MAX_CALLBACK_ATTEMPTS, Math.min(25, limit)).all();
     let confirmed = 0;
     for (const event of results || []) {
         if (Date.now() >= deadline) break;
@@ -189,8 +191,21 @@ export async function recoverGladiaBatch(env, limit = 25, deadline = Date.now() 
             }
             confirmed++;
         } catch {
-            await db.prepare(`UPDATE gladia_callback_inbox SET attempts=attempts+1,next_attempt=strftime('%s','now')+? WHERE id=? AND status='pending'`)
-                .bind(Math.min(3600, 30 * 2 ** Math.min(event.attempts, 7)), event.id).run();
+            const nextAttempts = (event.attempts || 0) + 1;
+            try {
+                if (nextAttempts >= MAX_CALLBACK_ATTEMPTS) {
+                    // Keep status='pending' (schema CHECK allows only 'pending'|'confirmed');
+                    // attempts >= MAX_CALLBACK_ATTEMPTS excludes this row from future batches.
+                    await db.prepare(`UPDATE gladia_callback_inbox SET attempts=?,next_attempt=strftime('%s','now')+86400 WHERE id=? AND status='pending'`)
+                        .bind(nextAttempts, event.id).run();
+                    console.error('[Gladia] Dead-lettered callback after max attempts', { eventId: event.id, jobId: event.job_id, attempts: nextAttempts });
+                } else {
+                    await db.prepare(`UPDATE gladia_callback_inbox SET attempts=attempts+1,next_attempt=strftime('%s','now')+? WHERE id=? AND status='pending'`)
+                        .bind(Math.min(3600, 30 * 2 ** Math.min(event.attempts, 7)), event.id).run();
+                }
+            } catch (updateErr) {
+                console.error('[Gladia] Failed to record callback retry state', { eventId: event.id, message: updateErr?.message });
+            }
         }
     }
     return { selected: results?.length || 0, confirmed };

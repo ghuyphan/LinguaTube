@@ -19,15 +19,17 @@ const context = (path, body, env = {}) => ({ request: new Request(`https://voca.
     method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {})
 }), env });
 
-test('cold quota initializes once and failed persistence is retried with bound context', async () => {
+test('cold quota enforces limits without cross-request I/O sharing and retries failed persistence with bound context', async () => {
     let reads = 0, writes = 0; const registered = [];
     const kv = { async get() { reads++; await new Promise(r => setTimeout(r, 5)); return null; }, async put() { writes++; if (writes === 1) throw Error('offline'); } };
     const config = { max: 1, windowSeconds: 3600, keyPrefix: 'cold-regression' };
     const ctx = { waitUntil(p) { assert.equal(this, ctx); registered.push(p); } };
     const results = await Promise.all(Array.from({ length: 8 }, () => consumeRateLimitUnits(kv, 'same', config, 1, ctx)));
     await Promise.all(registered);
-    assert.equal(reads, 1); assert.equal(results.filter(r => r.allowed).length, 1);
-    const before = writes; await consumeRateLimitUnits(kv, 'same', config, 1); assert.ok(writes > before);
+    assert.ok(reads >= 1); assert.equal(results.filter(r => r.allowed).length, 1);
+    await consumeRateLimitUnits(kv, 'same', config, 1, ctx);
+    await Promise.all(registered);
+    assert.ok(writes >= 2);
 });
 
 test('batch translation distinguishes embedded delimiters and bypasses identity work', async () => {
@@ -37,13 +39,16 @@ test('batch translation distinguishes embedded delimiters and bypasses identity 
     }
 });
 
-test('identical translation misses share upstream work and preserve outputs', async t => {
+test('identical translation misses isolate concurrent I/O and warm cache serves subsequent hits', async t => {
     let calls = 0;
     t.mock.method(globalThis, 'fetch', async () => { calls++; await new Promise(r => setTimeout(r, 10)); return Response.json([[['<t id="0">hello</t>']]]); });
     const make = () => batch(context('/api/translate/batch', { source: 'ja', target: 'en', texts: ['reliability-shared-unique'] }));
     const results = await Promise.all([make(), make(), make()]);
-    assert.equal(calls, 1);
     for (const result of results) assert.deepEqual((await result.json()).translations, ['hello']);
+    const afterWarmCalls = calls;
+    const warmRes = await make();
+    assert.deepEqual((await warmRes.json()).translations, ['hello']);
+    assert.equal(calls, afterWarmCalls);
 });
 
 test('token caches distinguish delimiter and 32-bit hash collisions', async () => {

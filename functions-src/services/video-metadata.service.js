@@ -217,26 +217,80 @@ export async function refreshCatalogVideoAvailability(env) {
     const checkedAt = Date.now();
     const recheckBefore = checkedAt - AVAILABILITY_RECHECK_INTERVAL_MS;
     const strict = videoEligibilityEnabled(env);
-    const catalogEntry = `
+
+    // Run up to 3 bounded, index-backed queries instead of a UNION ALL with OR embed_blocked=1
+    // (which forced 2 full table scans of video_languages + temp B-tree sort every 5 min).
+    const seen = new Set();
+    const results = [];
+    const addRows = (rows) => {
+        for (const row of rows || []) {
+            if (results.length >= 50) break;
+            if (!seen.has(row.video_id)) {
+                seen.add(row.video_id);
+                results.push(row);
+            }
+        }
+    };
+
+    // 1. Unchecked catalog videos (region_checked_at IS NULL)
+    const unchecked = await db.prepare(`
         SELECT v.video_id, v.region_checked_at
         FROM video_languages v
-        WHERE ${strict ? '(v.title IS NOT NULL OR v.embed_blocked = 1)' : 'v.title IS NOT NULL'}
-          AND (EXISTS (SELECT 1 FROM video_language_catalog c WHERE c.video_id = v.video_id)
-            ${strict ? 'OR v.embed_blocked = 1' : ''})
-    `;
-    // Separate the NULL and stale ranges so SQLite can stop at the due range
-    // boundary instead of scanning fresh catalog entries on each maintenance run.
-    const { results, success } = await db.prepare(`
-        ${catalogEntry} AND v.region_checked_at IS NULL
-        UNION ALL
-        ${catalogEntry} AND (v.region_checked_at < ?
-            ${strict ? `OR (v.embed_blocked=1 AND EXISTS (
-                SELECT 1 FROM video_asset_retirements r WHERE r.video_id=v.video_id
-                    AND r.confirmed_at IS NULL AND r.blocked_at<=?
-            ))` : ''})
-        ORDER BY region_checked_at, video_id LIMIT 50
-    `).bind(recheckBefore, ...(strict ? [recheckBefore] : [])).all();
-    if (success === false) throw new Error('Video availability scan failed');
+        WHERE v.region_checked_at IS NULL
+          AND v.title IS NOT NULL
+          AND EXISTS (SELECT 1 FROM video_language_catalog c WHERE c.video_id = v.video_id)
+        ORDER BY v.video_id
+        LIMIT 50
+    `).all();
+    if (unchecked.success === false) throw new Error('Video availability scan failed');
+    addRows(unchecked.results);
+
+    // 2. Stale catalog videos (region_checked_at < recheckBefore)
+    if (results.length < 50) {
+        const stale = await db.prepare(`
+            SELECT v.video_id, v.region_checked_at
+            FROM video_languages v
+            WHERE v.region_checked_at < ?
+              AND v.title IS NOT NULL
+              AND EXISTS (SELECT 1 FROM video_language_catalog c WHERE c.video_id = v.video_id)
+            ORDER BY v.region_checked_at, v.video_id
+            LIMIT ?
+        `).bind(recheckBefore, 50 - results.length).all();
+        if (stale.success === false) throw new Error('Video availability scan failed');
+        addRows(stale.results);
+    }
+
+    // 3. Pending retirement confirmations (strict eligibility mode, uses idx_video_asset_retirements_pending)
+    if (strict && results.length < 50) {
+        const retiring = await db.prepare(`
+            SELECT r.video_id, v.region_checked_at
+            FROM video_asset_retirements r
+            JOIN video_languages v ON v.video_id = r.video_id
+            WHERE r.purged_at IS NULL
+              AND r.confirmed_at IS NULL
+              AND r.blocked_at <= ?
+              AND v.embed_blocked = 1
+            ORDER BY r.blocked_at, r.video_id
+            LIMIT ?
+        `).bind(recheckBefore, 50 - results.length).all();
+        if (retiring.success === false) throw new Error('Video availability scan failed');
+        addRows(retiring.results);
+    }
+
+    // 4. Stale blocked videos eligible for recheck/unblocking (uses idx_video_blocked_recheck)
+    if (strict && results.length < 50) {
+        const blockedRecheck = await db.prepare(`
+            SELECT v.video_id, v.region_checked_at
+            FROM video_languages v
+            WHERE v.embed_blocked = 1
+              AND v.region_checked_at < ?
+            ORDER BY v.region_checked_at, v.video_id
+            LIMIT ?
+        `).bind(recheckBefore, 50 - results.length).all();
+        if (blockedRecheck.success === false) throw new Error('Video availability scan failed');
+        addRows(blockedRecheck.results);
+    }
+
     if (!results.length) return 0;
 
     const availability = await fetchVideoAvailability(env, db, results.map(row => row.video_id));

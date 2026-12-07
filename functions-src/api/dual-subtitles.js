@@ -17,8 +17,9 @@ import {
 } from '../middlewares/rate-limiter.js';
 import { validateAuthToken, getUserTier } from '../middlewares/auth.js';
 import { translateBatch } from '../providers/lingva.js';
-import { getTranslation, saveTranslation, recordTranslation, translationsMatchLanguage } from '../utils/translation-cache.js';
-import { readTranscriptObject } from '../data/transcript-r2.js';
+import { getTranslation, saveTranslation, recordTranslation, translationsMatchLanguage, SUPPORTED_TRANSLATION_TARGETS } from '../utils/translation-cache.js';
+import { getTranscriptFromR2 } from '../data/transcript-r2.js';
+import { SimpleLRUCache } from '../utils/cache-manager.js';
 
 // Tiered rate limiting - anonymous: 5/hr, free: 15/hr, pro: 60/hr, premium: 120/hr
 const RATE_LIMIT_CONFIG = {
@@ -38,8 +39,10 @@ const BATCH_SIZE = 40;
 const TIMEOUT_MS = 25000; // 25s total timeout (CF limit is 30s)
 const QUALITY_THRESHOLD = 0.8; // 80% success rate required for caching
 
-// In-memory Promise deduplication map across warm Worker isolates to prevent cache stampedes (R10)
-const inFlightTranslations = new Map();
+// Short negative cache (20s) for R2 translation misses across warm isolates
+const memDualMissCache = new SimpleLRUCache(500, 20 * 1000);
+const dualMissKey = (videoId, generation, sourceLang, targetLang) =>
+    `${videoId}:${generation ?? ''}:${sourceLang}:${targetLang}`;
 
 // Cache-Control headers
 const CACHE_HEADERS = {
@@ -58,7 +61,7 @@ export async function onRequestGet(context) {
 
         const cleanVideoId = sanitizeVideoId(videoId);
         const sourceLang = sanitizeLanguage(rawSourceLang);
-        const targetLang = sanitizeLanguage(rawTargetLang, ['ja', 'zh', 'ko', 'en', 'vi', 'ru']);
+        const targetLang = sanitizeLanguage(rawTargetLang, SUPPORTED_TRANSLATION_TARGETS);
 
         if (!cleanVideoId || !sourceLang || !targetLang) {
             return jsonResponse({ error: 'Missing or invalid parameters' }, 400);
@@ -69,6 +72,16 @@ export async function onRequestGet(context) {
 
         const assets = videoEligibilityEnabled(env)
             ? (await requireVideoEligibility(context, cleanVideoId)).assets : null;
+        const missKey = dualMissKey(cleanVideoId, assets?.generation, sourceLang, targetLang);
+        if (memDualMissCache.get(missKey)) {
+            return jsonResponse({
+                videoId: cleanVideoId,
+                sourceLang,
+                targetLang,
+                segments: [],
+                cached: false
+            }, 200, { 'Cache-Control': 'no-store' });
+        }
         const r2 = assets ? assets.bucket : env.TRANSCRIPT_STORAGE;
         const cached = await getTranslation(r2, cleanVideoId, sourceLang, targetLang);
         if (cached) {
@@ -83,6 +96,7 @@ export async function onRequestGet(context) {
             }, 200, { 'Cache-Control': videoEligibilityEnabled(env) ? 'private, no-store' : CACHE_HEADERS.HIT });
         }
 
+        if (r2) memDualMissCache.set(missKey, true);
         return jsonResponse({
             videoId: cleanVideoId,
             sourceLang,
@@ -106,10 +120,12 @@ export async function onRequestPost(context) {
     return handlePost(context, body);
 }
 
-async function persistTranslatedSegments({ env, r2, db, waitUntil, videoId, sourceLang, targetLang, segments, quality }) {
+async function persistTranslatedSegments({ env, r2, db, waitUntil, videoId, generation, sourceLang, targetLang, segments, quality, canonicalSegments = null }) {
+    memDualMissCache.delete(dualMissKey(videoId, generation, sourceLang, targetLang));
     const persist = async () => {
         const saved = await saveTranslation(r2, videoId, sourceLang, targetLang, segments, quality, 'lingva', {
             requireCanonical: true,
+            canonicalSegments,
             gzip: env.TRANSLATION_GZIP_WRITES === 'true',
             compact: env.TRANSLATION_COMPACT_WRITES === 'true'
         });
@@ -119,19 +135,8 @@ async function persistTranslatedSegments({ env, r2, db, waitUntil, videoId, sour
     else await persist();
 }
 
-async function coalesceTranslation(stampedeKey, task) {
-    let pending = inFlightTranslations.get(stampedeKey);
-    if (!pending) {
-        if (inFlightTranslations.size >= 16) return null;
-        pending = task();
-        inFlightTranslations.set(stampedeKey, pending);
-        pending.finally(() => {
-            if (inFlightTranslations.get(stampedeKey) === pending) {
-                inFlightTranslations.delete(stampedeKey);
-            }
-        }).catch(() => {});
-    }
-    return await pending;
+async function coalesceTranslation(_stampedeKey, task) {
+    return await task();
 }
 
 const TRANSLATABLE_REGEX = /[\p{L}\p{N}]/u;
@@ -143,21 +148,9 @@ function canonicalCueKey(seg, idx) {
     ]);
 }
 
-async function loadCanonicalSegments(r2, videoId, sourceLang) {
-    if (!r2) return null;
-    for (const suffix of ['.json', '.ai.json']) {
-        const obj = await r2.get(`transcripts/${videoId}/${sourceLang}${suffix}`);
-        if (!obj) continue;
-        const data = await readTranscriptObject(obj);
-        if (Array.isArray(data?.segments) && data.segments.length > 0) {
-            return data.segments;
-        }
-    }
-    return null;
-}
-
 async function handleChunkPost(context, { env, request, r2, db, waitUntil, cleanVideoId, sourceLang, targetLang, assets, chunkIndex, chunkSize, forceRefresh }) {
-    const canonicalSegments = await loadCanonicalSegments(r2, cleanVideoId, sourceLang);
+    const canonicalTrack = await getTranscriptFromR2(r2, cleanVideoId, sourceLang);
+    const canonicalSegments = canonicalTrack?.segments || null;
     if (!canonicalSegments) {
         return jsonResponse({ error: 'Canonical transcript not found in storage', code: 'CANONICAL_NOT_FOUND' }, 404, { 'Cache-Control': 'no-store' });
     }
@@ -260,7 +253,7 @@ async function handleChunkPost(context, { env, request, r2, db, waitUntil, clean
             missingIndices.map(idx => prefilled[idx].text),
             sourceLang,
             targetLang,
-            { deadline: startTime + TIMEOUT_MS }
+            { deadline: startTime + TIMEOUT_MS, maxSubrequests: 28 }
         );
 
         const resultSegments = prefilled.map(seg => ({ ...seg }));
@@ -287,7 +280,7 @@ async function handleChunkPost(context, { env, request, r2, db, waitUntil, clean
         const shouldCache = matchesTarget && successRate >= QUALITY_THRESHOLD;
 
         if (shouldCache) {
-            await persistTranslatedSegments({ env, r2, db, waitUntil, videoId: cleanVideoId, sourceLang, targetLang, segments: resultSegments, quality });
+            await persistTranslatedSegments({ env, r2, db, waitUntil, videoId: cleanVideoId, generation: assets?.generation, sourceLang, targetLang, segments: resultSegments, quality, canonicalSegments });
         }
 
         const response = {
@@ -347,7 +340,7 @@ async function handlePost(context, body) {
         const { videoId, sourceLang: rawSourceLang, targetLang: rawTargetLang, segments, chunkIndex, chunkSize, forceRefresh, onlyCache, saveOnly, onlySave } = body;
         cleanVideoId = sanitizeVideoId(videoId);
         sourceLang = sanitizeLanguage(rawSourceLang);
-        targetLang = sanitizeLanguage(rawTargetLang, ['ja', 'zh', 'ko', 'en', 'vi', 'ru']);
+        targetLang = sanitizeLanguage(rawTargetLang, SUPPORTED_TRANSLATION_TARGETS);
 
         if (!cleanVideoId || !sourceLang || !targetLang) {
             return jsonResponse({ error: 'Invalid video ID or language format' }, 400);
@@ -472,7 +465,7 @@ async function handlePost(context, body) {
             const shouldCache = successRate >= QUALITY_THRESHOLD;
 
             if (shouldCache) {
-                await persistTranslatedSegments({ env, r2, db, waitUntil, videoId: cleanVideoId, sourceLang, targetLang, segments: resultSegments, quality });
+                await persistTranslatedSegments({ env, r2, db, waitUntil, videoId: cleanVideoId, generation: assets?.generation, sourceLang, targetLang, segments: resultSegments, quality });
             }
 
             const response = {

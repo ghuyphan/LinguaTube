@@ -49,9 +49,10 @@ export async function onRequestGet(context) {
         });
     } catch (err) {
         console.error('[Diamonds API] Error fetching diamond status:', err.message);
+        const unavailable = err?.message === 'DIAMOND_BALANCE_UNAVAILABLE';
         return jsonResponse({
             success: false,
-            error: 'Failed to retrieve diamond credits'
-        }, 500);
+            error: unavailable ? 'Diamond balance temporarily unavailable' : 'Failed to retrieve diamond credits'
+        }, unavailable ? 503 : 500, unavailable ? { 'Cache-Control': 'no-store', 'Retry-After': '15' } : {});
     }
 }

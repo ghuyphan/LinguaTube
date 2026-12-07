@@ -9,13 +9,13 @@ This document tracks the subtitle status, acoustic alignment methods, and dual-l
 
 ## 1. Catalog Summary & Key Metrics
 
-- **Total Catalog Videos in D1**: 851
-- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **683** (80% of catalog)
-  - 🇯🇵 **Japanese (`ja`)**: **183** dual-sub (`234` total — 29 Doraemon TV, 2 Feature Movies, 6 Specials, *Frieren* SS1 & SS2, *Mushoku Tensei* SS1 & SS2, music & curated podcasts/vlogs)
-  - 🇨🇳 **Chinese (`zh`)**: **148** dual-sub (`187` total — Lazy Chinese, TeaTime Chinese, Lala Chinese, PanSci 泛科學, 志祺七七, iQIYI C-Dramas & Rock Records / Mandopop MVs)
-  - 🇺🇸 **English (`en`)**: **116** dual-sub (`145` total — TED-Ed, Kurzgesagt, CrashCourse, Veritasium, TED, BBC Learning English, DW Documentary, DUST, vlogs & music)
-  - 🇻🇳 **Vietnamese (`vi`)**: **104** dual-sub (`120` total — Slow Vietnamese, Actually Understand Vietnamese, 1st Vietnamese, SVFF, Tieng Viet Oi, Nôm Sử, travel vlogs & V-Pop)
-  - 🇰🇷 **Korean (`ko`)**: **129** dual-sub (`152` total — Didi's Korean Culture Podcast, Korean with Sol, Jaerim, ZIYU KOREA, Gingmo, Sebasi Talk, Just Korean, KBS News 자막뉴스, Atelier S web dramas & K-Pop)
+- **Total Catalog Videos in D1**: 915
+- **Videos with Dual Subtitles (`>= 2` sub_languages)**: **726** (79% of catalog)
+  - 🇯🇵 **Japanese (`ja`)**: **183** dual-sub (`237` total — 29 Doraemon TV, 2 Feature Movies, 6 Specials, *Frieren* SS1 & SS2, *Mushoku Tensei* SS1 & SS2, music & curated podcasts/vlogs)
+  - 🇨🇳 **Chinese (`zh`)**: **157** dual-sub (`196` total — Lazy Chinese, TeaTime Chinese, Lala Chinese, Chinese Daily, Walker's Mini Kitchen, PanSci 泛科學, 志祺七七, iQIYI C-Dramas & Rock Records / Mandopop MVs)
+  - 🇺🇸 **English (`en`)**: **128** dual-sub (`169` total — TED-Ed, Kurzgesagt, CrashCourse, Veritasium, TED, BBC Learning English, DW Documentary, DUST, vlogs & music)
+  - 🇻🇳 **Vietnamese (`vi`)**: **114** dual-sub (`131` total — Slow Vietnamese, Actually Understand Vietnamese, 1st Vietnamese, SVFF, Tieng Viet Oi, Nôm Sử, Khoai Lang Thang, Vẽ Vời, travel vlogs & V-Pop)
+  - 🇰🇷 **Korean (`ko`)**: **141** dual-sub (`164` total — Didi's Korean Culture Podcast, Korean with Sol, Jaerim, ZIYU KOREA, Gingmo, Sebasi Talk, Just Korean, KBS News 자막뉴스, Atelier S web dramas & K-Pop)
 - **Pending Doraemon Videos Requiring Upgrade**: **3 in D1** (16s bumper & 9h Vietnamese dub)
 
 ---
@@ -343,9 +343,9 @@ Batch-updated with Qwen3-ASR acoustic alignment and dual subtitles for natural l
 
 ## 5. Multi-Language Native-CC Expansion (`en` / `zh` / `ko` / `vi`)
 
-Scaled **English (`116` dual-sub)**, **Mandarin Chinese (`148` dual-sub)**, **Korean (`129` dual-sub)**, and **Vietnamese (`104` dual-sub)** across `education`, `conversation`, `vlog`, `news`, `anime_drama`, and `music` using `scripts/fetch_native_subs.mjs` + `scripts/verify_and_publish.js --native-only` + `scripts/batch_native_onboard.mjs` (including Mandopop MVs from Rock Records / G.E.M. / Eric Chou / Mayday / Crowd Lu / Jolin Tsai and Korean education/news/web-drama/music tracks from Sebasi Talk, Just Korean, KOREAN QUEST, KBS `[자막뉴스]`, Atelier S, AKMU, SEVENTEEN, and ILLIT):
+Scaled **English (`128` dual-sub)**, **Mandarin Chinese (`157` dual-sub)**, **Korean (`141` dual-sub)**, and **Vietnamese (`114` dual-sub)** across `education`, `conversation`, `vlog`, `news`, `anime_drama`, and `music` using `scripts/fetch_native_subs.mjs` + `scripts/verify_and_publish.js --native-only` + `scripts/batch_native_onboard.mjs` (including DUST sci-fi shorts, DW Documentary, Kurzgesagt, TED-Ed, iQIYI C-Dramas, Chinese Daily, Mandopop MVs from Rock Records / G.E.M. / Eric Chou / Mayday / Crowd Lu / Jolin Tsai, Korean education/news/web-drama/music tracks from Sebasi Talk, Just Korean, KOREAN QUEST, KBS `[자막뉴스]`, Atelier S, AKMU, SEVENTEEN, ILLIT, plus Nôm Sử, Vẽ Vời, Khoai Lang Thang, and AUV Vietnamese vlogs):
 - **Manual Captions Only**: Rejects auto-generated YouTube ASR, scrolling karaoke fragments, and embed-blocked videos (`oEmbed != 200`).
-- **Full Metadata & Token Parity**: Enriches morphological `tokens` (`compromise`, `pinyin-pro`, `hangul-romanization`, VI compounds), grades difficulty via `scoreVideoTranscript()`, resolves `channel_avatar` + `view_count`, gzips R2 `transcripts/{id}/{lang}.json` + `translations/{id}/{lang}-{tgt}.json`, and syncs D1 `video_languages` + `translation_meta`.
+- **Full Metadata & Token Parity**: Enriches morphological `tokens` (`compromise`, `pinyin-pro`, `hangul-romanization`, VI compounds), grades difficulty via `scoreVideoTranscript()`, resolves `channel_avatar` + `view_count`, encodes v2 compact columnar + gzipped R2 `transcripts/{id}/{lang}.json` + `translations/{id}/{lang}-{tgt}.json`, and syncs D1 `video_languages` + `translation_meta`.
 - **Featured Supabase Playlists**: Published `en_curated_pl`, `zh_curated_pl`, `ko_curated_pl`, and `vi_curated_pl` (`24` curated multi-category videos each) in `public.playlists`.
 
 ---

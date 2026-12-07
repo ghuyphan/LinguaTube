@@ -28,7 +28,6 @@ const MAX_CACHE_ENTRIES = 1000;
 const memTokenCache = new Map();
 const memAccessStateCache = new Map();
 const jwksCache = new Map(); // baseUrl -> { keys: Map<kid, { key: CryptoKey, alg: string }>, fetchedAt, expiresAt }
-const jwksInFlight = new Map();
 
 function base64UrlToBytes(str) {
     const padding = '='.repeat((4 - str.length % 4) % 4);
@@ -101,31 +100,26 @@ async function fetchJwksKeys(supabaseUrl, forceRefresh = false) {
         return existing.keys;
     }
 
-    const inFlight = jwksInFlight.get(baseUrl);
-    if (inFlight) return inFlight;
+    const jwksUrl = `${baseUrl}/auth/v1/.well-known/jwks.json`;
+    const response = await fetch(jwksUrl, {
+        signal: AbortSignal.timeout(4000),
+        redirect: 'manual'
+    });
+    if (!response.ok) {
+        void response.body?.cancel?.().catch(() => {});
+        throw new Error(`JWKS service returned ${response.status}`);
+    }
+    const data = await response.json();
 
-    const promise = (async () => {
-        const jwksUrl = `${baseUrl}/auth/v1/.well-known/jwks.json`;
-        const response = await fetch(jwksUrl, {
-            signal: AbortSignal.timeout(4000),
-            redirect: 'manual'
-        });
-        if (!response.ok) throw new Error(`JWKS service returned ${response.status}`);
-        const data = await response.json();
-
-        const keys = new Map();
-        for (const jwk of Array.isArray(data?.keys) ? data.keys : []) {
-            try {
-                const imported = await importJwkKey(jwk);
-                if (imported) keys.set(jwk.kid, imported);
-            } catch { /* Skip unsupported JWK */ }
-        }
-        jwksCache.set(baseUrl, { keys, fetchedAt: Date.now(), expiresAt: Date.now() + JWKS_CACHE_TTL_MS });
-        return keys;
-    })().finally(() => jwksInFlight.delete(baseUrl));
-
-    jwksInFlight.set(baseUrl, promise);
-    return promise;
+    const keys = new Map();
+    for (const jwk of Array.isArray(data?.keys) ? data.keys : []) {
+        try {
+            const imported = await importJwkKey(jwk);
+            if (imported) keys.set(jwk.kid, imported);
+        } catch { /* Skip unsupported JWK */ }
+    }
+    jwksCache.set(baseUrl, { keys, fetchedAt: Date.now(), expiresAt: Date.now() + JWKS_CACHE_TTL_MS });
+    return keys;
 }
 
 /**
@@ -164,12 +158,22 @@ async function tryVerifyAsymmetricJwt(token, payload, supabaseUrl) {
     }
 
     const signingInput = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
-    const signature = base64UrlToBytes(parts[2]);
+    let signature;
+    try {
+        signature = base64UrlToBytes(parts[2]);
+    } catch {
+        return { valid: false, error: 'Invalid token format' };
+    }
     const algorithm = header.alg === 'ES256'
         ? { name: 'ECDSA', hash: 'SHA-256' }
         : { name: 'RSASSA-PKCS1-v1_5' };
 
-    const verified = await crypto.subtle.verify(algorithm, entry.key, signature, signingInput);
+    let verified = false;
+    try {
+        verified = await crypto.subtle.verify(algorithm, entry.key, signature, signingInput);
+    } catch {
+        return { valid: false, error: 'Invalid or forged authentication token' };
+    }
     if (!verified) {
         return { valid: false, error: 'Invalid or forged authentication token' };
     }
@@ -348,7 +352,6 @@ export function invalidateUserTokenCache(userId) {
  */
 export function clearJwksCache() {
     jwksCache.clear();
-    jwksInFlight.clear();
 }
 
 /**

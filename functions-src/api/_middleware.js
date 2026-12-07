@@ -46,6 +46,7 @@ async function handleApiMiddleware(context) {
         '/api/payment/revenuecat-webhook',
         '/api/gladia-webhook',
         '/api/internal/reconcile',
+        '/api/heal-levels',
         '/api/og/card',
     ].includes(path);
     if (!skipBotCheck) {

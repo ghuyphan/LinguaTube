@@ -16,6 +16,7 @@ import {
     getTieredConfig
 } from '../../middlewares/rate-limiter.js';
 import { translateText } from '../../providers/lingva.js';
+import { SUPPORTED_TRANSLATION_TARGETS } from '../../utils/translation-cache.js';
 
 // Rate limit by texts translated, not requests
 // Single endpoint counts as 1 text, batch counts as texts.length
@@ -36,8 +37,8 @@ export async function onRequestGet(context) {
         return jsonResponse({ error: 'Invalid path. Expected: /api/translate/{source}/{target}/{text}' }, 400);
     }
 
-    const source = sanitizeLanguage(pathSegments[0], ['ja', 'zh', 'ko', 'en', 'vi', 'ru', 'auto']);
-    const target = sanitizeLanguage(pathSegments[1], ['ja', 'zh', 'ko', 'en', 'vi', 'ru']);
+    const source = sanitizeLanguage(pathSegments[0], [...SUPPORTED_TRANSLATION_TARGETS, 'auto']);
+    const target = sanitizeLanguage(pathSegments[1], SUPPORTED_TRANSLATION_TARGETS);
     let text = pathSegments.slice(2).join('/'); // Rejoin text that might contain slashes
     try {
         text = decodeURIComponent(text);
@@ -48,6 +49,10 @@ export async function onRequestGet(context) {
 
     if (!source || !target || !text) {
         return jsonResponse({ error: 'Invalid or missing source, target, or text' }, 400);
+    }
+
+    if (text.length > 1500) {
+        return jsonResponse({ error: 'Text exceeds maximum length of 1500 characters' }, 400);
     }
 
     if (source === target) return jsonResponse({ translation: text });

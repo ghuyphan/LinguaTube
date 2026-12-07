@@ -93,9 +93,10 @@ export class DiamondService {
         // If user object has an ID but lacks diamonds count, fetch full record
         if (user?.id && (user.diamonds === undefined || user.diamonds === null) && env) {
             const remoteUser = await fetchSupabaseProfile(env, user.id);
-            if (remoteUser) {
-                user = { ...user, ...remoteUser };
+            if (!remoteUser) {
+                throw new Error('DIAMOND_BALANCE_UNAVAILABLE');
             }
+            user = { ...user, ...remoteUser };
         }
 
         const tier = this.resolveTier(user);
@@ -172,9 +173,14 @@ export class DiamondService {
 
     async consumeDiamond(clientId, cost = 1, user = null, env = null, context = null, jobId = null) {
         if (!Number.isSafeInteger(cost) || cost <= 0) return { success: false, reason: 'invalid_cost' };
-        const current = user?.id && typeof user.diamonds === 'number'
-            ? { ...getTierDiamondConfig(this.resolveTier(user)), diamonds: user.diamonds, nextRegenAt: null }
-            : await this.getDiamonds(clientId, user, env, context);
+        let current;
+        try {
+            current = user?.id && typeof user.diamonds === 'number'
+                ? { ...getTierDiamondConfig(this.resolveTier(user)), diamonds: user.diamonds, nextRegenAt: null }
+                : await this.getDiamonds(clientId, user, env, context);
+        } catch {
+            return { success: false, reason: 'database_update_failed', diamonds: 0 };
+        }
         let result;
         if (user?.id) {
             result = jobId

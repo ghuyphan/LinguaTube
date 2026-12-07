@@ -110,7 +110,12 @@ test('bounded concurrent R2 verification preserves ordering and skips malformed 
     assert.deepEqual(first, second);
     await assert.rejects(getRecommendedVideosFromCloudflare(db, { async head() { throw Error('outage'); } }, 'ja'), /verification unavailable/);
     const incomplete = database(t, catalog(11).map(row => ({...row,sub_languages:'[]'})));
-    await assert.rejects(getRecommendedVideosFromCloudflare(incomplete,r2,'ja'), /verification budget exceeded/);
+    const partial = await getRecommendedVideosFromCloudflare(incomplete, r2, 'ja');
+    assert.equal(partial.length, 10);
+    await assert.rejects(
+        getRecommendedVideosFromCloudflare(incomplete, { async head() { return null; } }, 'ja'),
+        /verification budget exceeded/
+    );
 });
 
 test('favorites-only and tier-only contexts bypass generic memory cache', options, async t => {

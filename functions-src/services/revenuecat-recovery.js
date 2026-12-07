@@ -42,9 +42,14 @@ export async function recoverRevenueCatEvent(env, eventId = null, deadline = Dat
                 headers: { Authorization: `Bearer ${env.REVENUECAT_SECRET_API_KEY}` }, signal: AbortSignal.timeout(Math.max(1, Math.min(4000, deadline - Date.now()))), redirect: 'manual'
             });
             if (!response.ok) {
+                void response.body?.cancel?.().catch(() => {});
                 const header = response.headers.get('Retry-After');
                 const seconds = header && /^\d+$/.test(header) ? Number(header) : (Date.parse(header || '') - Date.now()) / 1000;
-                if (Number.isFinite(seconds)) retryAfter = Math.min(86400, Math.max(0, Math.ceil(seconds)));
+                if (Number.isFinite(seconds)) {
+                    retryAfter = Math.min(86400, Math.max(0, Math.ceil(seconds)));
+                } else if (response.status >= 400 && response.status < 500 && response.status !== 429 && response.status !== 408) {
+                    retryAfter = 86400;
+                }
                 throw new Error(`Subscriber HTTP ${response.status}`);
             }
             const data = await response.json();

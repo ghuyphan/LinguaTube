@@ -1354,7 +1354,14 @@ async function discoverRecommendationCandidates(db, r2, lang, targetTier, catego
                 try {
                     const generation = useAssetGenerations ? item.row.asset_generation : 0;
                     const prefix = videoAssetPrefix('transcripts', item.row.video_id, generation);
-                    if (!await r2.head(`${prefix}${lang}.json`)) return null;
+                    let hasTranscript = Boolean(await r2.head(`${prefix}${lang}.json`));
+                    if (!hasTranscript && probes < 10) {
+                        probes++;
+                        hasTranscript = Boolean(await r2.head(`${prefix}${lang}.ai.json`));
+                    } else if (!hasTranscript) {
+                        verificationIncomplete = true;
+                    }
+                    if (!hasTranscript) return null;
                     item.languages.push(lang);
                     return item;
                 } catch { throw new Error('Recommendation transcript verification unavailable'); }
@@ -1384,7 +1391,7 @@ async function discoverRecommendationCandidates(db, r2, lang, targetTier, catego
         }
         if (exhausted) break;
     }
-    if (verificationIncomplete) throw new Error('Recommendation transcript verification budget exceeded');
+    if (verificationIncomplete && candidates.size === 0) throw new Error('Recommendation transcript verification budget exceeded');
     if (!exhausted && candidates.size < 200 && (cleanQuery || candidates.size === 0)) {
         throw new Error('Recommendation scan budget exceeded');
     }
