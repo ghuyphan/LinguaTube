@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { APP_DOWNLOAD_TARGETS, AppDownloadTarget } from '../../core/config/app-download.config';
 import { I18nService, type UILanguage } from '../../core/services';
-import { LearningLanguageService } from '../../services';
 import { IconComponent, type IconName } from '../../shared/components/icon/icon.component';
 import { getLanguageFlagUrl, type SupportedLearningLanguage } from '../../models';
 import { LANDING_COPY, type LandingCopyKey } from './landing.i18n';
+
+const VOCA_WEB_APP_ORIGIN = 'https://app.voca.study';
 
 interface LandingFeatureItem {
   id: 'subtitles' | 'dict' | 'ai' | 'srs';
@@ -358,8 +359,6 @@ const DEMO_SCENES: readonly DemoScene[] = [
 })
 export class LandingPageComponent {
   readonly i18n = inject(I18nService);
-  private readonly router = inject(Router);
-  private readonly learningLanguage = inject(LearningLanguageService);
 
   readonly copy = computed(() => LANDING_COPY[this.i18n.currentLanguage()] ?? LANDING_COPY.en);
   readonly downloadTargets: readonly AppDownloadTarget[] = [...APP_DOWNLOAD_TARGETS].sort(
@@ -445,7 +444,7 @@ export class LandingPageComponent {
     event.preventDefault();
     const raw = this.youtubeInput().trim();
     if (!raw) {
-      void this.router.navigate(['/video']);
+      this.openExternalApp(`${VOCA_WEB_APP_ORIGIN}/`);
       return;
     }
 
@@ -456,7 +455,7 @@ export class LandingPageComponent {
     }
 
     this.youtubeError.set(false);
-    void this.router.navigate(['/video'], { queryParams: { id: videoId } });
+    this.openExternalApp(`${VOCA_WEB_APP_ORIGIN}/video?id=${encodeURIComponent(videoId)}`);
   }
 
   selectDemoScene(sceneId: DemoScene['id']): void {
@@ -491,8 +490,13 @@ export class LandingPageComponent {
   }
 
   openLanguageInApp(code: SupportedLearningLanguage): void {
-    this.learningLanguage.switchLanguage(code, { navigateHome: false });
-    void this.router.navigate(['/video']);
+    this.openExternalApp(`${VOCA_WEB_APP_ORIGIN}/explore?lang=${encodeURIComponent(code)}`);
+  }
+
+  protected openExternalApp(url: string): void {
+    if (typeof window !== 'undefined') {
+      window.location.assign(url);
+    }
   }
 
   scrollToDownload(event: Event): void {

@@ -1,19 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { LandingPageComponent } from './landing-page.component';
 import { LANDING_COPY } from './landing.i18n';
 import { I18nService } from '../../core/services';
-import { LearningLanguageService } from '../../services';
 
 describe('LandingPageComponent', () => {
   let fixture: ComponentFixture<LandingPageComponent>;
-  let switchLanguageSpy: jasmine.Spy;
-  let router: Router;
+  let openExternalSpy: jasmine.Spy;
 
   beforeEach(async () => {
-    switchLanguageSpy = jasmine.createSpy('switchLanguage');
-
     await TestBed.configureTestingModule({
       imports: [LandingPageComponent],
       providers: [
@@ -24,19 +20,12 @@ describe('LandingPageComponent', () => {
             t: (key: string) => key,
             currentLanguage: signal('en')
           }
-        },
-        {
-          provide: LearningLanguageService,
-          useValue: {
-            switchLanguage: switchLanguageSpy
-          }
         }
       ]
     }).compileComponents();
 
-    router = TestBed.inject(Router);
-    spyOn(router, 'navigate').and.resolveTo(true);
     fixture = TestBed.createComponent(LandingPageComponent);
+    openExternalSpy = spyOn(fixture.componentInstance as unknown as { openExternalApp: (url: string) => void }, 'openExternalApp');
     fixture.detectChanges();
   });
 
@@ -47,9 +36,11 @@ describe('LandingPageComponent', () => {
     expect(el.querySelectorAll('.landing-feature-card').length).toBe(4);
     expect(el.querySelector('#download')).toBeTruthy();
     expect(el.querySelectorAll('.landing-download-card').length).toBe(fixture.componentInstance.downloadTargets.length);
+    expect(el.querySelector<HTMLAnchorElement>('.hero-link')?.getAttribute('href')).toBe('https://app.voca.study/explore');
+    expect(el.querySelector<HTMLAnchorElement>('.download-actions .voca-btn--primary')?.getAttribute('href')).toBe('https://app.voca.study/');
   });
 
-  it('opens a pasted YouTube URL directly in /video and surfaces validation errors for invalid input', () => {
+  it('opens a pasted YouTube URL directly in app.voca.study and surfaces validation errors for invalid input', () => {
     const el: HTMLElement = fixture.nativeElement;
     const input = el.querySelector<HTMLInputElement>('.hero-launcher__input')!;
     const form = el.querySelector<HTMLFormElement>('.hero-launcher')!;
@@ -65,7 +56,7 @@ describe('LandingPageComponent', () => {
     form.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
     expect(el.querySelector('.hero-launcher__error')).toBeNull();
-    expect(router.navigate).toHaveBeenCalledWith(['/video'], { queryParams: { id: 'dQw4w9WgXcQ' } });
+    expect(openExternalSpy).toHaveBeenCalledWith('https://app.voca.study/video?id=dQw4w9WgXcQ');
   });
 
   it('updates the interactive dictionary lookup when clicking subtitle tokens and switching demo language', () => {
@@ -96,10 +87,9 @@ describe('LandingPageComponent', () => {
     expect(el.querySelector('.demo-lookup__word')?.textContent?.trim()).toBe('熟悉');
   });
 
-  it('switches learning language and navigates to /video when a language card is clicked', () => {
+  it('opens app.voca.study explore with the selected language when a language card is clicked', () => {
     const langButtons = fixture.nativeElement.querySelectorAll('.landing-lang-card');
     (langButtons[4] as HTMLButtonElement).click(); // Vietnamese
-    expect(switchLanguageSpy).toHaveBeenCalledWith('vi', { navigateHome: false });
-    expect(router.navigate).toHaveBeenCalledWith(['/video']);
+    expect(openExternalSpy).toHaveBeenCalledWith('https://app.voca.study/explore?lang=vi');
   });
 });

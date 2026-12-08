@@ -85,7 +85,7 @@ import { IdlePreloadStrategy } from './core/strategies/idle-preload.strategy';
                   }
                 }
                 <a class="btn btn-secondary" routerLink="/account">{{ i18n.t('accountExperience.account') }}</a>
-                <a class="btn btn-primary" routerLink="/video">
+                <a class="btn btn-primary" href="https://app.voca.study/">
                   <app-icon name="play-circle" [size]="16" />
                   <span>{{ i18n.t('landing.launchWebApp') }}</span>
                 </a>
@@ -111,7 +111,7 @@ import { IdlePreloadStrategy } from './core/strategies/idle-preload.strategy';
                 <a routerLink="/" fragment="download">{{ i18n.t('landing.mobileAppLink') }}</a>
                 <a routerLink="/terms">{{ i18n.t('legal.tabTerms') }}</a>
                 <a routerLink="/privacy">{{ i18n.t('legal.tabPrivacy') }}</a>
-                <a routerLink="/video">{{ i18n.t('legal.backToApp') }}</a>
+                <a href="https://app.voca.study/">{{ i18n.t('legal.backToApp') }}</a>
               </nav>
             </footer>
           }
