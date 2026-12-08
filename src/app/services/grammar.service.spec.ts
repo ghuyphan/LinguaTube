@@ -143,7 +143,7 @@ describe('GrammarService', () => {
 
     const matches = service.detectPatterns(tokens, 'ja');
     expect(matches.length).toBeGreaterThan(0);
-    expect(matches.some(m => m.pattern.pattern.includes('ている'))).toBeTrue();
+    expect(matches.some(m => m.pattern.pattern.replace(/\s+/g, '').includes('ている'))).toBeTrue();
   });
 
   it('should detect Chinese patterns stripped of pedagogical placeholders', async () => {
