@@ -17,11 +17,14 @@ import {
   handleOptions,
   sanitizeLanguage,
   getRequestJson,
+  sha256,
 } from '../utils/utils.js';
+import { getEdgeCacheJson, putEdgeCacheJson } from '../utils/edge-cache.js';
 import {
   synthesizeEdgeTts,
   synthesizeEdgeTtsWithTimings,
   normalizeVoiceName,
+  normalizeSpeechRate,
   getCachedAudio,
 } from '../utils/edge-tts.js';
 import {
@@ -55,6 +58,7 @@ const READING_EDGE_RATE_LIMIT = {
 };
 
 const READING_MAX_CHARS = 600;
+const READING_TTS_CACHE_TTL_SECONDS = 30 * 24 * 3600;
 const DEFAULT_ELEVENLABS_TIER_LIMITS = {
   free: 2000,
   pro: 15000,
@@ -236,6 +240,21 @@ async function handleReadingTts(context, body) {
 
   if (provider === 'edge') {
     const includeTimings = rawIncludeTimings === true;
+    const normalizedVoice = normalizeVoiceName(voice, cleanLang);
+    const normalizedRate = normalizeSpeechRate(rate);
+    const edgeCacheKey = `reading-tts/edge/v1/${await sha256(`${normalizedVoice}|${normalizedRate}|${cleanText}`)}`;
+
+    if (includeTimings) {
+      const cached = await getEdgeCacheJson(edgeCacheKey);
+      if (cached && typeof cached.audioBase64 === 'string' && cached.audioBase64.length > 0) {
+        return reply(cached, 200, {
+          'X-TTS-Engine': 'Edge-Neural',
+          'X-TTS-Voice': cached.voice || normalizedVoice,
+          'X-Cache': 'HIT',
+        });
+      }
+    }
+
     const authResult = await validateAuthToken(request, env, { accessState: 'cached' });
     if (authResult.response) return authResult.response;
     const tier = authResult.valid ? getUserTier(authResult.user) : 'anonymous';
@@ -261,20 +280,19 @@ async function handleReadingTts(context, body) {
       const metaHeaders = {
         'X-TTS-Engine': 'Edge-Neural',
         'X-TTS-Voice': result.voice,
+        'X-Cache': 'MISS',
         ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt),
       };
       if (includeTimings) {
-        return reply(
-          {
-            audioBase64: bytesToBase64(result.audio),
-            mimeType: 'audio/mpeg',
-            engine: 'edge',
-            voice: result.voice,
-            wordTimings: result.wordTimings,
-          },
-          200,
-          metaHeaders
-        );
+        const payload = {
+          audioBase64: bytesToBase64(result.audio),
+          mimeType: 'audio/mpeg',
+          engine: 'edge',
+          voice: result.voice,
+          wordTimings: result.wordTimings,
+        };
+        putEdgeCacheJson(edgeCacheKey, payload, READING_TTS_CACHE_TTL_SECONDS, context);
+        return reply(payload, 200, metaHeaders);
       }
 
       return buildAudioResponse(result.audio, {
@@ -322,6 +340,43 @@ async function handleReadingTts(context, body) {
   const monthlyLimit = resolveElevenLabsMonthlyLimit(tier, env);
   const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
+
+  // Shared R2 + Edge Cache for ElevenLabs chunks (saves upstream cost & user quota on repeat reads)
+  const elHash = await sha256(`${resolvedVoice}|${cleanLang}|${cleanText}`);
+  const elEdgeKey = `reading-tts/el/v1/${elHash}`;
+  const elR2Key = `tts-cache/el/v1/${elHash}.json`;
+  let cachedEl = await getEdgeCacheJson(elEdgeKey);
+  if (!cachedEl && env?.TRANSCRIPT_STORAGE) {
+    try {
+      const obj = await env.TRANSCRIPT_STORAGE.get(elR2Key);
+      if (obj) {
+        cachedEl = await obj.json();
+        if (cachedEl?.audioBase64) {
+          putEdgeCacheJson(elEdgeKey, cachedEl, READING_TTS_CACHE_TTL_SECONDS, context);
+        }
+      }
+    } catch {
+      cachedEl = null;
+    }
+  }
+  if (cachedEl && typeof cachedEl.audioBase64 === 'string' && cachedEl.audioBase64.length > 0) {
+    return reply(
+      {
+        audioBase64: cachedEl.audioBase64,
+        mimeType: 'audio/mpeg',
+        engine: 'elevenlabs',
+        voice: cachedEl.voice || resolvedVoice,
+        wordTimings: rawIncludeTimings !== false ? (cachedEl.wordTimings || []) : [],
+      },
+      200,
+      {
+        'X-TTS-Engine': 'ElevenLabs-Flash',
+        'X-TTS-Voice': cachedEl.voice || resolvedVoice,
+        'X-Cache': 'HIT',
+      }
+    );
+  }
+
   const elevenLabsApiKey = env?.ELEVENLABS_TTS_API_KEY || env?.ELEVENLABS_API_KEY;
   if (!elevenLabsApiKey) return reply({ error: 'ElevenLabs TTS not configured' }, 503);
 
@@ -371,6 +426,21 @@ async function handleReadingTts(context, body) {
       timeoutMs: 12000,
     });
 
+    const cacheablePayload = {
+      audioBase64: result.audioBase64,
+      wordTimings: result.wordTimings,
+      voice: result.voice,
+    };
+    putEdgeCacheJson(elEdgeKey, cacheablePayload, READING_TTS_CACHE_TTL_SECONDS, context);
+    if (env?.TRANSCRIPT_STORAGE) {
+      const r2Write = env.TRANSCRIPT_STORAGE.put(elR2Key, JSON.stringify(cacheablePayload), {
+        httpMetadata: { contentType: 'application/json' },
+      }).catch(() => {});
+      if (typeof context?.waitUntil === 'function') {
+        context.waitUntil(r2Write);
+      }
+    }
+
     return reply(
       {
         audioBase64: result.audioBase64,
@@ -388,6 +458,7 @@ async function handleReadingTts(context, body) {
       {
         'X-TTS-Engine': 'ElevenLabs-Flash',
         'X-TTS-Voice': result.voice,
+        'X-Cache': 'MISS',
       }
     );
   } catch (error) {

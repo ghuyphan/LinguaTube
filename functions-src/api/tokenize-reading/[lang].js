@@ -21,8 +21,10 @@ import {
     handleOptions,
     errorResponse,
     getRequestJson,
+    sha256,
     SUPPORTED_LEARNING_LANGUAGE_SET
 } from '../../utils/utils.js';
+import { getEdgeCacheJson, putEdgeCacheJson } from '../../utils/edge-cache.js';
 import { tokenize, isTokenizerReady, getKuromojiTokenizer, isKuromojiSafeToken } from '../../utils/tokenizer.js';
 
 const RATE_LIMIT_CONFIG = {
@@ -35,6 +37,7 @@ const MAX_BATCH_SIZE = 60;
 const MAX_ITEM_LENGTH = 1500;
 const MAX_TOTAL_CHARS = 16000;
 const MAX_IN_FLIGHT = 8;
+const EDGE_CACHE_TTL_SECONDS = 30 * 24 * 3600;
 const PRIVATE_NO_STORE = { 'Cache-Control': 'private, no-store' };
 
 let inFlightRequests = 0;
@@ -71,6 +74,12 @@ export async function onRequest(context) {
             if (totalChars > MAX_TOTAL_CHARS) {
                 return reply({ error: `Tokenization batch exceeds maximum size of ${MAX_TOTAL_CHARS} characters` }, 413);
             }
+        }
+
+        const cacheKey = `reading-tok/v1/${lang}/${await sha256(JSON.stringify(texts))}`;
+        const cached = await getEdgeCacheJson(cacheKey);
+        if (cached && Array.isArray(cached.tokens) && cached.tokens.length === texts.length) {
+            return reply(cached, 200, { 'X-Cache': 'HIT' });
         }
 
         const authResult = await validateAuthToken(request, env, { accessState: 'cached' });
@@ -110,10 +119,15 @@ export async function onRequest(context) {
             const missingJaPos = lang === 'ja' && allTokens.some(line =>
                 line.some(t => isKuromojiSafeToken(t) && !t.partOfSpeech)
             );
+            const isFallback = !isTokenizerReady(lang) || missingJaPos;
+            const payload = { tokens: allTokens, isFallback };
+            if (!isFallback) {
+                putEdgeCacheJson(cacheKey, payload, EDGE_CACHE_TTL_SECONDS, context);
+            }
             return reply(
-                { tokens: allTokens, isFallback: !isTokenizerReady(lang) || missingJaPos },
+                payload,
                 200,
-                getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt)
+                { 'X-Cache': 'MISS', ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) }
             );
         } finally {
             inFlightRequests = Math.max(0, inFlightRequests - 1);

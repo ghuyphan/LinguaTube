@@ -365,3 +365,81 @@ test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timing
     assert.equal(failData.reason, 'missing_permissions');
     assert.deepEqual(refundCalls, [{ p_operation_id: failOpId }]);
 });
+
+test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and serves repeat requests without re-charging', async t => {
+    const userId = '11111111-1111-4111-8111-111111111193';
+    invalidateUserTokenCache(userId);
+    const token = makeAuthToken(userId);
+    const r2Store = new Map();
+    let quotaCalls = 0;
+    let elevenLabsCalls = 0;
+
+    t.mock.method(globalThis, 'fetch', async (url, init) => {
+        const strUrl = String(url);
+        if (strUrl.endsWith('/auth/v1/user')) return Response.json({ id: userId });
+        if (strUrl.endsWith('/rpc/get_user_access_state')) {
+            return Response.json({ id: userId, subscription_tier: 'pro', diamonds: 10 });
+        }
+        if (strUrl.endsWith('/rpc/consume_tts_quota')) {
+            quotaCalls++;
+            const reqBody = JSON.parse(init.body);
+            return Response.json({
+                allowed: true,
+                chars_used: reqBody.p_chars,
+                limit: reqBody.p_limit,
+                remaining: reqBody.p_limit - reqBody.p_chars,
+                period_key: reqBody.p_period_key,
+            });
+        }
+        if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
+            elevenLabsCalls++;
+            return Response.json({
+                audio_base64: btoa('cached-mp3'),
+                alignment: {
+                    characters: ['猫'],
+                    character_start_times_seconds: [0.0],
+                    character_end_times_seconds: [0.3],
+                },
+            });
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+    });
+
+    const env = {
+        SUPABASE_URL: 'https://test.supabase.co',
+        SUPABASE_SERVICE_ROLE_KEY: 'service-key',
+        ELEVENLABS_API_KEY: 'el-key',
+        TRANSCRIPT_STORAGE: {
+            async get(key) {
+                const raw = r2Store.get(key);
+                return raw ? { async json() { return JSON.parse(raw); } } : null;
+            },
+            async put(key, value) {
+                r2Store.set(key, value);
+            },
+        },
+    };
+
+    const body = { mode: 'reading', provider: 'elevenlabs', text: '猫', lang: 'ja' };
+    const makeReq = () => new Request('https://voca.study/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+    });
+
+    const first = await ttsHandler({ request: makeReq(), env, data: { parsedBody: body } });
+    assert.equal(first.status, 200);
+    assert.equal(first.headers.get('X-Cache'), 'MISS');
+    assert.equal(quotaCalls, 1);
+    assert.equal(elevenLabsCalls, 1);
+    assert.equal(r2Store.size, 1);
+
+    const second = await ttsHandler({ request: makeReq(), env, data: { parsedBody: body } });
+    assert.equal(second.status, 200);
+    assert.equal(second.headers.get('X-Cache'), 'HIT');
+    const secondData = await second.json();
+    assert.equal(secondData.audioBase64, btoa('cached-mp3'));
+    assert.equal(secondData.wordTimings.length, 1);
+    assert.equal(quotaCalls, 1, 'R2 cache hit must not re-charge quota');
+    assert.equal(elevenLabsCalls, 1, 'R2 cache hit must not re-call ElevenLabs');
+});

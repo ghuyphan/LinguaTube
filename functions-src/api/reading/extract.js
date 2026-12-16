@@ -13,7 +13,9 @@ import {
   jsonResponse,
   handleOptions,
   getRequestJson,
+  sha256,
 } from '../../utils/utils.js';
+import { getEdgeCacheJson, putEdgeCacheJson } from '../../utils/edge-cache.js';
 import { readBoundedBody } from '../../utils/response-body.js';
 import { validateAuthToken, getUserTier } from '../../middlewares/auth.js';
 import {
@@ -31,6 +33,7 @@ const RATE_LIMIT_CONFIG = {
 };
 
 const PRIVATE_NO_STORE = { 'Cache-Control': 'private, no-store' };
+const EXTRACT_CACHE_TTL_SECONDS = 24 * 3600;
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_CONTENT_CHARS = 150000;
 const MAX_REDIRECTS = 3;
@@ -339,6 +342,12 @@ export async function onRequest(context) {
     return reply({ error: 'Invalid or unsupported URL' }, 400);
   }
 
+  const cacheKey = `reading-extract/v1/${await sha256(validUrl)}`;
+  const cached = await getEdgeCacheJson(cacheKey);
+  if (cached && typeof cached.content === 'string' && cached.content.length >= 15) {
+    return reply(cached, 200, { 'X-Cache': 'HIT' });
+  }
+
   const authResult = await validateAuthToken(request, env, { accessState: 'cached' });
   if (authResult.response) return authResult.response;
   const tier = authResult.valid ? getUserTier(authResult.user) : 'anonymous';
@@ -368,10 +377,11 @@ export async function onRequest(context) {
       return reply({ error: 'No readable text found on this page' }, 422);
     }
 
+    putEdgeCacheJson(cacheKey, extracted, EXTRACT_CACHE_TTL_SECONDS, context);
     return reply(
       extracted,
       200,
-      getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt)
+      { 'X-Cache': 'MISS', ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) }
     );
   } catch (error) {
     const status = error?.status === 415 ? 415 : 502;
