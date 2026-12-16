@@ -936,10 +936,10 @@ async function main() {
         r2Put(`translations/${videoId}/${lang}-${tf.tgtLang}.json`, tf.outPath, { gzip: gzipTranslations, compact: compactR2 });
     }
 
-    // 7. Non-destructive D1 Sync (merge JSON arrays, category, primary_language, tags, levels, translation_meta, avatar, views)
+    // 7. Non-destructive D1 Sync (merge JSON arrays, category, primary_language, tags, levels, translation_meta, avatar)
     console.log(`[${videoId}] Syncing Cloudflare D1 (video_languages + translation_meta)...`);
     const safeId = videoId.replace(/'/g, "''");
-    const existingRes = runD1Query(`SELECT video_id, title, channel, channel_avatar, view_count, duration_seconds, duration_source, available_languages, sub_languages, ai_languages, primary_language, category, category_source, tags, levels, embed_blocked FROM video_languages WHERE video_id = '${safeId}'`);
+    const existingRes = runD1Query(`SELECT video_id, title, channel, channel_avatar, duration_seconds, duration_source, available_languages, sub_languages, ai_languages, primary_language, category, category_source, tags, levels, embed_blocked FROM video_languages WHERE video_id = '${safeId}'`);
     const rawRow = existingRes?.[0]?.results?.[0];
     const row = rawRow && rawRow.video_id === videoId ? rawRow : null;
 
@@ -971,12 +971,11 @@ async function main() {
         || !row.title || /^Video\s+/i.test(row.title)
         || !row.channel || row.channel === 'YouTube'
         || !row.duration_seconds
-        || !row.view_count
         || parseJsonArray(row.tags).length === 0
         || (!explicitCategory && (!row.category || row.category === 'general'));
 
     let ytMeta = aiData.ytMeta || null;
-    if (!ytMeta && needsMetaLookup && (!args.title || !args.channel || !args.duration || !explicitCategory || !row?.view_count)) {
+    if (!ytMeta && needsMetaLookup && (!args.title || !args.channel || !args.duration || !explicitCategory)) {
         try {
             ytMeta = fetchYtDlpMetadata(videoId);
         } catch (e) {
@@ -988,7 +987,6 @@ async function main() {
     const channel = args.channel || (row?.channel && row.channel !== 'YouTube' ? row.channel : null) || ytMeta?.channel || ytMeta?.uploader || row?.channel || 'YouTube';
     const duration = (args.duration ? parseInt(args.duration, 10) : 0) || row?.duration_seconds || Math.round(ytMeta?.duration || 0);
     const durationSource = row?.duration_source || (ytMeta?.duration ? 'yt_dlp' : null);
-    const viewCount = Math.max(0, Math.trunc(Number(row?.view_count || ytMeta?.view_count || args['view-count'] || 0)));
     const channelAvatar = row?.channel_avatar || args['channel-avatar'] || (await resolveChannelAvatar(ytMeta?.channel_url || ytMeta?.uploader_url, oembedAuthorUrl));
 
     const existingTags = parseJsonArray(row?.tags);
@@ -1056,7 +1054,6 @@ async function main() {
             `title = '${esc(title)}', ` +
             `channel = '${esc(channel)}', ` +
             `channel_avatar = COALESCE(channel_avatar, ${channelAvatarSqlVal}), ` +
-            `view_count = CASE WHEN view_count > 0 THEN view_count ELSE ${viewCount} END, ` +
             `duration_seconds = ${duration || 'NULL'}, ` +
             `duration_source = COALESCE(duration_source, ${durationSourceSqlVal}), ` +
             `available_languages = '${esc(newAvailableLangs)}', ` +
@@ -1074,9 +1071,9 @@ async function main() {
     } else if (upsert) {
         sqlStatements.push(
             `INSERT INTO video_languages (` +
-            `video_id, title, channel, channel_avatar, view_count, duration_seconds, duration_source, available_languages, sub_languages, primary_language, category, category_source, tags, levels, ai_languages, embed_blocked, created_at, updated_at` +
+            `video_id, title, channel, channel_avatar, duration_seconds, duration_source, available_languages, sub_languages, primary_language, category, category_source, tags, levels, ai_languages, embed_blocked, created_at, updated_at` +
             `) VALUES (` +
-            `'${safeId}', '${esc(title)}', '${esc(channel)}', ${channelAvatarSqlVal}, ${viewCount}, ${duration || 'NULL'}, ${durationSourceSqlVal}, '${esc(newAvailableLangs)}', '${esc(newSubLangs)}', '${esc(resolvedPrimaryLang)}', '${esc(resolvedCategory)}', ${categorySourceSqlVal}, '${esc(mergedTagsJson)}', ${levelsSqlVal}, '${esc(newAiLangs)}', 0, strftime('%s', 'now'), strftime('%s', 'now')` +
+            `'${safeId}', '${esc(title)}', '${esc(channel)}', ${channelAvatarSqlVal}, ${duration || 'NULL'}, ${durationSourceSqlVal}, '${esc(newAvailableLangs)}', '${esc(newSubLangs)}', '${esc(resolvedPrimaryLang)}', '${esc(resolvedCategory)}', ${categorySourceSqlVal}, '${esc(mergedTagsJson)}', ${levelsSqlVal}, '${esc(newAiLangs)}', 0, strftime('%s', 'now'), strftime('%s', 'now')` +
             `);`
         );
     } else {

@@ -360,7 +360,6 @@ async function main() {
                 title: meta.title || null,
                 channel: meta.channel || meta.uploader || null,
                 duration: dur,
-                view_count: meta.view_count || 0,
                 channel_url: meta.channel_url || null,
                 uploader_url: meta.uploader_url || null,
                 categories: Array.isArray(meta.categories) ? meta.categories : [],
