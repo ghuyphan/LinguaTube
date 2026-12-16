@@ -9,8 +9,8 @@ import { readBoundedBody } from '../utils/response-body.js';
  *    - Responses use Cache-Control: private, no-store while caching synthesized chunks
  *      server-side (Edge Cache for Edge TTS; R2 + Edge Cache for ElevenLabs).
  *    - provider='edge' (default): tiered rate limit, $0 cost.
- *    - provider='elevenlabs': authenticated users with tiered monthly quotas
- *      (Free/Pro/Premium) enforced atomically via Supabase consume_tts_quota / refund_tts_quota RPCs.
+ *    - provider='elevenlabs': authenticated users charged 1 Diamond per unlocked chapter
+ *      (0 Diamonds on R2 cache hit) via idempotent consume_transcription_credits / refund_transcription_credits RPCs.
  */
 
 import {
@@ -45,6 +45,7 @@ import {
   getTieredConfig,
 } from '../middlewares/rate-limiter.js';
 import { serviceRoleRequest } from '../services/supabase-rest.js';
+import { verifyTurnstileToken } from '../services/turnstile.service.js';
 
 // In-memory rate limiting map across warm Worker isolate requests for legacy word lookups
 const memTtsRateLimits = new Map();
@@ -60,16 +61,7 @@ const READING_EDGE_RATE_LIMIT = {
 
 const READING_MAX_CHARS = 600;
 const READING_TTS_CACHE_TTL_SECONDS = 30 * 24 * 3600;
-const DEFAULT_ELEVENLABS_TIER_LIMITS = {
-  free: 2000,
-  pro: 15000,
-  premium: 50000,
-};
-const ELEVENLABS_TIER_ENV_KEYS = {
-  free: ['ELEVENLABS_TTS_FREE_MONTHLY_CHAR_LIMIT'],
-  pro: ['ELEVENLABS_TTS_PRO_MONTHLY_CHAR_LIMIT'],
-  premium: ['ELEVENLABS_TTS_PREMIUM_MONTHLY_CHAR_LIMIT', 'ELEVENLABS_TTS_MONTHLY_CHAR_LIMIT'],
-};
+const READING_EL_DIAMOND_COST = 1;
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PRIVATE_NO_STORE = { 'Cache-Control': 'private, no-store' };
 const AUDIO_CORS_HEADERS = {
@@ -88,18 +80,6 @@ function buildAudioResponse(buffer, extraHeaders) {
       ...extraHeaders,
     },
   });
-}
-
-function resolveElevenLabsMonthlyLimit(tier, env) {
-  const keys = ELEVENLABS_TIER_ENV_KEYS[tier] || ELEVENLABS_TIER_ENV_KEYS.free;
-  for (const key of keys) {
-    const raw = env?.[key];
-    if (raw !== undefined && raw !== '') {
-      const parsed = Number(raw);
-      if (Number.isFinite(parsed) && parsed >= 0) return Math.floor(parsed);
-    }
-  }
-  return DEFAULT_ELEVENLABS_TIER_LIMITS[tier] ?? DEFAULT_ELEVENLABS_TIER_LIMITS.free;
 }
 
 function checkInMemoryRateLimit(clientIp) {
@@ -134,14 +114,6 @@ function bytesToBase64(bytes) {
     binary += String.fromCharCode(...slice);
   }
   return btoa(binary);
-}
-
-function getUtcPeriodInfo(now = new Date()) {
-  const year = now.getUTCFullYear();
-  const month = now.getUTCMonth();
-  const periodKey = `${year}-${String(month + 1).padStart(2, '0')}`;
-  const resetsAt = new Date(Date.UTC(year, month + 1, 1, 0, 0, 0)).toISOString();
-  return { periodKey, resetsAt };
 }
 
 async function fetchGoogleTts(text, lang) {
@@ -214,6 +186,9 @@ async function handleReadingTts(context, body) {
   const provider = body?.provider ?? 'edge';
   const rawIncludeTimings = body?.includeTimings;
   const rawOperationId = body?.operationId;
+  const rawChapterKey = body?.chapterKey;
+  const rawTurnstileToken = body?.turnstileToken;
+  const rawQuoteOnly = body?.quoteOnly;
 
   if (
     typeof text !== 'string' ||
@@ -222,7 +197,10 @@ async function handleReadingTts(context, body) {
     (rate != null && typeof rate !== 'string' && typeof rate !== 'number') ||
     (rawIncludeTimings != null && typeof rawIncludeTimings !== 'boolean') ||
     typeof provider !== 'string' ||
-    (rawOperationId != null && typeof rawOperationId !== 'string')
+    (rawOperationId != null && typeof rawOperationId !== 'string') ||
+    (rawChapterKey != null && (typeof rawChapterKey !== 'string' || rawChapterKey.length > 160)) ||
+    (rawTurnstileToken != null && typeof rawTurnstileToken !== 'string') ||
+    (rawQuoteOnly != null && typeof rawQuoteOnly !== 'boolean')
   ) {
     return reply({ error: 'Invalid TTS parameter types' }, 400);
   }
@@ -331,23 +309,24 @@ async function handleReadingTts(context, body) {
     }
   }
 
-  // Provider: ElevenLabs Flash v2.5 (authenticated users with tiered atomic monthly quota)
+  // Provider: ElevenLabs Flash v2.5 (1 Diamond per unlocked chapter; 0 on R2 cache hit)
   const authResult = await validateAuthToken(request, env, { accessState: 'live' });
   if (authResult.response) return authResult.response;
   if (!authResult.valid) return unauthorizedResponse(authResult.error);
 
-  const tier = getUserTier(authResult.user);
-  const monthlyLimit = resolveElevenLabsMonthlyLimit(tier, env);
   const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
 
-  // Shared R2 + Edge Cache for ElevenLabs chunks (saves upstream cost & user quota on repeat reads)
+  // Shared R2 + Edge Cache for ElevenLabs chunks (0 Diamonds & $0 upstream cost on repeat reads)
   const elHash = await sha256(`${resolvedVoice}|${cleanLang}|${cleanText}`);
   const elEdgeKey = `reading-tts/el/v1/${elHash}`;
   const elR2Key = `tts-cache/el/v1/${elHash}.json`;
   const r2Opts = { r2: env?.TRANSCRIPT_STORAGE, r2Key: elR2Key };
   const cachedEl = await getEdgeCacheJson(elEdgeKey, { ...r2Opts, ttlSeconds: READING_TTS_CACHE_TTL_SECONDS, context });
   if (cachedEl && typeof cachedEl.audioBase64 === 'string' && cachedEl.audioBase64.length > 0) {
+    if (rawQuoteOnly === true) {
+      return reply({ cached: true, unlocked: true, diamondCost: 0 }, 200);
+    }
     const cachedVoice = cachedEl.voice || resolvedVoice;
     return reply(
       {
@@ -356,6 +335,7 @@ async function handleReadingTts(context, body) {
         engine: 'elevenlabs',
         voice: cachedVoice,
         wordTimings: rawIncludeTimings !== false ? (cachedEl.wordTimings || []) : [],
+        diamondCost: 0,
       },
       200,
       { 'X-TTS-Engine': 'ElevenLabs-Flash', 'X-TTS-Voice': cachedVoice, 'X-Cache': 'HIT' }
@@ -363,45 +343,93 @@ async function handleReadingTts(context, body) {
   }
 
   const elevenLabsApiKey = env?.ELEVENLABS_TTS_API_KEY || env?.ELEVENLABS_API_KEY;
-  if (!elevenLabsApiKey) return reply({ error: 'ElevenLabs TTS not configured' }, 503);
-
-  const operationId = rawOperationId || crypto.randomUUID();
-  if (!UUID_REGEX.test(operationId)) {
-    return reply({ error: 'Invalid operationId (UUID required)' }, 400);
+  if (!elevenLabsApiKey && rawQuoteOnly !== true) {
+    return reply({ error: 'ElevenLabs TTS not configured' }, 503);
   }
 
-  const { periodKey, resetsAt } = getUtcPeriodInfo();
-  let quota;
+  const cleanChapterKey = rawChapterKey?.trim() || '';
+  let jobId;
+  if (cleanChapterKey) {
+    const chHash = await sha256(`${authResult.userId}:${resolvedVoice}:${cleanChapterKey}`);
+    jobId = `tts:ch:${chHash.slice(0, 40)}`;
+  } else {
+    const operationId = rawOperationId || crypto.randomUUID();
+    if (!UUID_REGEX.test(operationId)) {
+      return reply({ error: 'Invalid operationId (UUID required)' }, 400);
+    }
+    jobId = `tts:op:${operationId}`;
+  }
+
+  // Check whether this chapter/job is already unlocked for this user.
+  // Brand-new uncached unlocks require Turnstile verification before charging a diamond.
+  let alreadyUnlocked = false;
+  if (cleanChapterKey) {
+    try {
+      const existing = await serviceRoleRequest(
+        env,
+        `transcription_credit_operations?job_id=eq.${encodeURIComponent(jobId)}&user_id=eq.${encodeURIComponent(authResult.userId)}&select=state&limit=1`,
+        { method: 'GET', timeoutMs: 4000 }
+      );
+      alreadyUnlocked = Array.isArray(existing) && existing[0]?.state === 'charged';
+    } catch {
+      alreadyUnlocked = false;
+    }
+  }
+
+  if (rawQuoteOnly === true) {
+    return reply(
+      {
+        cached: false,
+        unlocked: alreadyUnlocked,
+        diamondCost: alreadyUnlocked ? 0 : READING_EL_DIAMOND_COST,
+      },
+      200
+    );
+  }
+
+  if (!alreadyUnlocked) {
+    const clientIP = request.headers.get('cf-connecting-ip') || '';
+    const captchaCheck = await verifyTurnstileToken(
+      rawTurnstileToken,
+      env?.TURNSTILE_SECRET_KEY,
+      clientIP,
+      env?.ENVIRONMENT
+    );
+    if (!captchaCheck.valid) {
+      return reply(
+        { error: 'CAPTCHA_FAILED', message: 'Human verification required for AI voice.' },
+        403
+      );
+    }
+  }
+
+  let charge;
   try {
-    quota = await serviceRoleRequest(env, 'rpc/consume_tts_quota', {
+    charge = await serviceRoleRequest(env, 'rpc/consume_transcription_credits', {
       method: 'POST',
       body: {
+        p_job_id: jobId,
         p_user_id: authResult.userId,
-        p_operation_id: operationId,
-        p_chars: cleanText.length,
-        p_period_key: periodKey,
-        p_limit: monthlyLimit,
+        p_amount: READING_EL_DIAMOND_COST,
       },
       timeoutMs: 5000,
     });
   } catch (error) {
-    console.error('[TTS Quota] consume_tts_quota failed:', error?.message || error);
-    return reply({ error: 'TTS quota service unavailable' }, 503);
+    console.error('[TTS Diamonds] consume_transcription_credits failed:', error?.message || error);
+    return reply({ error: 'Diamond service unavailable' }, 503);
   }
 
-  if (!quota?.allowed) {
+  if (!charge?.success) {
     return reply(
       {
-        error: 'TTS_QUOTA_EXCEEDED',
-        tier,
-        charsUsed: quota?.chars_used ?? monthlyLimit,
-        limit: monthlyLimit,
-        remaining: 0,
-        resetsAt,
+        error: 'INSUFFICIENT_DIAMONDS',
+        diamonds: Number.isFinite(charge?.diamonds) ? charge.diamonds : 0,
+        requiredDiamonds: READING_EL_DIAMOND_COST,
       },
-      429
+      402
     );
   }
+  const wasFreshCharge = charge.state !== 'charged';
 
   try {
     const result = await new ElevenLabsProvider(elevenLabsApiKey).synthesizeSpeech(cleanText, {
@@ -426,11 +454,8 @@ async function handleReadingTts(context, body) {
         engine: 'elevenlabs',
         voice: result.voice,
         wordTimings: result.wordTimings,
-        quota: {
-          charsUsed: quota.chars_used,
-          limit: monthlyLimit,
-          remaining: quota.remaining,
-        },
+        diamonds: charge.diamonds,
+        diamondCost: wasFreshCharge ? READING_EL_DIAMOND_COST : 0,
       },
       200,
       {
@@ -440,14 +465,20 @@ async function handleReadingTts(context, body) {
       }
     );
   } catch (error) {
-    console.warn('[ElevenLabs TTS] Synthesis failed; refunding quota:', error?.message || error);
-    await serviceRoleRequest(env, 'rpc/refund_tts_quota', {
-      method: 'POST',
-      body: { p_operation_id: operationId },
-      timeoutMs: 5000,
-    }).catch((refundError) => {
-      console.error('[TTS Quota] refund_tts_quota failed:', refundError?.message || refundError);
-    });
+    console.warn('[ElevenLabs TTS] Synthesis failed:', error?.message || error);
+    if (wasFreshCharge) {
+      await serviceRoleRequest(env, 'rpc/refund_transcription_credits', {
+        method: 'POST',
+        body: {
+          p_job_id: jobId,
+          p_user_id: authResult.userId,
+          p_amount: READING_EL_DIAMOND_COST,
+        },
+        timeoutMs: 5000,
+      }).catch((refundError) => {
+        console.error('[TTS Diamonds] refund_transcription_credits failed:', refundError?.message || refundError);
+      });
+    }
     return reply(
       {
         error: 'ElevenLabs TTS synthesis failed',

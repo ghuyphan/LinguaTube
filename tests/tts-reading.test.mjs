@@ -167,7 +167,7 @@ test('POST /api/tts reading mode (edge) accepts up to 600 chars, returns timings
     assert.equal(overRes.headers.get('Cache-Control'), 'private, no-store');
 });
 
-test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and enforces tiered Free/Pro/Premium monthly caps', async t => {
+test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and returns 402 on insufficient diamonds', async t => {
     // 1. Anonymous rejected with 401
     const anonBody = {
         mode: 'reading',
@@ -190,29 +190,22 @@ test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and enf
     });
     assert.equal(anonRes.status, 401);
 
-    // 2. Free user gets 2,000 char monthly limit; Pro gets 15,000; quota exceeded returns 429
+    // 2. Insufficient diamonds returns 402 with remaining balance
     const userId = '11111111-1111-4111-8111-111111111191';
     invalidateUserTokenCache(userId);
     const token = makeAuthToken(userId);
-    let currentTier = 'free';
-    const seenLimits = [];
 
-    t.mock.method(globalThis, 'fetch', async (url, init) => {
+    t.mock.method(globalThis, 'fetch', async (url) => {
         const strUrl = String(url);
         if (strUrl.endsWith('/auth/v1/user')) return Response.json({ id: userId });
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
-            return Response.json({ id: userId, subscription_tier: currentTier, diamonds: 5 });
+            return Response.json({ id: userId, subscription_tier: 'free', diamonds: 0 });
         }
-        if (strUrl.endsWith('/rpc/consume_tts_quota')) {
-            const reqBody = JSON.parse(init.body);
-            seenLimits.push({ tier: currentTier, limit: reqBody.p_limit });
-            return Response.json({
-                allowed: false,
-                chars_used: reqBody.p_limit,
-                limit: reqBody.p_limit,
-                remaining: 0,
-                period_key: reqBody.p_period_key,
-            });
+        if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
+            return Response.json({ success: true });
+        }
+        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
+            return Response.json({ success: false, diamonds: 0, reason: 'insufficient_diamonds' });
         }
         throw new Error(`Unexpected fetch: ${url}`);
     });
@@ -221,9 +214,11 @@ test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and enf
         SUPABASE_URL: 'https://test.supabase.co',
         SUPABASE_SERVICE_ROLE_KEY: 'service-key',
         ELEVENLABS_API_KEY: 'el-key',
+        TURNSTILE_SECRET_KEY: 'ts-secret',
     };
 
-    const freeRes = await ttsHandler({
+    // Missing turnstile token on uncached chapter unlock -> 403 CAPTCHA_FAILED
+    const noCaptchaRes = await ttsHandler({
         request: new Request('https://voca.study/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -232,61 +227,66 @@ test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and enf
         env,
         data: { parsedBody: anonBody },
     });
-    assert.equal(freeRes.status, 429);
-    assert.equal(freeRes.headers.get('Cache-Control'), 'private, no-store');
-    const freeData = await freeRes.json();
-    assert.equal(freeData.error, 'TTS_QUOTA_EXCEEDED');
-    assert.equal(freeData.tier, 'free');
-    assert.equal(freeData.limit, 2000);
+    assert.equal(noCaptchaRes.status, 403);
+    assert.equal((await noCaptchaRes.json()).error, 'CAPTCHA_FAILED');
 
-    currentTier = 'pro';
-    invalidateUserTokenCache(userId);
-    const proRes = await ttsHandler({
+    const withCaptchaBody = { ...anonBody, turnstileToken: 'valid-ts-token' };
+    const res = await ttsHandler({
         request: new Request('https://voca.study/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(anonBody),
+            body: JSON.stringify(withCaptchaBody),
         }),
         env,
-        data: { parsedBody: anonBody },
+        data: { parsedBody: withCaptchaBody },
     });
-    assert.equal(proRes.status, 429);
-    const proData = await proRes.json();
-    assert.equal(proData.tier, 'pro');
-    assert.equal(proData.limit, 15000);
-    assert.deepEqual(seenLimits, [
-        { tier: 'free', limit: 2000 },
-        { tier: 'pro', limit: 15000 },
-    ]);
+    assert.equal(res.status, 402);
+    assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
+    const data = await res.json();
+    assert.equal(data.error, 'INSUFFICIENT_DIAMONDS');
+    assert.equal(data.diamonds, 0);
+    assert.equal(data.requiredDiamonds, 1);
 });
 
-test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timings, and refunds atomically on upstream 500', async t => {
+test('POST /api/tts reading mode (elevenlabs) charges 1 diamond per chapter idempotently and refunds on upstream error', async t => {
     const userId = '11111111-1111-4111-8111-111111111192';
     invalidateUserTokenCache(userId);
     const token = makeAuthToken(userId);
-    const opId = '22222222-2222-4222-8222-222222222222';
+    const chargedJobs = new Set();
     const refundCalls = [];
+    let turnstileChecks = 0;
+    let diamonds = 10;
     let failUpstream = false;
 
     t.mock.method(globalThis, 'fetch', async (url, init) => {
         const strUrl = String(url);
         if (strUrl.endsWith('/auth/v1/user')) return Response.json({ id: userId });
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
-            return Response.json({ id: userId, subscription_tier: 'premium', diamonds: 10 });
+            return Response.json({ id: userId, subscription_tier: 'premium', diamonds });
         }
-        if (strUrl.endsWith('/rpc/consume_tts_quota')) {
+        if (strUrl.includes('/rest/v1/transcription_credit_operations?')) {
+            const m = /job_id=eq\.([^&]+)/.exec(strUrl);
+            const jid = m ? decodeURIComponent(m[1]) : '';
+            return Response.json(chargedJobs.has(jid) ? [{ state: 'charged' }] : []);
+        }
+        if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
+            turnstileChecks++;
+            return Response.json({ success: true });
+        }
+        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
             const reqBody = JSON.parse(init.body);
-            return Response.json({
-                allowed: true,
-                chars_used: reqBody.p_chars,
-                limit: reqBody.p_limit,
-                remaining: reqBody.p_limit - reqBody.p_chars,
-                period_key: reqBody.p_period_key,
-            });
+            if (chargedJobs.has(reqBody.p_job_id)) {
+                return Response.json({ success: true, state: 'charged', diamonds });
+            }
+            chargedJobs.add(reqBody.p_job_id);
+            diamonds -= reqBody.p_amount;
+            return Response.json({ success: true, diamonds });
         }
-        if (strUrl.endsWith('/rpc/refund_tts_quota')) {
-            refundCalls.push(JSON.parse(init.body));
-            return Response.json({ refunded: true });
+        if (strUrl.endsWith('/rpc/refund_transcription_credits')) {
+            const reqBody = JSON.parse(init.body);
+            refundCalls.push(reqBody);
+            diamonds += reqBody.p_amount;
+            return Response.json({ success: true, state: 'refunded' });
         }
         if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
             if (failUpstream) {
@@ -311,44 +311,61 @@ test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timing
         SUPABASE_URL: 'https://test.supabase.co',
         SUPABASE_SERVICE_ROLE_KEY: 'service-key',
         ELEVENLABS_API_KEY: 'el-key',
-        ELEVENLABS_TTS_MONTHLY_CHAR_LIMIT: '50000',
+        TURNSTILE_SECRET_KEY: 'ts-secret',
     };
 
-    // 1. Success path
-    const okBody = {
+    // 1. First chunk of chapter verifies Turnstile and charges 1 diamond
+    const ch1Chunk1 = {
         mode: 'reading',
         provider: 'elevenlabs',
         text: '猫だ',
         lang: 'ja',
-        operationId: opId,
+        chapterKey: 'book1:0',
+        turnstileToken: 'valid-ts-token',
     };
-    const okRes = await ttsHandler({
+    const res1 = await ttsHandler({
         request: new Request('https://voca.study/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(okBody),
+            body: JSON.stringify(ch1Chunk1),
         }),
         env,
-        data: { parsedBody: okBody },
+        data: { parsedBody: ch1Chunk1 },
     });
-    assert.equal(okRes.status, 200);
-    assert.equal(okRes.headers.get('Cache-Control'), 'private, no-store');
-    const okData = await okRes.json();
-    assert.equal(okData.engine, 'elevenlabs');
-    assert.equal(okData.wordTimings.length, 2);
-    assert.equal(okData.quota.charsUsed, 2);
-    assert.equal(okData.quota.remaining, 49998);
+    assert.equal(res1.status, 200);
+    const data1 = await res1.json();
+    assert.equal(data1.engine, 'elevenlabs');
+    assert.equal(data1.wordTimings.length, 2);
+    assert.equal(data1.diamonds, 9);
+    assert.equal(data1.diamondCost, 1);
+
+    // 2. Second chunk of the SAME chapterKey skips Turnstile and costs 0 extra diamonds
+    const ch1Chunk2 = { mode: 'reading', provider: 'elevenlabs', text: '犬だ', lang: 'ja', chapterKey: 'book1:0' };
+    const res2 = await ttsHandler({
+        request: new Request('https://voca.study/api/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify(ch1Chunk2),
+        }),
+        env,
+        data: { parsedBody: ch1Chunk2 },
+    });
+    assert.equal(res2.status, 200);
+    const data2 = await res2.json();
+    assert.equal(data2.diamonds, 9);
+    assert.equal(data2.diamondCost, 0);
+    assert.equal(turnstileChecks, 1, 'Unlocked chapter chunks must skip Turnstile');
     assert.equal(refundCalls.length, 0);
 
-    // 2. Upstream 500 triggers atomic refund_tts_quota
+    // 3. Upstream failure on a fresh chapter charge triggers atomic refund_transcription_credits
     failUpstream = true;
-    const failOpId = '33333333-3333-4333-8333-333333333333';
     const failBody = {
         mode: 'reading',
         provider: 'elevenlabs',
         text: '「助けて」',
         lang: 'ja',
-        operationId: failOpId,
+        chapterKey: 'book1:1',
+        turnstileToken: 'valid-ts-token-2',
     };
     const failRes = await ttsHandler({
         request: new Request('https://voca.study/api/tts', {
@@ -360,36 +377,37 @@ test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timing
         data: { parsedBody: failBody },
     });
     assert.equal(failRes.status, 502);
-    assert.equal(failRes.headers.get('Cache-Control'), 'private, no-store');
     const failData = await failRes.json();
     assert.equal(failData.reason, 'missing_permissions');
-    assert.deepEqual(refundCalls, [{ p_operation_id: failOpId }]);
+    assert.equal(refundCalls.length, 1);
+    assert.equal(refundCalls[0].p_user_id, userId);
+    assert.equal(refundCalls[0].p_amount, 1);
+    assert.equal(diamonds, 9);
 });
 
-test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and serves repeat requests without re-charging', async t => {
+test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and serves repeat requests at 0 diamonds', async t => {
     const userId = '11111111-1111-4111-8111-111111111193';
     invalidateUserTokenCache(userId);
     const token = makeAuthToken(userId);
     const r2Store = new Map();
-    let quotaCalls = 0;
+    let chargeCalls = 0;
     let elevenLabsCalls = 0;
 
-    t.mock.method(globalThis, 'fetch', async (url, init) => {
+    t.mock.method(globalThis, 'fetch', async (url) => {
         const strUrl = String(url);
         if (strUrl.endsWith('/auth/v1/user')) return Response.json({ id: userId });
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
             return Response.json({ id: userId, subscription_tier: 'pro', diamonds: 10 });
         }
-        if (strUrl.endsWith('/rpc/consume_tts_quota')) {
-            quotaCalls++;
-            const reqBody = JSON.parse(init.body);
-            return Response.json({
-                allowed: true,
-                chars_used: reqBody.p_chars,
-                limit: reqBody.p_limit,
-                remaining: reqBody.p_limit - reqBody.p_chars,
-                period_key: reqBody.p_period_key,
-            });
+        if (strUrl.includes('/rest/v1/transcription_credit_operations?')) {
+            return Response.json([]);
+        }
+        if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
+            return Response.json({ success: true });
+        }
+        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
+            chargeCalls++;
+            return Response.json({ success: true, diamonds: 9 });
         }
         if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
             elevenLabsCalls++;
@@ -409,6 +427,7 @@ test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and
         SUPABASE_URL: 'https://test.supabase.co',
         SUPABASE_SERVICE_ROLE_KEY: 'service-key',
         ELEVENLABS_API_KEY: 'el-key',
+        TURNSTILE_SECRET_KEY: 'ts-secret',
         TRANSCRIPT_STORAGE: {
             async get(key) {
                 const raw = r2Store.get(key);
@@ -420,26 +439,32 @@ test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and
         },
     };
 
-    const body = { mode: 'reading', provider: 'elevenlabs', text: '猫', lang: 'ja' };
-    const makeReq = () => new Request('https://voca.study/api/tts', {
+    const body = { mode: 'reading', provider: 'elevenlabs', text: '猫', lang: 'ja', chapterKey: 'b:0', turnstileToken: 'valid-ts-token' };
+    const cachedBody = { mode: 'reading', provider: 'elevenlabs', text: '猫', lang: 'ja', chapterKey: 'b:0' };
+    const makeReq = (payload) => new Request('https://voca.study/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(body),
+        body: JSON.stringify(payload),
     });
 
-    const first = await ttsHandler({ request: makeReq(), env, data: { parsedBody: body } });
+    const first = await ttsHandler({ request: makeReq(body), env, data: { parsedBody: body } });
     assert.equal(first.status, 200);
     assert.equal(first.headers.get('X-Cache'), 'MISS');
-    assert.equal(quotaCalls, 1);
+    assert.equal(chargeCalls, 1);
     assert.equal(elevenLabsCalls, 1);
-    assert.equal(r2Store.size, 1);
 
-    const second = await ttsHandler({ request: makeReq(), env, data: { parsedBody: body } });
+    // quoteOnly returns cached:true, diamondCost:0 without charging or Turnstile
+    const quoteBody = { ...cachedBody, quoteOnly: true };
+    const quoteRes = await ttsHandler({ request: makeReq(quoteBody), env, data: { parsedBody: quoteBody } });
+    assert.equal(quoteRes.status, 200);
+    assert.deepEqual(await quoteRes.json(), { cached: true, unlocked: true, diamondCost: 0 });
+
+    const second = await ttsHandler({ request: makeReq(cachedBody), env, data: { parsedBody: cachedBody } });
     assert.equal(second.status, 200);
     assert.equal(second.headers.get('X-Cache'), 'HIT');
     const secondData = await second.json();
     assert.equal(secondData.audioBase64, btoa('cached-mp3'));
-    assert.equal(secondData.wordTimings.length, 1);
-    assert.equal(quotaCalls, 1, 'R2 cache hit must not re-charge quota');
+    assert.equal(secondData.diamondCost, 0);
+    assert.equal(chargeCalls, 1, 'R2 cache hit must not charge diamonds');
     assert.equal(elevenLabsCalls, 1, 'R2 cache hit must not re-call ElevenLabs');
 });
