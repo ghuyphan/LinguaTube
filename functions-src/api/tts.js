@@ -322,7 +322,8 @@ async function handleReadingTts(context, body) {
   const monthlyLimit = resolveElevenLabsMonthlyLimit(tier, env);
   const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
-  if (!env?.ELEVENLABS_API_KEY) return reply({ error: 'ElevenLabs TTS not configured' }, 503);
+  const elevenLabsApiKey = env?.ELEVENLABS_TTS_API_KEY || env?.ELEVENLABS_API_KEY;
+  if (!elevenLabsApiKey) return reply({ error: 'ElevenLabs TTS not configured' }, 503);
 
   const operationId = rawOperationId || crypto.randomUUID();
   if (!UUID_REGEX.test(operationId)) {
@@ -363,7 +364,7 @@ async function handleReadingTts(context, body) {
   }
 
   try {
-    const result = await new ElevenLabsProvider(env.ELEVENLABS_API_KEY).synthesizeSpeech(cleanText, {
+    const result = await new ElevenLabsProvider(elevenLabsApiKey).synthesizeSpeech(cleanText, {
       voiceId: resolvedVoice,
       language: cleanLang,
       includeTimings: rawIncludeTimings !== false,
@@ -398,7 +399,13 @@ async function handleReadingTts(context, body) {
     }).catch((refundError) => {
       console.error('[TTS Quota] refund_tts_quota failed:', refundError?.message || refundError);
     });
-    return reply({ error: 'ElevenLabs TTS synthesis failed' }, 502);
+    return reply(
+      {
+        error: 'ElevenLabs TTS synthesis failed',
+        ...(error?.detailStatus ? { reason: error.detailStatus } : {}),
+      },
+      502
+    );
   }
 }
 

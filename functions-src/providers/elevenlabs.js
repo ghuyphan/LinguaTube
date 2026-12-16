@@ -196,9 +196,24 @@ export class ElevenLabsProvider {
         });
 
         if (!response.ok) {
-            await response.body?.cancel().catch(() => {});
-            const err = new Error(`ElevenLabs TTS failed (${response.status})`);
+            let detailStatus = '';
+            let detailMessage = '';
+            try {
+                const raw = new TextDecoder().decode(await readBoundedBody(response, signal, 4096));
+                const parsed = JSON.parse(raw);
+                if (typeof parsed?.detail?.status === 'string') {
+                    detailStatus = parsed.detail.status;
+                }
+                if (typeof parsed?.detail?.message === 'string') {
+                    detailMessage = parsed.detail.message.slice(0, 200);
+                }
+            } catch {
+                await response.body?.cancel().catch(() => {});
+            }
+            const suffix = [detailStatus, detailMessage].filter(Boolean).join(': ');
+            const err = new Error(`ElevenLabs TTS failed (${response.status}${suffix ? ` - ${suffix}` : ''})`);
             err.status = response.status;
+            if (detailStatus) err.detailStatus = detailStatus;
             throw err;
         }
 

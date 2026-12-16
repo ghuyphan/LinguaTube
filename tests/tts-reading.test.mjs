@@ -4,6 +4,8 @@ import { onRequest as ttsHandler } from '../functions-src/api/tts.js';
 import {
     parseEdgeWordBoundaryFrame,
     normalizeSpeechRate,
+    makeSecMsGec,
+    SEC_MS_GEC_VERSION,
     VOICE_PRESETS,
 } from '../functions-src/utils/edge-tts.js';
 import { alignmentToWordTimings } from '../functions-src/providers/elevenlabs.js';
@@ -70,7 +72,7 @@ class FakeEdgeWebSocket {
     }
 }
 
-test('parseEdgeWordBoundaryFrame extracts 100ns ticks into seconds', () => {
+test('parseEdgeWordBoundaryFrame extracts 100ns ticks into seconds', async () => {
     const frame = `X-RequestId:1\r\nPath:audio.metadata\r\n\r\n${JSON.stringify({
         Metadata: [
             { Type: 'WordBoundary', Data: { Offset: 5000000, Duration: 2500000, text: { Text: 'Hello' } } },
@@ -86,6 +88,9 @@ test('parseEdgeWordBoundaryFrame extracts 100ns ticks into seconds', () => {
     assert.equal(normalizeSpeechRate(1.5), '+30%');
     assert.equal(normalizeSpeechRate('bad;injection'), '+0%');
     assert.equal(VOICE_PRESETS.ja.length >= 2, true);
+    assert.equal(SEC_MS_GEC_VERSION.startsWith('2-'), true);
+    const token = await makeSecMsGec(1797400000);
+    assert.match(token, /^[0-9A-F]{16}-[0-9A-F]{64}$/);
 });
 
 test('alignmentToWordTimings groups Latin words and emits CJK characters accurately', () => {
@@ -284,7 +289,12 @@ test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timing
             return Response.json({ refunded: true });
         }
         if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
-            if (failUpstream) return new Response('upstream error', { status: 500 });
+            if (failUpstream) {
+                return Response.json(
+                    { detail: { status: 'missing_permissions', message: 'Missing text_to_speech permission' } },
+                    { status: 401 }
+                );
+            }
             return Response.json({
                 audio_base64: btoa('fake-mp3-data'),
                 alignment: {
@@ -351,5 +361,7 @@ test('POST /api/tts reading mode (elevenlabs) meters quota, returns audio+timing
     });
     assert.equal(failRes.status, 502);
     assert.equal(failRes.headers.get('Cache-Control'), 'private, no-store');
+    const failData = await failRes.json();
+    assert.equal(failData.reason, 'missing_permissions');
     assert.deepEqual(refundCalls, [{ p_operation_id: failOpId }]);
 });
