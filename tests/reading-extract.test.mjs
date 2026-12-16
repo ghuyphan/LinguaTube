@@ -6,6 +6,10 @@ import {
   extractArticleFromHtml,
   onRequest,
 } from '../functions-src/api/reading/extract.js';
+import {
+  classifyKnownReadingBook,
+  upsertDiscoveredBook,
+} from '../functions-src/data/recommended-books.js';
 
 test('validatePublicHttpUrl blocks SSRF, private IPs, and non-HTTP schemes', () => {
   assert.equal(validatePublicHttpUrl('https://ncode.syosetu.com/n9636x/1/'), 'https://ncode.syosetu.com/n9636x/1/');
@@ -55,4 +59,75 @@ test('POST /api/reading/extract rejects unsafe URLs with 400 and private no-stor
   const res = await onRequest({ request: req, env: {} });
   assert.equal(res.status, 400);
   assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
+});
+
+test('classifyKnownReadingBook normalizes known reading domains and ignores unknown hosts', async () => {
+  const syo = await classifyKnownReadingBook({
+    sourceUrl: 'https://ncode.syosetu.com/n9669bk/12/',
+    title: '第12話',
+    bookTitle: '無職転生',
+    author: '理不尽な孫の手',
+    coverUrl: 'https://example.com/mushoku.jpg',
+  });
+  assert.equal(syo.id, 'syosetu_n9669bk');
+  assert.equal(syo.sourceUrl, 'https://ncode.syosetu.com/n9669bk/1/');
+  assert.equal(syo.title, '無職転生');
+  assert.equal(syo.language, 'ja');
+  assert.equal(syo.sourceLabel, 'Syosetsu');
+
+  const unknown = await classifyKnownReadingBook({
+    sourceUrl: 'https://random-blog.example.com/post/1',
+    title: 'My Blog Post',
+  });
+  assert.equal(unknown, null);
+});
+
+test('upsertDiscoveredBook inserts new book and bumps popularity without overwriting curated metadata', async () => {
+  const rows = new Map();
+  const mockDb = {
+    prepare() {
+      return {
+        bind(id, title, author, language, level, category, sourceLabel, sourceUrl, coverUrl) {
+          return {
+            async run() {
+              const existing = rows.get(id);
+              if (existing) {
+                existing.popularity += 1;
+                if (!existing.author && author) existing.author = author;
+                if (!existing.cover_url && coverUrl) existing.cover_url = coverUrl;
+              } else {
+                rows.set(id, {
+                  id, title, author, language, level, category,
+                  source_label: sourceLabel, source_url: sourceUrl, cover_url: coverUrl, popularity: 1,
+                });
+              }
+              return { success: true };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  assert.equal(await upsertDiscoveredBook(mockDb, {
+    sourceUrl: 'https://kakuyomu.jp/works/16817330667519070884/episodes/123',
+    title: '第1話',
+    bookTitle: '異世界テスト小説',
+    author: '作者A',
+    coverUrl: '',
+  }), true);
+  assert.equal(rows.get('kakuyomu_16817330667519070884').popularity, 1);
+
+  assert.equal(await upsertDiscoveredBook(mockDb, {
+    sourceUrl: 'https://kakuyomu.jp/works/16817330667519070884/episodes/456',
+    title: '第2話',
+    bookTitle: '別のタイトル',
+    author: '別の作者',
+    coverUrl: 'https://example.com/cover.jpg',
+  }), true);
+  const row = rows.get('kakuyomu_16817330667519070884');
+  assert.equal(row.popularity, 2);
+  assert.equal(row.title, '異世界テスト小説');
+  assert.equal(row.author, '作者A');
+  assert.equal(row.cover_url, 'https://example.com/cover.jpg');
 });

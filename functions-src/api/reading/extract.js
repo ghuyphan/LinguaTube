@@ -16,6 +16,7 @@ import {
   sha256,
 } from '../../utils/utils.js';
 import { getEdgeCacheJson, putEdgeCacheJson } from '../../utils/edge-cache.js';
+import { upsertDiscoveredBook } from '../../data/recommended-books.js';
 import { readBoundedBody } from '../../utils/response-body.js';
 import { validateAuthToken, getUserTier } from '../../middlewares/auth.js';
 import {
@@ -264,8 +265,15 @@ export function extractArticleFromHtml(html, pageUrl) {
 
   const content = paragraphs.join('\n\n').slice(0, MAX_CONTENT_CHARS);
 
+  const pageTitleTag = extractBalancedTag(safeHtml, /<(title)\b[^>]*>/i);
+  const rawPageTitle = pageTitleTag ? stripTags(pageTitleTag) : '';
+  const seriesTitle = rawPageTitle.includes(' - ')
+    ? rawPageTitle.split(' - ')[0].trim()
+    : (extractMetaContent(safeHtml, 'property', 'og:title') || rawPageTitle);
+
   return {
     title: title.slice(0, 120),
+    bookTitle: (seriesTitle || title).slice(0, 120),
     author,
     coverUrl,
     content,
@@ -377,9 +385,15 @@ export async function onRequest(context) {
       return reply({ error: 'No readable text found on this page' }, 422);
     }
 
-    putEdgeCacheJson(cacheKey, extracted, EXTRACT_CACHE_TTL_SECONDS, context);
+    const { bookTitle, ...publicPayload } = extracted;
+    putEdgeCacheJson(cacheKey, publicPayload, EXTRACT_CACHE_TTL_SECONDS, context);
+    if (env?.VOCAB_DB) {
+      const p = upsertDiscoveredBook(env.VOCAB_DB, { ...publicPayload, bookTitle });
+      if (context.waitUntil) context.waitUntil(p);
+      else await p;
+    }
     return reply(
-      extracted,
+      publicPayload,
       200,
       { 'X-Cache': 'MISS', ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) }
     );

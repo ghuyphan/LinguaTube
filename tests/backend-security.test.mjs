@@ -978,13 +978,13 @@ test('Edge TTS: escapeXml and sanitizeText prevent SSML injection and control ch
   assert.equal(sanitizeText(controlChars), 'hello  world !');
 });
 
-test('Edge TTS: makeSecMsGec generates valid 64-char uppercase SHA-256 token', async () => {
+test('Edge TTS: makeSecMsGec generates valid v2 CS64-SHA256 uppercase token', async () => {
   const { makeSecMsGec } = await import('../functions-src/utils/edge-tts.js');
 
   const token = await makeSecMsGec();
   assert.equal(typeof token, 'string');
-  assert.equal(token.length, 64);
-  assert.equal(/^[0-9A-F]{64}$/.test(token), true);
+  assert.equal(token.length, 81);
+  assert.equal(/^[0-9A-F]{16}-[0-9A-F]{64}$/.test(token), true);
 });
 
 test('Edge TTS: input validation rejects empty text and enforces 300 char limit', async () => {

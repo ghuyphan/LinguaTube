@@ -8,6 +8,8 @@
  *   with an automatic fallback to the curated baseline catalog.
  */
 
+import { sha256 } from '../utils/utils.js';
+
 export const VALID_BOOK_CATEGORIES = new Set(['fantasy', 'classic', 'mystery']);
 
 export const CURATED_BOOKS = [
@@ -484,4 +486,148 @@ export async function getRecommendedBooks(
     }
   }
   return filterCuratedBooks({ lang, level, category, query, limit, offset });
+}
+
+const WIKISOURCE_DEFAULTS = {
+  ja: { level: 'N2', category: 'classic' },
+  ko: { level: 'TOPIK4', category: 'classic' },
+  zh: { level: 'HSK5', category: 'classic' },
+  en: { level: 'B2', category: 'classic' },
+  vi: { level: 'B1', category: 'classic' },
+};
+
+/**
+ * Classifies an extracted public URL from known reading domains into a canonical
+ * D1 `recommended_books` metadata row (zero prose). Returns null for unknown hosts.
+ */
+export async function classifyKnownReadingBook({
+  sourceUrl,
+  title,
+  bookTitle,
+  author,
+  coverUrl,
+}) {
+  let parsed;
+  try {
+    parsed = new URL(sourceUrl);
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.toLowerCase();
+  const path = parsed.pathname;
+  const cleanTitle = (bookTitle || title || '').trim().slice(0, 120);
+  if (!cleanTitle) return null;
+
+  let entry = null;
+  if (host === 'ncode.syosetu.com') {
+    const m = /^\/(n[0-9a-z]+)(?:\/\d+)?\/?$/i.exec(path);
+    if (!m) return null;
+    const code = m[1].toLowerCase();
+    entry = {
+      id: `syosetu_${code}`,
+      language: 'ja',
+      level: 'N3',
+      category: 'fantasy',
+      sourceLabel: 'Syosetsu',
+      sourceUrl: `https://ncode.syosetu.com/${code}/1/`,
+    };
+  } else if (host === 'kakuyomu.jp') {
+    const m = /^\/works\/(\d+)/.exec(path);
+    if (!m) return null;
+    entry = {
+      id: `kakuyomu_${m[1]}`,
+      language: 'ja',
+      level: 'N3',
+      category: 'fantasy',
+      sourceLabel: 'Kakuyomu',
+      sourceUrl: parsed.toString(),
+    };
+  } else if (host === 'www.aozora.gr.jp' || host === 'aozora.gr.jp') {
+    const m = /^\/cards\/(\d+)\/files\/([0-9_]+)\.html$/i.exec(path);
+    if (!m) return null;
+    entry = {
+      id: `aozora_${m[1]}_${m[2]}`,
+      language: 'ja',
+      level: 'N2',
+      category: 'classic',
+      sourceLabel: 'Aozora Bunko',
+      sourceUrl: parsed.toString(),
+    };
+  } else if (/^(ja|ko|zh|en|vi)\.wikisource\.org$/.test(host) && path.startsWith('/wiki/')) {
+    const lang = host.split('.')[0];
+    const hash = (await sha256(`${host}${path}`)).slice(0, 12);
+    entry = {
+      id: `wikisource_${lang}_${hash}`,
+      language: lang,
+      ...WIKISOURCE_DEFAULTS[lang],
+      sourceLabel: 'Wikisource',
+      sourceUrl: parsed.toString(),
+    };
+  } else if (host === 'www.gutenberg.org' || host === 'gutenberg.org') {
+    const m = /\/(?:ebooks|files|cache\/epub)\/(\d+)/i.exec(path);
+    if (!m) return null;
+    entry = {
+      id: `gutenberg_${m[1]}`,
+      language: 'en',
+      level: 'B2',
+      category: 'classic',
+      sourceLabel: 'Gutenberg',
+      sourceUrl: parsed.toString(),
+    };
+  } else if (host === 'www3.nhk.or.jp' && path.startsWith('/news/easy/')) {
+    const hash = (await sha256(`${host}${path}`)).slice(0, 12);
+    entry = {
+      id: `nhk_easy_${hash}`,
+      language: 'ja',
+      level: 'N4',
+      category: 'classic',
+      sourceLabel: 'NHK Easy',
+      sourceUrl: parsed.toString(),
+    };
+  }
+
+  if (!entry) return null;
+  return {
+    ...entry,
+    title: cleanTitle,
+    author: author ? String(author).trim().slice(0, 80) : null,
+    coverUrl: coverUrl ? String(coverUrl).trim().slice(0, 500) : '',
+  };
+}
+
+/**
+ * Best-effort auto-upsert for novels extracted from known reading domains.
+ * Never overwrites curated metadata; bumps popularity and fills blank author/cover.
+ */
+export async function upsertDiscoveredBook(db, extracted) {
+  if (!db || !extracted?.sourceUrl) return false;
+  const book = await classifyKnownReadingBook(extracted);
+  if (!book) return false;
+  try {
+    await db
+      .prepare(
+        `INSERT INTO recommended_books
+           (id, title, author, language, level, category, source_label, source_url, cover_url, starter_id, popularity)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1)
+         ON CONFLICT(id) DO UPDATE SET
+           popularity = popularity + 1,
+           author = CASE WHEN author IS NULL OR author = '' THEN excluded.author ELSE author END,
+           cover_url = CASE WHEN cover_url = '' THEN excluded.cover_url ELSE cover_url END`
+      )
+      .bind(
+        book.id,
+        book.title,
+        book.author,
+        book.language,
+        book.level,
+        book.category,
+        book.sourceLabel,
+        book.sourceUrl,
+        book.coverUrl
+      )
+      .run();
+    return true;
+  } catch {
+    return false;
+  }
 }
