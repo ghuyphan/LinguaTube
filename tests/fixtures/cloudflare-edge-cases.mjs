@@ -4,7 +4,7 @@ export const routes = [
  ['gladia-webhook','POST'], ['grammar','GET'], ['grammar-detect','POST'], ['heal-levels','POST'], ['internal/reconcile','POST'],
  ['kanji','GET'], ['leaderboard','GET'], ['og/card','GET'], ['payment/check-status','GET'],
  ['payment/create-order','POST'], ['payment/revenuecat-webhook','POST'], ['payment/webhook','POST'],
- ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'], ['tokenize-reading/[lang]','POST'],
+ ['recommended-books','GET'], ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'], ['tokenize-reading/[lang]','POST'],
  ['transcript','POST'], ['translate/[[path]]','GET'], ['translate/batch','POST'],
  ['tts','GET'], ['version','GET'], ['video-category','GET'], ['video-info','GET'], ['video-level','POST'], ['video-unplayable','POST'], ['video-view','POST']
 ];
@@ -85,6 +85,7 @@ add('category taxonomy','video-category',{status:200,noUpstream:true,expect:{suc
 add('category missing video falls back','video-category',{query:{videoId:'abcdefghijk'},status:200,noUpstream:true,expect:{category:'general'}});
 add('transcript health without secrets','transcript',{method:'GET',headers:{Authorization:'Bearer fixture-maintenance'},drop:'GLADIA_API_KEY',status:200,noUpstream:true,expect:{hasGladiaKey:false}});
 add('transcript health hides secrets from public','transcript',{method:'GET',drop:'GLADIA_API_KEY',status:200,noUpstream:true,expect:{status:'ok'}});
+add('recommended books catalog','recommended-books',{query:{lang:'ja'},status:200,noUpstream:true,expect:{success:true}});
 add('empty recommendations','recommended-videos',{body:{lang:'en'},status:200,noUpstream:true,expect:{success:true}});
 add('same-language translate bypass','translate/[[path]]',{params:{path:['en','en','hello%2Fworld']},status:200,noUpstream:true,expect:{translation:'hello/world'}});
 add('same-language batch bypass','translate/batch',{body:{source:'en',target:'en',texts:['hello','']},status:200,noUpstream:true,expect:{translations:['hello','']}});
