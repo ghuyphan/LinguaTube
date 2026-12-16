@@ -48,11 +48,15 @@ export async function onRequestPost(context) {
         const validation = validateBody(body, {
             texts: { type: 'array', required: true, maxLength: MAX_BATCH_SIZE },
             source: { type: 'string', required: true, maxLength: 5 },
-            target: { type: 'string', required: true, maxLength: 5 }
+            target: { type: 'string', required: true, maxLength: 5 },
+            private: { type: 'boolean', required: false }
         });
         if (!validation.valid) {
             return jsonResponse({ error: 'Invalid request', details: validation.errors }, 400);
         }
+
+        const isPrivate = body.private === true;
+        const privateHeaders = isPrivate ? { 'Cache-Control': 'private, no-store' } : {};
 
         const texts = body.texts;
         const source = sanitizeLanguage(body.source, [...SUPPORTED_TRANSLATION_TARGETS, 'auto']);
@@ -79,13 +83,16 @@ export async function onRequestPost(context) {
             }
         }
 
-        if (source === target || texts.every(text => !text.trim())) return jsonResponse({ translations: texts });
+        if (source === target || texts.every(text => !text.trim())) {
+            return jsonResponse({ translations: texts }, 200, privateHeaders);
+        }
 
         // 1. Check Batch-Level Cache (In-Memory first, then KV read fallback)
         // Cache hits incur ZERO rate limit quota deduction!
+        // Skipped completely when private: true (Mode 2 ephemeral reading mode).
         let batchKey = null;
 
-        if (texts.length > 0) {
+        if (!isPrivate && texts.length > 0) {
             try {
                 const batchSignature = JSON.stringify(texts);
                 const batchHash = await sha256(batchSignature);
@@ -119,7 +126,7 @@ export async function onRequestPost(context) {
         const translationMap = new Map();
         const uncachedTexts = [];
         for (const text of uniqueTexts) {
-            const cached = getFromMemCache(source, target, text);
+            const cached = isPrivate ? null : getFromMemCache(source, target, text);
             if (cached) translationMap.set(text, cached);
             else uncachedTexts.push(text);
         }
@@ -128,13 +135,13 @@ export async function onRequestPost(context) {
         if (authResult.response) return authResult.response;
         const tier = authResult.valid ? getUserTier(authResult.user) : 'anonymous';
         const rateCheck = await consumeRateLimitUnits(
-            env.TRANSCRIPT_CACHE, getClientIdentifier(request, authResult),
+            isPrivate ? null : env.TRANSCRIPT_CACHE, getClientIdentifier(request, authResult),
             getTieredConfig(TRANSLATION_RATE_LIMIT, tier), consumeAmount, context
         );
         if (!rateCheck.allowed) return rateLimitResponse(rateCheck.resetAt);
 
         // Re-check L1 cache after async KV/auth/rate-limit awaits before starting upstream work
-        const warmedBatch = batchKey && memBatchCache.get(batchKey);
+        const warmedBatch = !isPrivate && batchKey && memBatchCache.get(batchKey);
         if (warmedBatch && Array.isArray(warmedBatch) && warmedBatch.length === texts.length) {
             return jsonResponse({ translations: warmedBatch }, 200, {
                 'X-Cache': 'HIT-MEM',
@@ -166,8 +173,10 @@ export async function onRequestPost(context) {
             const matchesTarget = translatable.length < 3 ||
                 translationsMatchLanguage(translatable.map(translation => ({ translation })), target);
             if (matchesTarget) {
-                for (const [text, result] of translationMap.entries()) {
-                    setInMemCache(source, target, text, result);
+                if (!isPrivate) {
+                    for (const [text, result] of translationMap.entries()) {
+                        setInMemCache(source, target, text, result);
+                    }
                 }
             } else {
                 translations = texts.map(text => (!text || !text.trim()) ? text : null);
@@ -176,7 +185,7 @@ export async function onRequestPost(context) {
             // 4. Persist validated batches to L1 memory + L2 KV (best-effort via waitUntil)
             // Note: Permanent full-transcript caching is handled by Cloudflare R2 via dual-subtitles.js
             const allSucceeded = matchesTarget && translations.every(t => typeof t === 'string' && t.length > 0);
-            if (batchKey && allSucceeded) {
+            if (!isPrivate && batchKey && allSucceeded) {
                 memBatchCache.set(batchKey, translations);
                 writeKvJson(env.TRANSCRIPT_CACHE, batchKey, { translations, cachedAt: Date.now() }, {
                     ttlSeconds: BATCH_CACHE_TTL_SECONDS,
@@ -190,7 +199,8 @@ export async function onRequestPost(context) {
 
         const translations = await run();
         return jsonResponse({ translations }, 200, {
-            'X-Cache': consumeAmount ? 'MISS' : 'HIT-MEM',
+            ...privateHeaders,
+            'X-Cache': isPrivate ? 'BYPASS' : (consumeAmount ? 'MISS' : 'HIT-MEM'),
             ...(consumeAmount ? getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) : {})
         });
 

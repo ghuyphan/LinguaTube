@@ -2,8 +2,96 @@ import { readBoundedBody, requestSignal } from '../utils/response-body.js';
 import { buildSegmentsFromWords } from '../utils/transcript-utils.js';
 
 const API = 'https://api.elevenlabs.io/v1/speech-to-text';
+const TTS_API = 'https://api.elevenlabs.io/v1/text-to-speech';
 export const ELEVENLABS_MAX_RESULT_BYTES = 12 * 1024 * 1024;
+export const ELEVENLABS_TTS_MAX_BYTES = 4 * 1024 * 1024;
 const ID = /^[A-Za-z0-9_-]{1,200}$/;
+
+const SHARED_TTS_VOICES = [
+    { id: 'EXAVITQu4vr4xnSDxMaL', label: 'Sarah', gender: 'female' },
+    { id: 'TX3LPaxmHKxFdv7VOQHJ', label: 'Liam', gender: 'male' },
+];
+
+export const ELEVENLABS_TTS_VOICES = {
+    ja: SHARED_TTS_VOICES,
+    zh: SHARED_TTS_VOICES,
+    ko: SHARED_TTS_VOICES,
+    en: SHARED_TTS_VOICES,
+    vi: SHARED_TTS_VOICES,
+};
+
+const ALLOWED_TTS_VOICE_IDS = new Set(SHARED_TTS_VOICES.map(v => v.id));
+
+export function resolveElevenLabsVoiceId(voiceId, language = 'ja') {
+    if (!voiceId) {
+        const defaults = ELEVENLABS_TTS_VOICES[language] || ELEVENLABS_TTS_VOICES.ja;
+        return defaults[0].id;
+    }
+    if (typeof voiceId !== 'string') return null;
+    const trimmed = voiceId.trim();
+    return ALLOWED_TTS_VOICE_IDS.has(trimmed) ? trimmed : null;
+}
+
+const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
+const PUNCT_CHAR_RE = /^[\s.,!?;:'"「」『』()（）【】、。！？…—-]+$/;
+
+export function alignmentToWordTimings(alignment) {
+    if (!alignment || !Array.isArray(alignment.characters)) return [];
+    const chars = alignment.characters;
+    const starts = Array.isArray(alignment.character_start_times_seconds)
+        ? alignment.character_start_times_seconds
+        : [];
+    const ends = Array.isArray(alignment.character_end_times_seconds)
+        ? alignment.character_end_times_seconds
+        : [];
+    const count = Math.min(chars.length, starts.length, ends.length);
+    const timings = [];
+
+    let wordBuf = '';
+    let wordStart = null;
+    let wordEnd = null;
+
+    const flushWord = () => {
+        if (wordBuf && wordStart !== null && wordEnd !== null) {
+            timings.push({
+                word: wordBuf,
+                start: Number(wordStart.toFixed(4)),
+                end: Number(wordEnd.toFixed(4)),
+            });
+        }
+        wordBuf = '';
+        wordStart = null;
+        wordEnd = null;
+    };
+
+    for (let i = 0; i < count; i++) {
+        const ch = chars[i];
+        const start = Number(starts[i]);
+        const end = Number(ends[i]);
+        if (typeof ch !== 'string' || !ch || !Number.isFinite(start) || !Number.isFinite(end)) {
+            flushWord();
+            continue;
+        }
+        if (PUNCT_CHAR_RE.test(ch)) {
+            flushWord();
+            continue;
+        }
+        if (CJK_CHAR_RE.test(ch)) {
+            flushWord();
+            timings.push({
+                word: ch,
+                start: Number(start.toFixed(4)),
+                end: Number(end.toFixed(4)),
+            });
+            continue;
+        }
+        if (wordStart === null) wordStart = start;
+        wordBuf += ch;
+        wordEnd = end;
+    }
+    flushWord();
+    return timings;
+}
 
 async function parseResponse(response, signal, limit) {
     return JSON.parse(new TextDecoder().decode(await readBoundedBody(response, signal, limit)));
@@ -70,6 +158,64 @@ export class ElevenLabsProvider {
         const transcription = await parseResponse(response, signal, ELEVENLABS_MAX_RESULT_BYTES);
         if (!Array.isArray(transcription.words)) throw new Error('Malformed ElevenLabs result');
         return toElevenLabsResult(transcription);
+    }
+
+    async synthesizeSpeech(text, {
+        voiceId,
+        language = 'ja',
+        modelId = 'eleven_flash_v2_5',
+        includeTimings = true,
+        timeoutMs = 12000,
+    } = {}) {
+        if (!this.apiKey) {
+            throw new Error('ElevenLabs API key missing');
+        }
+        const resolvedVoiceId = resolveElevenLabsVoiceId(voiceId, language);
+        if (!resolvedVoiceId) {
+            const err = new Error('Unsupported ElevenLabs voice');
+            err.status = 400;
+            throw err;
+        }
+
+        const url = `${TTS_API}/${encodeURIComponent(resolvedVoiceId)}/with-timestamps?output_format=mp3_22050_32`;
+        const signal = AbortSignal.timeout(timeoutMs);
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'xi-api-key': this.apiKey,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+            body: JSON.stringify({
+                text,
+                model_id: modelId,
+                language_code: language,
+            }),
+            signal,
+            redirect: 'manual',
+        });
+
+        if (!response.ok) {
+            await response.body?.cancel().catch(() => {});
+            const err = new Error(`ElevenLabs TTS failed (${response.status})`);
+            err.status = response.status;
+            throw err;
+        }
+
+        const payload = await parseResponse(response, signal, ELEVENLABS_TTS_MAX_BYTES);
+        if (typeof payload?.audio_base64 !== 'string' || payload.audio_base64.length === 0) {
+            throw new Error('Malformed ElevenLabs TTS response');
+        }
+
+        const wordTimings = includeTimings
+            ? alignmentToWordTimings(payload.alignment || payload.normalized_alignment)
+            : [];
+
+        return {
+            audioBase64: payload.audio_base64,
+            wordTimings,
+            voice: resolvedVoiceId,
+        };
     }
 }
 

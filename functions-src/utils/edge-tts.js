@@ -22,7 +22,92 @@ export const DEFAULT_VOICES = {
   vi: 'Microsoft Server Speech Text to Speech Voice (vi-VN, HoaiMyNeural)',
 };
 
+export const VOICE_PRESETS = {
+  ja: [
+    { id: 'ja-JP-NanamiNeural', label: 'Nanami', gender: 'female', role: 'narrator' },
+    { id: 'ja-JP-KeitaNeural', label: 'Keita', gender: 'male', role: 'dialogue' },
+  ],
+  zh: [
+    { id: 'zh-CN-XiaoxiaoNeural', label: 'Xiaoxiao', gender: 'female', role: 'narrator' },
+    { id: 'zh-CN-YunxiNeural', label: 'Yunxi', gender: 'male', role: 'dialogue' },
+  ],
+  ko: [
+    { id: 'ko-KR-SunHiNeural', label: 'SunHi', gender: 'female', role: 'narrator' },
+    { id: 'ko-KR-InJoonNeural', label: 'InJoon', gender: 'male', role: 'dialogue' },
+  ],
+  en: [
+    { id: 'en-US-JennyNeural', label: 'Jenny', gender: 'female', role: 'narrator' },
+    { id: 'en-US-GuyNeural', label: 'Guy', gender: 'male', role: 'dialogue' },
+  ],
+  vi: [
+    { id: 'vi-VN-HoaiMyNeural', label: 'HoaiMy', gender: 'female', role: 'narrator' },
+    { id: 'vi-VN-NamMinhNeural', label: 'NamMinh', gender: 'male', role: 'dialogue' },
+  ],
+};
+
 const VOICE_NAME_REGEX = /^[a-zA-Z0-9_\-\s(),]+$/;
+
+/**
+ * Normalizes a speech rate (multiplier 0.7..1.3 or percentage string '-30%'..'+30%')
+ * into a safe SSML prosody rate string.
+ */
+export function normalizeSpeechRate(rate) {
+  if (rate === undefined || rate === null || rate === '') {
+    return '+0%';
+  }
+  let pct = 0;
+  if (typeof rate === 'number' && Number.isFinite(rate)) {
+    pct = Math.round((rate - 1) * 100);
+  } else if (typeof rate === 'string') {
+    const trimmed = rate.trim();
+    const match = /^([+-]?\d{1,3})%$/.exec(trimmed);
+    if (!match) return '+0%';
+    pct = parseInt(match[1], 10);
+  } else {
+    return '+0%';
+  }
+  const clamped = Math.max(-30, Math.min(30, pct));
+  return `${clamped >= 0 ? '+' : ''}${clamped}%`;
+}
+
+/**
+ * Parses an Edge TTS text WebSocket frame containing Path:audio.metadata
+ * into normalized word boundary timings in seconds.
+ * @param {string} frameText
+ * @returns {Array<{ word: string, start: number, end: number }>}
+ */
+export function parseEdgeWordBoundaryFrame(frameText) {
+  if (typeof frameText !== 'string' || !frameText.includes('Path:audio.metadata')) {
+    return [];
+  }
+  const separatorIndex = frameText.indexOf('\r\n\r\n');
+  if (separatorIndex < 0) return [];
+  const body = frameText.slice(separatorIndex + 4).trim();
+  if (!body) return [];
+
+  let parsed;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    return [];
+  }
+
+  const metadata = Array.isArray(parsed?.Metadata) ? parsed.Metadata : [];
+  const timings = [];
+  for (const entry of metadata) {
+    if (entry?.Type !== 'WordBoundary' || !entry.Data) continue;
+    const rawOffset = Number(entry.Data.Offset);
+    const rawDuration = Number(entry.Data.Duration);
+    const word = typeof entry.Data?.text?.Text === 'string'
+      ? entry.Data.text.Text
+      : (typeof entry.Data?.Text === 'string' ? entry.Data.Text : '');
+    if (!word || !Number.isFinite(rawOffset) || !Number.isFinite(rawDuration)) continue;
+    const start = Number((rawOffset / 1e7).toFixed(4));
+    const end = Number(((rawOffset + rawDuration) / 1e7).toFixed(4));
+    timings.push({ word, start, end });
+  }
+  return timings;
+}
 
 /**
  * Normalizes short voice identifiers (e.g. "ja-JP-NanamiNeural")
@@ -171,34 +256,31 @@ export function setCachedAudio(key, buffer) {
   memAudioTtsCache.set(key, buffer);
 }
 
-/**
- * Synthesizes text to speech using Microsoft Edge Neural TTS.
- * 
- * @param {string} text - Text to speak (max 300 chars)
- * @param {Object} [options]
- * @param {string} [options.language='ja'] - Target learning language ('ja', 'zh', 'ko', 'en')
- * @param {string} [options.voice] - Optional explicit voice name
- * @param {number} [options.timeoutMs=7000] - Connection timeout
- * @returns {Promise<Uint8Array>} Raw MP3 audio buffer
- */
-export async function synthesizeEdgeTts(text, options = {}) {
+async function synthesizeEdgeTtsCore(text, options = {}) {
   const clean = sanitizeText(text);
   if (!clean) {
     throw new Error('TTS text cannot be empty');
   }
-  if (clean.length > 300) {
-    throw new Error('TTS text exceeds maximum length of 300 characters');
+  const maxLength = Math.min(600, Math.max(1, Number(options.maxLength) || 300));
+  if (clean.length > maxLength) {
+    throw new Error(`TTS text exceeds maximum length of ${maxLength} characters`);
   }
 
   const language = options.language || 'ja';
   const voiceName = normalizeVoiceName(options.voice, language);
   const timeoutMs = options.timeoutMs || 7000;
+  const includeTimings = Boolean(options.includeTimings);
+  const ephemeral = Boolean(options.ephemeral);
+  const prosodyRate = normalizeSpeechRate(options.rate);
 
-  // 1. Instant in-memory LRU cache hit (< 0.1ms, 0 network, 0 KV)
+  // 1. Instant in-memory LRU cache hit (< 0.1ms, 0 network, 0 KV) for non-ephemeral lookups
+  const canUseMemCache = !ephemeral && !includeTimings && prosodyRate === '+0%';
   const cacheKey = `${language}:${voiceName}:${clean}`;
-  const hit = getCachedAudio(cacheKey);
-  if (hit) {
-    return hit;
+  if (canUseMemCache) {
+    const hit = getCachedAudio(cacheKey);
+    if (hit) {
+      return { audio: hit, wordTimings: [], voice: voiceName };
+    }
   }
 
   const deadline = Date.now() + timeoutMs;
@@ -220,6 +302,7 @@ export async function synthesizeEdgeTts(text, options = {}) {
   const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
   return new Promise((resolve, reject) => {
     const audioChunks = [];
+    const wordTimings = [];
     let totalAudioBytes = 0;
     let isSettled = false;
 
@@ -232,6 +315,17 @@ export async function synthesizeEdgeTts(text, options = {}) {
       if (isSettled) return;
       isSettled = true;
       clearTimeout(timer);
+      if (typeof ws.removeEventListener === 'function') {
+        ws.removeEventListener('open', sendPayload);
+        ws.removeEventListener('message', onMessage);
+        ws.removeEventListener('error', onError);
+        ws.removeEventListener('close', onClose);
+      } else {
+        ws.onopen = null;
+        ws.onmessage = null;
+        ws.onerror = null;
+        ws.onclose = null;
+      }
       try {
         if (typeof ws.close === 'function') ws.close();
       } catch {
@@ -239,17 +333,29 @@ export async function synthesizeEdgeTts(text, options = {}) {
       }
     }
 
+    function concatChunks() {
+      const totalLength = audioChunks.reduce((acc, chunk) => acc + chunk.byteLength, 0);
+      const result = new Uint8Array(totalLength);
+      let offset = 0;
+      for (const chunk of audioChunks) {
+        result.set(new Uint8Array(chunk), offset);
+        offset += chunk.byteLength;
+      }
+      return result;
+    }
+
     let hasSent = false;
     const sendPayload = () => {
       if (hasSent || isSettled) return;
       hasSent = true;
       const timestamp = new Date().toISOString();
-      const configMsg = `X-Timestamp:${timestamp}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"${AUDIO_FORMAT}"}}}}`;
+      const wordBoundaryFlag = includeTimings ? 'true' : 'false';
+      const configMsg = `X-Timestamp:${timestamp}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"${wordBoundaryFlag}"},"outputFormat":"${AUDIO_FORMAT}"}}}}`;
 
       const requestId = makeConnectionId();
       const escaped = escapeXml(clean);
       const escapedVoice = escapeXml(voiceName);
-      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='${escapedVoice}'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>${escaped}</prosody></voice></speak>`;
+      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='${escapedVoice}'><prosody pitch='+0Hz' rate='${prosodyRate}' volume='+0%'>${escaped}</prosody></voice></speak>`;
       const ssmlMsg = `X-RequestId:${requestId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${timestamp}Z\r\nPath:ssml\r\n\r\n${ssml}`;
 
       ws.send(configMsg);
@@ -257,10 +363,18 @@ export async function synthesizeEdgeTts(text, options = {}) {
     };
 
     const onMessage = async (event) => {
+      if (isSettled) return;
       const data = event.data;
 
-      // Handle text messages (headers, turn.start, turn.end)
+      // Handle text messages (headers, audio.metadata, turn.start, turn.end)
       if (typeof data === 'string') {
+        if (includeTimings && data.includes('Path:audio.metadata')) {
+          const parsedTimings = parseEdgeWordBoundaryFrame(data);
+          if (parsedTimings.length > 0) {
+            wordTimings.push(...parsedTimings);
+          }
+          return;
+        }
         if (data.includes('Path:turn.end')) {
           cleanup();
           if (audioChunks.length === 0) {
@@ -268,16 +382,11 @@ export async function synthesizeEdgeTts(text, options = {}) {
             return;
           }
 
-          // Concatenate all Uint8Array chunks into one buffer
-          const totalLength = audioChunks.reduce((acc, chunk) => acc + chunk.byteLength, 0);
-          const result = new Uint8Array(totalLength);
-          let offset = 0;
-          for (const chunk of audioChunks) {
-            result.set(new Uint8Array(chunk), offset);
-            offset += chunk.byteLength;
+          const result = concatChunks();
+          if (canUseMemCache) {
+            setCachedAudio(cacheKey, result);
           }
-          setCachedAudio(cacheKey, result);
-          resolve(result);
+          resolve({ audio: result, wordTimings, voice: voiceName });
         }
         return;
       }
@@ -313,6 +422,7 @@ export async function synthesizeEdgeTts(text, options = {}) {
     };
 
     const onError = (err) => {
+      if (isSettled) return;
       cleanup();
       reject(new Error(`Edge TTS WebSocket error: ${err?.message || err}`));
     };
@@ -321,14 +431,7 @@ export async function synthesizeEdgeTts(text, options = {}) {
       if (isSettled) return;
       cleanup();
       if (audioChunks.length > 0) {
-        const totalLength = audioChunks.reduce((acc, chunk) => acc + chunk.byteLength, 0);
-        const result = new Uint8Array(totalLength);
-        let offset = 0;
-        for (const chunk of audioChunks) {
-          result.set(new Uint8Array(chunk), offset);
-          offset += chunk.byteLength;
-        }
-        resolve(result);
+        resolve({ audio: concatChunks(), wordTimings, voice: voiceName });
       } else {
         reject(new Error('Edge TTS WebSocket closed without audio'));
       }
@@ -351,4 +454,30 @@ export async function synthesizeEdgeTts(text, options = {}) {
       sendPayload();
     }
   });
+}
+
+/**
+ * Synthesizes text to speech using Microsoft Edge Neural TTS with word boundary timings.
+ *
+ * @param {string} text - Text to speak (up to options.maxLength chars, max 600)
+ * @param {Object} [options]
+ * @returns {Promise<{ audio: Uint8Array, wordTimings: Array<{ word: string, start: number, end: number }>, voice: string }>}
+ */
+export async function synthesizeEdgeTtsWithTimings(text, options = {}) {
+  return synthesizeEdgeTtsCore(text, { includeTimings: true, ...options });
+}
+
+/**
+ * Synthesizes text to speech using Microsoft Edge Neural TTS.
+ * 
+ * @param {string} text - Text to speak (max 300 chars by default)
+ * @param {Object} [options]
+ * @param {string} [options.language='ja'] - Target learning language ('ja', 'zh', 'ko', 'en', 'vi')
+ * @param {string} [options.voice] - Optional explicit voice name
+ * @param {number} [options.timeoutMs=7000] - Connection timeout
+ * @returns {Promise<Uint8Array>} Raw MP3 audio buffer
+ */
+export async function synthesizeEdgeTts(text, options = {}) {
+  const { audio } = await synthesizeEdgeTtsCore(text, { includeTimings: false, ...options });
+  return audio;
 }

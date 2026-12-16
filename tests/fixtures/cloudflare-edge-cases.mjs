@@ -4,7 +4,7 @@ export const routes = [
  ['gladia-webhook','POST'], ['grammar','GET'], ['grammar-detect','POST'], ['heal-levels','POST'], ['internal/reconcile','POST'],
  ['kanji','GET'], ['leaderboard','GET'], ['og/card','GET'], ['payment/check-status','GET'],
  ['payment/create-order','POST'], ['payment/revenuecat-webhook','POST'], ['payment/webhook','POST'],
- ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'],
+ ['recommended-videos','POST'], ['related-videos','POST'], ['tokenize/[lang]','POST'], ['tokenize-batch/[lang]','POST'], ['tokenize-reading/[lang]','POST'],
  ['transcript','POST'], ['translate/[[path]]','GET'], ['translate/batch','POST'],
  ['tts','GET'], ['version','GET'], ['video-category','GET'], ['video-info','GET'], ['video-level','POST'], ['video-unplayable','POST'], ['video-view','POST']
 ];
@@ -45,10 +45,11 @@ add('invalid unplayable video ID','video-unplayable',{body:{videoId:'short',erro
 add('non-permanent player error ignored','video-unplayable',{body:{videoId:'abcdefghijk',errorCode:5},status:200,noUpstream:true,expect:{delisted:false}});
 add('invalid view video ID','video-view',{body:{videoId:'short'},status:400,noUpstream:true});
 add('unknown view video ignored','video-view',{body:{videoId:'abcdefghijk'},status:200,noUpstream:true,expect:{counted:false}});
-for (const route of ['tokenize/[lang]','tokenize-batch/[lang]']) {
+for (const route of ['tokenize/[lang]','tokenize-batch/[lang]','tokenize-reading/[lang]']) {
  add('unsupported tokenizer language',route,{params:{lang:'xx'},body:{text:'hello',texts:['hello'],videoId:'abcdefghijk'},status:400,noUpstream:true});
  add('unsupported tokenizer method',route,{method:'GET',params:{lang:'en'},status:405,noUpstream:true});
 }
+add('reading tokenizer rejects oversized batch','tokenize-reading/[lang]',{params:{lang:'en'},body:{texts:Array(61).fill('x')},status:413,noUpstream:true});
 for(const text of ['',null,42,{},'x'.repeat(10001)]) add('single tokenizer input '+(typeof text==='string'?text.length:JSON.stringify(text)),'tokenize/[lang]',{params:{lang:'en'},body:{text},status:400,noUpstream:true});
 for(const [route,limit,length] of [['tokenize-batch/[lang]',800,2000],['translate/batch',80,1500]]) {
  const base={videoId:'abcdefghijk',source:'en',target:'vi'};

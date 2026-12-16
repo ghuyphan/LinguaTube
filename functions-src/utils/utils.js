@@ -245,6 +245,8 @@ export function validateBody(body, schema) {
             errors.push(`Field '${field}' must be an array`);
         } else if (rules.type === 'number' && typeof value !== 'number') {
             errors.push(`Field '${field}' must be a number`);
+        } else if (rules.type === 'boolean' && typeof value !== 'boolean') {
+            errors.push(`Field '${field}' must be a boolean`);
         }
 
         // String-specific validations
