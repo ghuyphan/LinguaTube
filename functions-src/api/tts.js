@@ -162,6 +162,41 @@ async function fetchGoogleTts(text, lang) {
   return buffer;
 }
 
+async function fetchGoogleTtsChunked(text, lang) {
+  const maxChunk = 180;
+  const chunks = [];
+  let remaining = text.trim();
+  while (remaining.length > maxChunk) {
+    let cut = maxChunk;
+    for (let i = maxChunk - 1; i >= 60; i--) {
+      if ('。！？.!?、,; '.includes(remaining[i])) {
+        cut = i + 1;
+        break;
+      }
+    }
+    const piece = remaining.slice(0, cut).trim();
+    if (piece) chunks.push(piece);
+    remaining = remaining.slice(cut).trim();
+  }
+  if (remaining) chunks.push(remaining);
+
+  const buffers = [];
+  let total = 0;
+  for (const chunk of chunks) {
+    const buf = await fetchGoogleTts(chunk, lang);
+    const view = new Uint8Array(buf);
+    buffers.push(view);
+    total += view.byteLength;
+  }
+  const combined = new Uint8Array(total);
+  let offset = 0;
+  for (const view of buffers) {
+    combined.set(view, offset);
+    offset += view.byteLength;
+  }
+  return combined;
+}
+
 async function handleReadingTts(context, body) {
   const { request, env } = context;
   const reply = (data, status = 200, extra = {}) =>
@@ -247,8 +282,34 @@ async function handleReadingTts(context, body) {
         ...metaHeaders,
       });
     } catch (error) {
-      console.warn('[Reading EdgeTTS] Synthesis failed:', error?.message || error);
-      return reply({ error: 'TTS synthesis failed' }, 502);
+      console.warn('[Reading EdgeTTS] Synthesis failed; trying Google fallback:', error?.message || error);
+      try {
+        const fallbackBytes = await fetchGoogleTtsChunked(cleanText, cleanLang);
+        const fallbackHeaders = {
+          'X-TTS-Engine': 'Google-Fallback',
+          ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt),
+        };
+        if (includeTimings) {
+          return reply(
+            {
+              audioBase64: bytesToBase64(fallbackBytes),
+              mimeType: 'audio/mpeg',
+              engine: 'google',
+              voice: 'google-tts',
+              wordTimings: [],
+            },
+            200,
+            fallbackHeaders
+          );
+        }
+        return buildAudioResponse(fallbackBytes, {
+          ...PRIVATE_NO_STORE,
+          ...fallbackHeaders,
+        });
+      } catch (fallbackError) {
+        console.error('[Reading TTS] Both providers unavailable:', fallbackError?.message || fallbackError);
+        return reply({ error: 'TTS synthesis failed' }, 502);
+      }
     }
   }
 
