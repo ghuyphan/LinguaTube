@@ -159,21 +159,11 @@ export function sanitizeText(text) {
   return text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, ' ').trim();
 }
 
-const SHA256_INITIAL = [
-  0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
-  0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19,
-];
-const SHA256_STATE = [
-  0xFD9FBEA2, 0x91243CE7, 0xBE499094, 0xCD2E1E0A,
-  0x6C006F49, 0x04BD35AB, 0xFEB0A7E4, 0x03EFFBD2,
-];
-const SHA256_SCHEDULE = [
-  0xEB24BF9E, 0x1558691F, 0xA0C09EE2, 0x0CFA32BA,
-  0xA622EE8C, 0xD1DD9491, 0xC0DD25A0, 0xF9E70AB6,
-  0xF0C31573, 0x7058CE4E, 0x7188E606, 0x00E5AB33,
-  0xD258B060, 0x72766564,
-];
-const SHA256_ROUND_CONSTANTS = [
+// Microsoft Edge Read Aloud Sec-MS-GEC v2 DRM (SHA-256 + CS64)
+const SHA_H = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19];
+const SHA_S = [0xFD9FBEA2, 0x91243CE7, 0xBE499094, 0xCD2E1E0A, 0x6C006F49, 0x04BD35AB, 0xFEB0A7E4, 0x03EFFBD2];
+const SHA_W = [0xEB24BF9E, 0x1558691F, 0xA0C09EE2, 0x0CFA32BA, 0xA622EE8C, 0xD1DD9491, 0xC0DD25A0, 0xF9E70AB6, 0xF0C31573, 0x7058CE4E, 0x7188E606, 0x00E5AB33, 0xD258B060, 0x72766564];
+const SHA_K = [
   0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
   0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
   0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
@@ -183,234 +173,139 @@ const SHA256_ROUND_CONSTANTS = [
   0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
   0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2,
 ];
-const SHA256_ADJUSTMENT = 0xC9DC06A7;
-const SHA256_BLOCK_CONSTANTS = [
-  ...SHA256_ROUND_CONSTANTS.slice(0, 14),
-  SHA256_ADJUSTMENT,
-  ...SHA256_ROUND_CONSTANTS.slice(15),
+const SHA_K_ADJ = [...SHA_K.slice(0, 14), 0xC9DC06A7, ...SHA_K.slice(15)];
+const CS64_COEFFS = [
+  [0xE82E91B1, 0xB32700D0], [0x44DE24C6, 0x88DFF51D], [0x3BEB65BC, 0x29514038], [0xC89C5933, 0xB328CBDF],
+  [0x8D1EC211, 0xD405B4D5], [0x314EF5D5, 0x26E55F3C], [0xE92491B1, 0x607801C6], [0xF0A5B9D5, 0x82B2C1FB],
+  [0x06064CF3, 0xFA51A3DA], [0xDA79FA60, 0x207CC464], [0xBED20560, 0x3C3C74F3], [0x89F9C9F8, 0xD2D14B61],
+  [0x35FA38C6, 0xBB04A2C1], [0xCB49E3C6, 0xC5626167],
 ];
-const SHA256_SIGMA0_ADJUSTMENT = 0x059C0B80;
-const SHA256_SIGMA1_ADJUSTMENT = 0x000B92C0;
-
-const CS64_COEFFICIENTS = [
-  [0xE82E91B1, 0xB32700D0],
-  [0x44DE24C6, 0x88DFF51D],
-  [0x3BEB65BC, 0x29514038],
-  [0xC89C5933, 0xB328CBDF],
-  [0x8D1EC211, 0xD405B4D5],
-  [0x314EF5D5, 0x26E55F3C],
-  [0xE92491B1, 0x607801C6],
-  [0xF0A5B9D5, 0x82B2C1FB],
-  [0x06064CF3, 0xFA51A3DA],
-  [0xDA79FA60, 0x207CC464],
-  [0xBED20560, 0x3C3C74F3],
-  [0x89F9C9F8, 0xD2D14B61],
-  [0x35FA38C6, 0xBB04A2C1],
-  [0xCB49E3C6, 0xC5626167],
-];
-const CS64_FACTOR = 0x82893933;
-const CS64_ADJUSTMENT0 = 0xF2F90B1A;
-const CS64_ADJUSTMENT1 = 0x0B1A0000;
 
 const rotr32 = (v, n) => ((v >>> n) | (v << (32 - n))) >>> 0;
 const rol16 = (v) => ((v << 16) | (v >>> 16)) >>> 0;
-const shaSigma0 = (v) => (rotr32(v, 7) ^ rotr32(v, 18) ^ (v >>> 3)) >>> 0;
-const shaSigma1 = (v) => (rotr32(v, 17) ^ rotr32(v, 19) ^ (v >>> 10)) >>> 0;
-const shaBigSigma0 = (v) => (rotr32(v, 2) ^ rotr32(v, 13) ^ rotr32(v, 22)) >>> 0;
-const shaBigSigma1 = (v) => (rotr32(v, 6) ^ rotr32(v, 11) ^ rotr32(v, 25)) >>> 0;
+const s0 = (v) => (rotr32(v, 7) ^ rotr32(v, 18) ^ (v >>> 3)) >>> 0;
+const s1 = (v) => (rotr32(v, 17) ^ rotr32(v, 19) ^ (v >>> 10)) >>> 0;
+const S0 = (v) => (rotr32(v, 2) ^ rotr32(v, 13) ^ rotr32(v, 22)) >>> 0;
+const S1 = (v) => (rotr32(v, 6) ^ rotr32(v, 11) ^ rotr32(v, 25)) >>> 0;
+const toHex = (arr) => Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
-function expandSha256Schedule(words, firstWord = 16) {
-  for (let i = firstWord; i < 64; i++) {
-    words[i] = (shaSigma1(words[i - 2]) + words[i - 7] + shaSigma0(words[i - 15]) + words[i - 16]) >>> 0;
-  }
+function expandSha(w, from = 16) {
+  for (let i = from; i < 64; i++) w[i] = (s1(w[i - 2]) + w[i - 7] + s0(w[i - 15]) + w[i - 16]) >>> 0;
 }
 
-function runSha256Rounds(state, words, firstRound = 0) {
-  let [a, b, c, d, e, f, g, h] = state;
-  const constants = firstRound === 14 ? SHA256_BLOCK_CONSTANTS : SHA256_ROUND_CONSTANTS;
-  for (let i = firstRound; i < 64; i++) {
-    const t1 = (h + shaBigSigma1(e) + ((e & f) ^ ((~e) & g)) + constants[i] + words[i]) >>> 0;
-    const t2 = (shaBigSigma0(a) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
-    h = g;
-    g = f;
-    f = e;
-    e = (d + t1) >>> 0;
-    d = c;
-    c = b;
-    b = a;
-    a = (t1 + t2) >>> 0;
+function shaRounds(st, w, from = 0) {
+  let [a, b, c, d, e, f, g, h] = st;
+  const K = from === 14 ? SHA_K_ADJ : SHA_K;
+  for (let i = from; i < 64; i++) {
+    const t1 = (h + S1(e) + ((e & f) ^ ((~e) & g)) + K[i] + w[i]) >>> 0;
+    const t2 = (S0(a) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+    [a, b, c, d, e, f, g, h] = [(t1 + t2) >>> 0, a, b, c, (d + t1) >>> 0, e, f, g];
   }
   return [a, b, c, d, e, f, g, h];
 }
 
-function sha256TokenInit(data7) {
-  const words = new Uint32Array(64);
-  words[14] = ((data7[0] << 16) | (data7[1] << 8) | data7[2]) >>> 0;
-  words[15] = ((data7[3] << 24) | (data7[4] << 16) | (data7[5] << 8) | data7[6]) >>> 0;
-  for (let i = 16; i < 30; i++) {
-    let val = SHA256_SCHEDULE[i - 16];
-    if (i - 2 >= 14) {
-      val = (val + (i === 16 ? (shaSigma1(words[i - 2]) ^ SHA256_SIGMA1_ADJUSTMENT) >>> 0 : shaSigma1(words[i - 2]))) >>> 0;
-    }
-    if (i - 7 >= 14) {
-      val = (val + words[i - 7]) >>> 0;
-    }
-    if (i - 15 >= 14) {
-      val = (val + (i === 29 ? (shaSigma0(words[i - 15]) ^ SHA256_SIGMA0_ADJUSTMENT) >>> 0 : shaSigma0(words[i - 15]))) >>> 0;
-    }
-    words[i] = val >>> 0;
-  }
-  words[30] = (
-    shaSigma1(words[28]) +
-    words[23] +
-    shaSigma0(words[15]) +
-    words[14] +
-    SHA256_ADJUSTMENT -
-    SHA256_ROUND_CONSTANTS[14]
-  ) >>> 0;
-  expandSha256Schedule(words, 31);
-  const working = runSha256Rounds(SHA256_STATE, words, 14);
-  return SHA256_INITIAL.map((x, idx) => (x + working[idx]) >>> 0);
-}
-
 function sha256TokenDigest(data) {
-  const length = 57 + data.length;
-  const tail = data.subarray(7);
-  const padZeros = (55 - (length % 64) + 64) % 64;
-  const padded = new Uint8Array(tail.length + 1 + padZeros + 8);
-  padded.set(tail, 0);
-  padded[tail.length] = 0x80;
-  const dv = new DataView(padded.buffer);
-  dv.setBigUint64(padded.length - 8, BigInt(length) * 8n, false);
+  const w0 = new Uint32Array(64);
+  w0[14] = ((data[0] << 16) | (data[1] << 8) | data[2]) >>> 0;
+  w0[15] = ((data[3] << 24) | (data[4] << 16) | (data[5] << 8) | data[6]) >>> 0;
+  for (let i = 16; i < 30; i++) {
+    let v = SHA_W[i - 16];
+    if (i - 2 >= 14) v = (v + (i === 16 ? (s1(w0[14]) ^ 0x000B92C0) >>> 0 : s1(w0[i - 2]))) >>> 0;
+    if (i - 7 >= 14) v = (v + w0[i - 7]) >>> 0;
+    if (i - 15 >= 14) v = (v + (i === 29 ? (s0(w0[14]) ^ 0x059C0B80) >>> 0 : s0(w0[i - 15]))) >>> 0;
+    w0[i] = v >>> 0;
+  }
+  w0[30] = (s1(w0[28]) + w0[23] + s0(w0[15]) + w0[14] + 0xC9DC06A7 - SHA_K[14]) >>> 0;
+  expandSha(w0, 31);
+  let st = shaRounds(SHA_S, w0, 14).map((x, i) => (SHA_H[i] + x) >>> 0);
 
-  let state = sha256TokenInit(data.subarray(0, 7));
-  const words = new Uint32Array(64);
-  for (let offset = 0; offset < padded.length; offset += 64) {
-    for (let i = 0; i < 16; i++) {
-      words[i] = dv.getUint32(offset + i * 4, false);
-    }
-    expandSha256Schedule(words, 16);
-    const working = runSha256Rounds(state, words, 0);
-    state = state.map((x, idx) => (x + working[idx]) >>> 0);
+  const len = 57 + data.length;
+  const tail = data.subarray(7);
+  const pad = new Uint8Array(tail.length + 1 + ((55 - (len % 64) + 64) % 64) + 8);
+  pad.set(tail, 0);
+  pad[tail.length] = 0x80;
+  const dv = new DataView(pad.buffer);
+  dv.setBigUint64(pad.length - 8, BigInt(len) * 8n, false);
+
+  const w = new Uint32Array(64);
+  for (let off = 0; off < pad.length; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+    expandSha(w, 16);
+    st = shaRounds(st, w).map((x, i) => (st[i] + x) >>> 0);
   }
   const out = new Uint8Array(32);
   const outDv = new DataView(out.buffer);
-  for (let i = 0; i < 8; i++) outDv.setUint32(i * 4, state[i], false);
+  st.forEach((v, i) => outDv.setUint32(i * 4, v, false));
   return out;
-}
-
-function wordsLe4Even(data) {
-  const padLen = (4 - (data.length % 4)) % 4;
-  const padded = new Uint8Array(data.length + padLen);
-  padded.set(data, 0);
-  const dv = new DataView(padded.buffer);
-  const words = [];
-  for (let i = 0; i < padded.length; i += 4) {
-    words.push(dv.getUint32(i, true));
-  }
-  if (words.length % 2 === 1) words.push(0);
-  return words;
 }
 
 function cs64TokenDigest(data, digest) {
   const dv = new DataView(digest.buffer, digest.byteOffset, digest.byteLength);
   const keyA = (dv.getUint32(0, true) | 1) >>> 0;
   const keyB = (dv.getUint32(4, true) | 1) >>> 0;
-  const factors = [Math.imul(keyA, CS64_FACTOR) >>> 0, Math.imul(keyB, CS64_FACTOR) >>> 0];
-  const terms = CS64_COEFFICIENTS.map(([coeff], idx) => Math.imul(coeff, factors[idx % 2]) >>> 0);
-  const offsets = CS64_COEFFICIENTS.map(([, offset]) => offset >>> 0);
+  const f = [Math.imul(keyA, 0x82893933) >>> 0, Math.imul(keyB, 0x82893933) >>> 0];
+  const terms = CS64_COEFFS.map(([c], i) => Math.imul(c, f[i % 2]) >>> 0);
+  const offsets = CS64_COEFFS.map(([, o]) => o >>> 0);
 
-  const prefixed = new Uint8Array(1 + data.length);
-  prefixed.set(data, 1);
-  const extraWords = wordsLe4Even(prefixed);
-  for (let idx = 0; idx < extraWords.length; idx++) {
-    const w = extraWords[idx];
-    let term = Math.imul(w, idx % 2 === 0 ? keyA : keyB) >>> 0;
-    let offset = Math.imul(rol16(w), idx % 2 === 0 ? 0xEF0569FB : 0xC31713DB) >>> 0;
-    if (idx === 0) {
-      term = (term + (Math.imul(CS64_ADJUSTMENT0, factors[0]) >>> 0)) >>> 0;
-      offset = (offset + CS64_ADJUSTMENT1) >>> 0;
+  const raw = new Uint8Array(1 + data.length + ((4 - ((1 + data.length) % 4)) % 4));
+  raw.set(data, 1);
+  const rdv = new DataView(raw.buffer);
+  const count = raw.length / 4 + ((raw.length / 4) % 2);
+  for (let i = 0; i < count; i++) {
+    const w = i * 4 < raw.length ? rdv.getUint32(i * 4, true) : 0;
+    let term = Math.imul(w, i % 2 === 0 ? keyA : keyB) >>> 0;
+    let off = Math.imul(rol16(w), i % 2 === 0 ? 0xEF0569FB : 0xC31713DB) >>> 0;
+    if (i === 0) {
+      term = (term + (Math.imul(0xF2F90B1A, f[0]) >>> 0)) >>> 0;
+      off = (off + 0x0B1A0000) >>> 0;
     }
     terms.push(term);
-    offsets.push(offset);
+    offsets.push(off);
   }
 
-  let swapAcc = 0;
-  let swapLast = 0;
-  let state = 0;
-  let acc = 0;
+  let swapAcc = 0, swapLast = 0, state = 0, acc = 0;
   for (let i = 0; i < terms.length; i += 2) {
-    const x = terms[i];
-    const y = terms[i + 1];
-    let t = rol16((offsets[i] + x) >>> 0);
-    let q = Math.imul(t, 0x76F50F34) >>> 0;
+    const x = terms[i], y = terms[i + 1];
+    let q = Math.imul(rol16((offsets[i] + x) >>> 0), 0x76F50F34) >>> 0;
     swapAcc = (swapAcc + ((Math.imul(rol16(q), 0xC3EFEA97) + q) >>> 0)) >>> 0;
-    t = rol16((offsets[i + 1] + y) >>> 0);
-    q = Math.imul(t, 0x1881CE3C) >>> 0;
+    q = Math.imul(rol16((offsets[i + 1] + y) >>> 0), 0x1881CE3C) >>> 0;
     swapLast = (Math.imul(rol16(q), 0x35BD1EC9) + q) >>> 0;
     swapAcc = (swapAcc + swapLast) >>> 0;
 
     state = (Math.imul(state, keyA) + x) >>> 0;
-    state = Math.imul(rol16(state), 0xCF98B111) >>> 0;
-    state = Math.imul(rol16(state), 0x87085B9F) >>> 0;
-    state = Math.imul(rol16(state), 0x12CEB96D) >>> 0;
-    state = Math.imul(rol16(state), 0x257E1D83) >>> 0;
+    for (const c of [0xCF98B111, 0x87085B9F, 0x12CEB96D, 0x257E1D83]) state = Math.imul(rol16(state), c) >>> 0;
     acc = (acc + state) >>> 0;
-    t = (Math.imul(state, keyB) + y) >>> 0;
-    t = Math.imul(rol16(t), 0xA27416F5) >>> 0;
-    t = Math.imul(rol16(t), 0xD38396FF) >>> 0;
-    state = Math.imul(rol16(Math.imul(rol16(t), 0x7C932B89) >>> 0), 0xBFA49F69) >>> 0;
+    let t = (Math.imul(state, keyB) + y) >>> 0;
+    for (const c of [0xA27416F5, 0xD38396FF, 0x7C932B89, 0xBFA49F69]) t = Math.imul(rol16(t), c) >>> 0;
+    state = t;
     acc = (acc + state) >>> 0;
   }
   return [(swapLast ^ state) >>> 0, (swapAcc ^ acc) >>> 0];
 }
 
-function bytesToUpperHex(arr) {
-  let out = '';
-  for (let i = 0; i < arr.length; i++) {
-    out += arr[i].toString(16).padStart(2, '0');
-  }
-  return out.toUpperCase();
-}
-
-/**
- * Computes Microsoft Sec-MS-GEC v2 token (`<16-hex CS64>-<64-hex SHA256>`)
- * based on 5-minute Windows epoch ticks.
- */
+/** Computes Microsoft Sec-MS-GEC v2 token (`<16-hex CS64>-<64-hex SHA256>`). */
 export async function makeSecMsGec(unixTimestampSeconds = Date.now() / 1000) {
-  const winEpoch = 11644473600;
-  const secondsToNs = 1e9;
-  let ticks = unixTimestampSeconds + winEpoch;
-  ticks -= ticks % 300; // 5-minute window synchronization
-  ticks *= secondsToNs / 100;
-  const payload = new TextEncoder().encode(`${ticks.toFixed(0)}${TRUSTED_CLIENT_TOKEN}`);
+  let ticks = unixTimestampSeconds + 11644473600;
+  ticks -= ticks % 300;
+  const payload = new TextEncoder().encode(`${(ticks * 1e7).toFixed(0)}${TRUSTED_CLIENT_TOKEN}`);
   const digest = sha256TokenDigest(payload);
-  const [lo, hi] = cs64TokenDigest(payload, digest);
   const csBytes = new Uint8Array(8);
-  const dv = new DataView(csBytes.buffer);
-  dv.setUint32(0, lo, true);
-  dv.setUint32(4, hi, true);
-  return `${bytesToUpperHex(csBytes)}-${bytesToUpperHex(digest)}`;
+  const [lo, hi] = cs64TokenDigest(payload, digest);
+  new DataView(csBytes.buffer).setUint32(0, lo, true);
+  new DataView(csBytes.buffer).setUint32(4, hi, true);
+  return `${toHex(csBytes)}-${toHex(digest)}`;
 }
 
 export function makeMuid() {
   const bytes = new Uint8Array(16);
   globalThis.crypto.getRandomValues(bytes);
-  return bytesToUpperHex(bytes);
+  return toHex(bytes);
 }
 
-/**
- * Generates random hexadecimal UUID without hyphens
- */
 export function makeConnectionId() {
-  if (globalThis.crypto?.randomUUID) {
-    return globalThis.crypto.randomUUID().replace(/-/g, '');
-  }
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+  return globalThis.crypto?.randomUUID
+    ? globalThis.crypto.randomUUID().replace(/-/g, '')
+    : makeMuid().toLowerCase();
 }
 
 /**

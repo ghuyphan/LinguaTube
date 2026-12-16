@@ -4,8 +4,7 @@
  *
  * Mode 2 (Light Novel / Web Article Reading):
  * - No YouTube videoId or video eligibility requirement.
- * - Zero KV reads/writes and zero warm-isolate token caching.
- * - Always responds with Cache-Control: private, no-store.
+ * - Uses Edge Cache (30d TTL) for non-fallback batches; responds with Cache-Control: private, no-store.
  */
 
 import {

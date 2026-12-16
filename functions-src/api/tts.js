@@ -5,8 +5,9 @@ import { readBoundedBody } from '../utils/response-body.js';
  * 1. Word / Short Lookup (GET /api/tts or POST /api/tts without mode='reading'):
  *    - Free Microsoft Edge Neural TTS, max 300 chars, 30-day public edge cache.
  * 2. Reading Mode (POST /api/tts with mode='reading'):
- *    - Ephemeral (Cache-Control: private, no-store, zero shared cache writes).
  *    - Up to 600 chars, voice presets, speech rate, optional word-boundary timings.
+ *    - Responses use Cache-Control: private, no-store while caching synthesized chunks
+ *      server-side (Edge Cache for Edge TTS; R2 + Edge Cache for ElevenLabs).
  *    - provider='edge' (default): tiered rate limit, $0 cost.
  *    - provider='elevenlabs': authenticated users with tiered monthly quotas
  *      (Free/Pro/Premium) enforced atomically via Supabase consume_tts_quota / refund_tts_quota RPCs.
@@ -266,6 +267,21 @@ async function handleReadingTts(context, body) {
     );
     if (!rateCheck.allowed) return rateLimitResponse(rateCheck.resetAt);
 
+    const sendAudio = (bytes, { engine, voiceName, timings = [], headers }) =>
+      includeTimings
+        ? reply(
+            {
+              audioBase64: bytesToBase64(bytes),
+              mimeType: 'audio/mpeg',
+              engine,
+              voice: voiceName,
+              wordTimings: timings,
+            },
+            200,
+            headers
+          )
+        : buildAudioResponse(bytes, { ...PRIVATE_NO_STORE, ...headers });
+
     try {
       const result = await synthesizeEdgeTtsWithTimings(cleanText, {
         language: cleanLang,
@@ -295,34 +311,18 @@ async function handleReadingTts(context, body) {
         return reply(payload, 200, metaHeaders);
       }
 
-      return buildAudioResponse(result.audio, {
-        ...PRIVATE_NO_STORE,
-        ...metaHeaders,
-      });
+      return sendAudio(result.audio, { engine: 'edge', voiceName: result.voice, headers: metaHeaders });
     } catch (error) {
       console.warn('[Reading EdgeTTS] Synthesis failed; trying Google fallback:', error?.message || error);
       try {
         const fallbackBytes = await fetchGoogleTtsChunked(cleanText, cleanLang);
-        const fallbackHeaders = {
-          'X-TTS-Engine': 'Google-Fallback',
-          ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt),
-        };
-        if (includeTimings) {
-          return reply(
-            {
-              audioBase64: bytesToBase64(fallbackBytes),
-              mimeType: 'audio/mpeg',
-              engine: 'google',
-              voice: 'google-tts',
-              wordTimings: [],
-            },
-            200,
-            fallbackHeaders
-          );
-        }
-        return buildAudioResponse(fallbackBytes, {
-          ...PRIVATE_NO_STORE,
-          ...fallbackHeaders,
+        return sendAudio(fallbackBytes, {
+          engine: 'google',
+          voiceName: 'google-tts',
+          headers: {
+            'X-TTS-Engine': 'Google-Fallback',
+            ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt),
+          },
         });
       } catch (fallbackError) {
         console.error('[Reading TTS] Both providers unavailable:', fallbackError?.message || fallbackError);
@@ -345,35 +345,20 @@ async function handleReadingTts(context, body) {
   const elHash = await sha256(`${resolvedVoice}|${cleanLang}|${cleanText}`);
   const elEdgeKey = `reading-tts/el/v1/${elHash}`;
   const elR2Key = `tts-cache/el/v1/${elHash}.json`;
-  let cachedEl = await getEdgeCacheJson(elEdgeKey);
-  if (!cachedEl && env?.TRANSCRIPT_STORAGE) {
-    try {
-      const obj = await env.TRANSCRIPT_STORAGE.get(elR2Key);
-      if (obj) {
-        cachedEl = await obj.json();
-        if (cachedEl?.audioBase64) {
-          putEdgeCacheJson(elEdgeKey, cachedEl, READING_TTS_CACHE_TTL_SECONDS, context);
-        }
-      }
-    } catch {
-      cachedEl = null;
-    }
-  }
+  const r2Opts = { r2: env?.TRANSCRIPT_STORAGE, r2Key: elR2Key };
+  const cachedEl = await getEdgeCacheJson(elEdgeKey, { ...r2Opts, ttlSeconds: READING_TTS_CACHE_TTL_SECONDS, context });
   if (cachedEl && typeof cachedEl.audioBase64 === 'string' && cachedEl.audioBase64.length > 0) {
+    const cachedVoice = cachedEl.voice || resolvedVoice;
     return reply(
       {
         audioBase64: cachedEl.audioBase64,
         mimeType: 'audio/mpeg',
         engine: 'elevenlabs',
-        voice: cachedEl.voice || resolvedVoice,
+        voice: cachedVoice,
         wordTimings: rawIncludeTimings !== false ? (cachedEl.wordTimings || []) : [],
       },
       200,
-      {
-        'X-TTS-Engine': 'ElevenLabs-Flash',
-        'X-TTS-Voice': cachedEl.voice || resolvedVoice,
-        'X-Cache': 'HIT',
-      }
+      { 'X-TTS-Engine': 'ElevenLabs-Flash', 'X-TTS-Voice': cachedVoice, 'X-Cache': 'HIT' }
     );
   }
 
@@ -426,20 +411,13 @@ async function handleReadingTts(context, body) {
       timeoutMs: 12000,
     });
 
-    const cacheablePayload = {
-      audioBase64: result.audioBase64,
-      wordTimings: result.wordTimings,
-      voice: result.voice,
-    };
-    putEdgeCacheJson(elEdgeKey, cacheablePayload, READING_TTS_CACHE_TTL_SECONDS, context);
-    if (env?.TRANSCRIPT_STORAGE) {
-      const r2Write = env.TRANSCRIPT_STORAGE.put(elR2Key, JSON.stringify(cacheablePayload), {
-        httpMetadata: { contentType: 'application/json' },
-      }).catch(() => {});
-      if (typeof context?.waitUntil === 'function') {
-        context.waitUntil(r2Write);
-      }
-    }
+    putEdgeCacheJson(
+      elEdgeKey,
+      { audioBase64: result.audioBase64, wordTimings: result.wordTimings, voice: result.voice },
+      READING_TTS_CACHE_TTL_SECONDS,
+      context,
+      r2Opts
+    );
 
     return reply(
       {

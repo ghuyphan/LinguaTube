@@ -6,7 +6,7 @@
  * - Accepts a public http/https novel or article URL.
  * - Fetches on demand with strict SSRF checks, Shift_JIS/UTF-8 decoding,
  *   and ruby (<rt>/<rp>) stripping.
- * - Zero KV/R2/D1 writes; always responds with Cache-Control: private, no-store.
+ * - Uses Edge Cache (24h TTL) to avoid redundant upstream fetches; responds with Cache-Control: private, no-store.
  */
 
 import {
