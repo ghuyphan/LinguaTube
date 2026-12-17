@@ -504,4 +504,66 @@ test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and
     assert.equal(secondData.diamondCost, 0);
     assert.equal(chargeCalls, 1, 'R2 cache hit must not charge diamonds');
     assert.equal(elevenLabsCalls, 1, 'R2 cache hit must not re-call ElevenLabs');
+
+    // Logical slot ('female') resolves to the same voice ID and hits the same R2 cache entry
+    const slotBody = { ...cachedBody, voice: 'female' };
+    const slotHit = await ttsHandler({ request: makeReq(slotBody), env, data: { parsedBody: slotBody } });
+    assert.equal(slotHit.status, 200);
+    assert.equal(slotHit.headers.get('X-Cache'), 'HIT');
+    assert.equal(slotHit.headers.get('X-TTS-Voice'), 'EXAVITQu4vr4xnSDxMaL');
+
+    // Logical slot ('male') resolves to Liam's voice ID
+    const maleQuote = { ...cachedBody, voice: 'male', quoteOnly: true };
+    const maleRes = await ttsHandler({ request: makeReq(maleQuote), env, data: { parsedBody: maleQuote } });
+    assert.equal(maleRes.status, 200);
+    assert.equal((await maleRes.json()).cached, false);
+
+    // Invalid slot rejected with 400
+    const badVoice = { ...cachedBody, voice: 'robot', quoteOnly: true };
+    const badRes = await ttsHandler({ request: makeReq(badVoice), env, data: { parsedBody: badVoice } });
+    assert.equal(badRes.status, 400);
+});
+
+test('ElevenLabs reading quoteOnly is rate-limited per user', async (t) => {
+    const userId = '11111111-1111-4111-8111-111111111194';
+    invalidateUserTokenCache(userId);
+    const token = makeAuthToken(userId);
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        const strUrl = String(url);
+        if (strUrl.endsWith('/auth/v1/user')) return Response.json({ id: userId });
+        if (strUrl.endsWith('/rpc/get_user_access_state')) {
+            return Response.json({ id: userId, subscription_tier: 'free', diamonds: 10 });
+        }
+        if (strUrl.includes('/rest/v1/reading_ai_chapter_unlocks?')) {
+            return Response.json([]);
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+    });
+    const env = {
+        SUPABASE_URL: 'https://test.supabase.co',
+        SUPABASE_SERVICE_ROLE_KEY: 'service-key',
+        ELEVENLABS_API_KEY: 'el-test-key',
+    };
+    const payload = {
+        mode: 'reading',
+        provider: 'elevenlabs',
+        quoteOnly: true,
+        voice: 'female',
+        text: 'テスト',
+        lang: 'ja',
+        chapterKey: 'rate:1',
+        chapterChars: 1000,
+    };
+    const makeReq = () => new Request('https://voca.study/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(payload),
+    });
+
+    let status = 200;
+    for (let i = 0; i < 61; i++) {
+        const res = await ttsHandler({ request: makeReq(), env, data: { parsedBody: payload } });
+        status = res.status;
+    }
+    assert.equal(status, 429, '61st free-tier quoteOnly request within window must be rate-limited');
 });

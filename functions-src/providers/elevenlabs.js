@@ -8,10 +8,12 @@ export const ELEVENLABS_TTS_MAX_BYTES = 4 * 1024 * 1024;
 const ID = /^[A-Za-z0-9_-]{1,200}$/;
 
 const SHARED_TTS_VOICES = [
-    { id: 'EXAVITQu4vr4xnSDxMaL', label: 'Sarah', gender: 'female' },
-    { id: 'TX3LPaxmHKxFdv7VOQHJ', label: 'Liam', gender: 'male' },
+    { slot: 'female', id: 'EXAVITQu4vr4xnSDxMaL', label: 'Female', gender: 'female' },
+    { slot: 'male', id: 'TX3LPaxmHKxFdv7VOQHJ', label: 'Male', gender: 'male' },
 ];
 
+// Per-language voice mapping. Clients send logical slots ('female' | 'male');
+// swap any language's real ElevenLabs voice ID here without an app update.
 export const ELEVENLABS_TTS_VOICES = {
     ja: SHARED_TTS_VOICES,
     zh: SHARED_TTS_VOICES,
@@ -20,15 +22,20 @@ export const ELEVENLABS_TTS_VOICES = {
     vi: SHARED_TTS_VOICES,
 };
 
-const ALLOWED_TTS_VOICE_IDS = new Set(SHARED_TTS_VOICES.map(v => v.id));
+const ALLOWED_TTS_VOICE_IDS = new Set(
+    Object.values(ELEVENLABS_TTS_VOICES).flatMap(voices => voices.map(v => v.id))
+);
 
 export function resolveElevenLabsVoiceId(voiceId, language = 'ja') {
+    const langVoices = ELEVENLABS_TTS_VOICES[language] || ELEVENLABS_TTS_VOICES.ja;
     if (!voiceId) {
-        const defaults = ELEVENLABS_TTS_VOICES[language] || ELEVENLABS_TTS_VOICES.ja;
-        return defaults[0].id;
+        return langVoices[0].id;
     }
     if (typeof voiceId !== 'string') return null;
     const trimmed = voiceId.trim();
+    if (!trimmed) return langVoices[0].id;
+    const bySlot = langVoices.find(v => v.slot === trimmed.toLowerCase());
+    if (bySlot) return bySlot.id;
     return ALLOWED_TTS_VOICE_IDS.has(trimmed) ? trimmed : null;
 }
 

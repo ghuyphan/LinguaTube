@@ -65,6 +65,12 @@ const READING_EL_RATE_LIMIT = {
   keyPrefix: 'tts-reading-el',
 };
 
+const READING_EL_QUOTE_RATE_LIMIT = {
+  max: { free: 60, pro: 120, premium: 240 },
+  windowSeconds: 3600,
+  keyPrefix: 'tts-reading-el-quote',
+};
+
 const READING_MAX_CHARS = 600;
 const READING_TTS_CACHE_TTL_SECONDS = 30 * 24 * 3600;
 const READING_EL_CHARS_PER_DIAMOND = 12000;
@@ -351,6 +357,19 @@ async function handleReadingTts(context, body) {
   const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
 
+  // Per-user rate limit for both quote checks (protects R2/Supabase reads) and synthesis.
+  const elTier = getUserTier(authResult.user);
+  const elRateCheck = await consumeRateLimit(
+    null,
+    getClientIdentifier(request, authResult),
+    getTieredConfig(
+      rawQuoteOnly === true ? READING_EL_QUOTE_RATE_LIMIT : READING_EL_RATE_LIMIT,
+      elTier
+    ),
+    context
+  );
+  if (!elRateCheck.allowed) return rateLimitResponse(elRateCheck.resetAt);
+
   const pricing = resolveReadingChapterPricing(rawChapterChars, cleanText.length);
   const userDiamonds = Number.isFinite(authResult.user?.diamonds) ? authResult.user.diamonds : 0;
 
@@ -476,16 +495,6 @@ async function handleReadingTts(context, body) {
       200
     );
   }
-
-  // Per-user rate limit on ElevenLabs synthesis calls.
-  const elTier = getUserTier(authResult.user);
-  const elRateCheck = await consumeRateLimit(
-    null,
-    getClientIdentifier(request, authResult),
-    getTieredConfig(READING_EL_RATE_LIMIT, elTier),
-    context
-  );
-  if (!elRateCheck.allowed) return rateLimitResponse(elRateCheck.resetAt);
 
   if (!alreadyUnlocked) {
     if (pricing.tooLong) {
