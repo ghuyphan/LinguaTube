@@ -226,6 +226,8 @@ async function handleReadingTts(context, body) {
   const rawExpectedDiamondCost = body?.expectedDiamondCost;
   const rawTurnstileToken = body?.turnstileToken;
   const rawQuoteOnly = body?.quoteOnly;
+  const rawPreviousText = body?.previousText;
+  const rawNextText = body?.nextText;
 
   if (
     typeof text !== 'string' ||
@@ -240,7 +242,9 @@ async function handleReadingTts(context, body) {
     (rawExpectedDiamondCost != null &&
       (!Number.isInteger(rawExpectedDiamondCost) || rawExpectedDiamondCost < 0 || rawExpectedDiamondCost > 4)) ||
     (rawTurnstileToken != null && typeof rawTurnstileToken !== 'string') ||
-    (rawQuoteOnly != null && typeof rawQuoteOnly !== 'boolean')
+    (rawQuoteOnly != null && typeof rawQuoteOnly !== 'boolean') ||
+    (rawPreviousText != null && (typeof rawPreviousText !== 'string' || rawPreviousText.length > 250)) ||
+    (rawNextText != null && (typeof rawNextText !== 'string' || rawNextText.length > 250))
   ) {
     return reply({ error: 'Invalid TTS parameter types' }, 400);
   }
@@ -354,7 +358,7 @@ async function handleReadingTts(context, body) {
   if (authResult.response) return authResult.response;
   if (!authResult.valid) return unauthorizedResponse(authResult.error);
 
-  const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
+  const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang, env);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
 
   // Per-user rate limit for both quote checks (protects R2/Supabase reads) and synthesis.
@@ -577,7 +581,10 @@ async function handleReadingTts(context, body) {
       voiceId: resolvedVoice,
       language: cleanLang,
       includeTimings: rawIncludeTimings !== false,
+      previousText: rawPreviousText || '',
+      nextText: rawNextText || '',
       timeoutMs: 12000,
+      env,
     });
 
     putEdgeCacheJson(
@@ -623,12 +630,13 @@ async function handleReadingTts(context, body) {
     }).catch((refundError) => {
       console.error('[TTS Diamonds] release_reading_ai_chunk failed:', refundError?.message || refundError);
     });
+    // Use 503 instead of 502 so Cloudflare's zone on voca.study preserves CORS & JSON reason.
     return reply(
       {
         error: 'ElevenLabs TTS synthesis failed',
         ...(error?.detailStatus ? { reason: error.detailStatus } : {}),
       },
-      502
+      503
     );
   }
 }

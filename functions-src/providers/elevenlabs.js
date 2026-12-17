@@ -9,11 +9,12 @@ const ID = /^[A-Za-z0-9_-]{1,200}$/;
 
 const SHARED_TTS_VOICES = [
     { slot: 'female', id: 'EXAVITQu4vr4xnSDxMaL', label: 'Female', gender: 'female' },
-    { slot: 'male', id: 'TX3LPaxmHKxFdv7VOQHJ', label: 'Male', gender: 'male' },
+    { slot: 'male', id: 'nPczCjzI2devNBz1zQrb', label: 'Male', gender: 'male' },
 ];
 
 // Per-language voice mapping. Clients send logical slots ('female' | 'male');
-// swap any language's real ElevenLabs voice ID here without an app update.
+// override per language via env ELEVENLABS_VOICE_<LANG>_<SLOT> (e.g. ELEVENLABS_VOICE_JA_MALE)
+// or swap any language's ElevenLabs voice ID here without an app update.
 export const ELEVENLABS_TTS_VOICES = {
     ja: SHARED_TTS_VOICES,
     zh: SHARED_TTS_VOICES,
@@ -22,20 +23,26 @@ export const ELEVENLABS_TTS_VOICES = {
     vi: SHARED_TTS_VOICES,
 };
 
-const ALLOWED_TTS_VOICE_IDS = new Set(
-    Object.values(ELEVENLABS_TTS_VOICES).flatMap(voices => voices.map(v => v.id))
-);
+const ALLOWED_TTS_VOICE_IDS = new Set([
+    ...Object.values(ELEVENLABS_TTS_VOICES).flatMap(voices => voices.map(v => v.id)),
+    'TX3LPaxmHKxFdv7VOQHJ', // legacy male slot
+]);
 
-export function resolveElevenLabsVoiceId(voiceId, language = 'ja') {
+export function resolveElevenLabsVoiceId(voiceId, language = 'ja', env = null) {
     const langVoices = ELEVENLABS_TTS_VOICES[language] || ELEVENLABS_TTS_VOICES.ja;
-    if (!voiceId) {
-        return langVoices[0].id;
-    }
+    const resolveSlot = (slot) => {
+        const envKey = `ELEVENLABS_VOICE_${String(language).toUpperCase()}_${slot.toUpperCase()}`;
+        const override = typeof env?.[envKey] === 'string' ? env[envKey].trim() : '';
+        if (override && ID.test(override)) return override;
+        return langVoices.find(v => v.slot === slot)?.id || null;
+    };
+    if (!voiceId) return resolveSlot('female');
     if (typeof voiceId !== 'string') return null;
     const trimmed = voiceId.trim();
-    if (!trimmed) return langVoices[0].id;
-    const bySlot = langVoices.find(v => v.slot === trimmed.toLowerCase());
-    if (bySlot) return bySlot.id;
+    if (!trimmed) return resolveSlot('female');
+    const slotMatch = resolveSlot(trimmed.toLowerCase());
+    if (slotMatch) return slotMatch;
+    if (langVoices.some(v => resolveSlot(v.slot) === trimmed)) return trimmed;
     return ALLOWED_TTS_VOICE_IDS.has(trimmed) ? trimmed : null;
 }
 
@@ -172,12 +179,15 @@ export class ElevenLabsProvider {
         language = 'ja',
         modelId = 'eleven_flash_v2_5',
         includeTimings = true,
+        previousText = '',
+        nextText = '',
         timeoutMs = 12000,
+        env = null,
     } = {}) {
         if (!this.apiKey) {
             throw new Error('ElevenLabs API key missing');
         }
-        const resolvedVoiceId = resolveElevenLabsVoiceId(voiceId, language);
+        const resolvedVoiceId = resolveElevenLabsVoiceId(voiceId, language, env);
         if (!resolvedVoiceId) {
             const err = new Error('Unsupported ElevenLabs voice');
             err.status = 400;
@@ -186,6 +196,8 @@ export class ElevenLabsProvider {
 
         const url = `${TTS_API}/${encodeURIComponent(resolvedVoiceId)}/with-timestamps?output_format=mp3_22050_32`;
         const signal = AbortSignal.timeout(timeoutMs);
+        const cleanPrev = typeof previousText === 'string' ? previousText.trim().slice(-200) : '';
+        const cleanNext = typeof nextText === 'string' ? nextText.trim().slice(0, 200) : '';
         const response = await fetch(url, {
             method: 'POST',
             headers: {
@@ -197,6 +209,14 @@ export class ElevenLabsProvider {
                 text,
                 model_id: modelId,
                 language_code: language,
+                voice_settings: {
+                    stability: 0.55,
+                    similarity_boost: 0.75,
+                    style: 0.1,
+                    use_speaker_boost: true,
+                },
+                ...(cleanPrev ? { previous_text: cleanPrev } : {}),
+                ...(cleanNext ? { next_text: cleanNext } : {}),
             }),
             signal,
             redirect: 'manual',

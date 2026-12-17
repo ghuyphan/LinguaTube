@@ -409,7 +409,7 @@ test('POST /api/tts reading mode (elevenlabs) enforces tiered pricing, bounded c
         mode: 'reading', provider: 'elevenlabs', text: '「助けて」', lang: 'ja',
         chapterKey: 'book1:1', chapterChars: 3000, expectedDiamondCost: 1, turnstileToken: 'valid-ts-token-2',
     });
-    assert.equal(failRes.status, 502);
+    assert.equal(failRes.status, 503);
     const failData = await failRes.json();
     assert.equal(failData.reason, 'missing_permissions');
     assert.equal(releaseCalls.length, 1);

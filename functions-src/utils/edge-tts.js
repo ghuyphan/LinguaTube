@@ -19,7 +19,7 @@ export const DEFAULT_VOICES = {
   ja: 'Microsoft Server Speech Text to Speech Voice (ja-JP, NanamiNeural)',
   zh: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)',
   ko: 'Microsoft Server Speech Text to Speech Voice (ko-KR, SunHiNeural)',
-  en: 'Microsoft Server Speech Text to Speech Voice (en-US, JennyNeural)',
+  en: 'Microsoft Server Speech Text to Speech Voice (en-US, AvaMultilingualNeural)',
   vi: 'Microsoft Server Speech Text to Speech Voice (vi-VN, HoaiMyNeural)',
 };
 
@@ -37,8 +37,8 @@ export const VOICE_PRESETS = {
     { id: 'ko-KR-InJoonNeural', label: 'InJoon', gender: 'male', role: 'dialogue' },
   ],
   en: [
-    { id: 'en-US-JennyNeural', label: 'Jenny', gender: 'female', role: 'narrator' },
-    { id: 'en-US-GuyNeural', label: 'Guy', gender: 'male', role: 'dialogue' },
+    { id: 'en-US-AvaMultilingualNeural', label: 'Ava', gender: 'female', role: 'narrator' },
+    { id: 'en-US-AndrewMultilingualNeural', label: 'Andrew', gender: 'male', role: 'dialogue' },
   ],
   vi: [
     { id: 'vi-VN-HoaiMyNeural', label: 'HoaiMy', gender: 'female', role: 'narrator' },
