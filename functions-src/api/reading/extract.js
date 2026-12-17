@@ -16,7 +16,10 @@ import {
   sha256,
 } from '../../utils/utils.js';
 import { getEdgeCacheJson, putEdgeCacheJson } from '../../utils/edge-cache.js';
-import { upsertDiscoveredBook } from '../../data/recommended-books.js';
+import {
+  isPublicDomainReadingHost,
+  upsertDiscoveredBook,
+} from '../../data/recommended-books.js';
 import { readBoundedBody } from '../../utils/response-body.js';
 import { validateAuthToken, getUserTier } from '../../middlewares/auth.js';
 import {
@@ -357,10 +360,13 @@ export async function onRequest(context) {
     return reply({ error: 'Invalid or unsupported URL' }, 400);
   }
 
-  const cacheKey = `reading-extract/v1/${await sha256(validUrl)}`;
-  const cached = await getEdgeCacheJson(cacheKey);
-  if (cached && typeof cached.content === 'string' && cached.content.length >= 15) {
-    return reply(cached, 200, { 'X-Cache': 'HIT' });
+  const isPublicDomain = isPublicDomainReadingHost(validUrl);
+  const cacheKey = isPublicDomain ? `reading-extract/v1/${await sha256(validUrl)}` : null;
+  if (cacheKey) {
+    const cached = await getEdgeCacheJson(cacheKey);
+    if (cached && typeof cached.content === 'string' && cached.content.length >= 15) {
+      return reply(cached, 200, { 'X-Cache': 'HIT' });
+    }
   }
 
   const authResult = await validateAuthToken(request, env, { accessState: 'cached' });
@@ -393,8 +399,10 @@ export async function onRequest(context) {
     }
 
     const { bookTitle, ...publicPayload } = extracted;
-    putEdgeCacheJson(cacheKey, publicPayload, EXTRACT_CACHE_TTL_SECONDS, context);
-    if (env?.VOCAB_DB) {
+    if (cacheKey && isPublicDomainReadingHost(finalUrl)) {
+      putEdgeCacheJson(cacheKey, publicPayload, EXTRACT_CACHE_TTL_SECONDS, context);
+    }
+    if (env?.VOCAB_DB && isPublicDomainReadingHost(finalUrl)) {
       const p = upsertDiscoveredBook(env.VOCAB_DB, { ...publicPayload, bookTitle });
       if (context.waitUntil) context.waitUntil(p);
       else await p;

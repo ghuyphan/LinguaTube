@@ -61,19 +61,23 @@ test('POST /api/reading/extract rejects unsafe URLs with 400 and private no-stor
   assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
 });
 
-test('classifyKnownReadingBook normalizes known reading domains and ignores unknown hosts', async () => {
+test('classifyKnownReadingBook recognizes public-domain hosts and ignores commercial/unknown hosts', async () => {
+  const aozora = await classifyKnownReadingBook({
+    sourceUrl: 'https://www.aozora.gr.jp/cards/000035/files/1567_14913.html',
+    title: '走れメロス',
+    bookTitle: '走れメロス',
+    author: '太宰治',
+    coverUrl: 'https://example.com/melos.jpg',
+  });
+  assert.equal(aozora.id, 'aozora_000035_1567_14913');
+  assert.equal(aozora.language, 'ja');
+  assert.equal(aozora.sourceLabel, 'Aozora Bunko');
+
   const syo = await classifyKnownReadingBook({
     sourceUrl: 'https://ncode.syosetu.com/n9669bk/12/',
     title: '第12話',
-    bookTitle: '無職転生',
-    author: '理不尽な孫の手',
-    coverUrl: 'https://example.com/mushoku.jpg',
   });
-  assert.equal(syo.id, 'syosetu_n9669bk');
-  assert.equal(syo.sourceUrl, 'https://ncode.syosetu.com/n9669bk/1/');
-  assert.equal(syo.title, '無職転生');
-  assert.equal(syo.language, 'ja');
-  assert.equal(syo.sourceLabel, 'Syosetsu');
+  assert.equal(syo, null);
 
   const unknown = await classifyKnownReadingBook({
     sourceUrl: 'https://random-blog.example.com/post/1',
@@ -82,14 +86,14 @@ test('classifyKnownReadingBook normalizes known reading domains and ignores unkn
   assert.equal(unknown, null);
 });
 
-test('upsertDiscoveredBook updates existing curated books without inserting unmoderated URLs', async () => {
+test('upsertDiscoveredBook updates existing curated public-domain books without inserting unmoderated URLs', async () => {
   const rows = new Map([
     [
-      'syosetu_n9669bk',
+      'gutenberg_345',
       {
-        id: 'syosetu_n9669bk',
-        title: '無職転生',
-        author: '理不尽な孫の手',
+        id: 'gutenberg_345',
+        title: 'Dracula',
+        author: 'Bram Stoker',
         cover_url: '',
         popularity: 10,
       },
@@ -114,7 +118,7 @@ test('upsertDiscoveredBook updates existing curated books without inserting unmo
     },
   };
 
-  // Unknown URL must not be inserted into public catalog
+  // Commercial / unapproved URL must not be inserted or bumped
   assert.equal(await upsertDiscoveredBook(mockDb, {
     sourceUrl: 'https://kakuyomu.jp/works/16817330667519070884/episodes/123',
     title: '第1話',
@@ -124,17 +128,17 @@ test('upsertDiscoveredBook updates existing curated books without inserting unmo
   }), false);
   assert.equal(rows.has('kakuyomu_16817330667519070884'), false);
 
-  // Curated book gets popularity bump + blank cover backfill without overwriting title/author
+  // Curated public-domain book gets popularity bump + blank cover backfill without overwriting title/author
   assert.equal(await upsertDiscoveredBook(mockDb, {
-    sourceUrl: 'https://ncode.syosetu.com/n9669bk/2/',
-    title: '第2話',
-    bookTitle: '別のタイトル',
-    author: '別の作者',
-    coverUrl: 'https://example.com/cover.jpg',
+    sourceUrl: 'https://www.gutenberg.org/ebooks/345.html.images',
+    title: 'Dracula (Edition 2)',
+    bookTitle: 'Other Title',
+    author: 'Other Author',
+    coverUrl: 'https://example.com/dracula.jpg',
   }), true);
-  const row = rows.get('syosetu_n9669bk');
+  const row = rows.get('gutenberg_345');
   assert.equal(row.popularity, 11);
-  assert.equal(row.title, '無職転生');
-  assert.equal(row.author, '理不尽な孫の手');
-  assert.equal(row.cover_url, 'https://example.com/cover.jpg');
+  assert.equal(row.title, 'Dracula');
+  assert.equal(row.author, 'Bram Stoker');
+  assert.equal(row.cover_url, 'https://example.com/dracula.jpg');
 });

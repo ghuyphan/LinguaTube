@@ -68,14 +68,27 @@ export async function onRequest(context) {
   const limit = Number.isFinite(rawLimit) ? Math.min(50, Math.max(1, rawLimit)) : 24;
   const offset = Number.isFinite(rawOffset) ? Math.max(0, rawOffset) : 0;
 
-  const { books, hasMore, source } = await getRecommendedBooks(env?.VOCAB_DB, {
-    lang,
-    level,
-    category,
-    query,
-    limit,
-    offset,
-  });
+  let books;
+  let hasMore;
+  let source;
+  try {
+    ({ books, hasMore, source } = await getRecommendedBooks(env?.VOCAB_DB, {
+      lang,
+      level,
+      category,
+      query,
+      limit,
+      offset,
+    }));
+  } catch (error) {
+    console.error('[RecommendedBooks] D1 retrieval failed:', error?.message || error);
+    return jsonResponse(
+      { success: false, error: 'Recommended books temporarily unavailable' },
+      503,
+      { 'Cache-Control': 'no-cache, no-store, must-revalidate', 'Retry-After': '5' },
+      request
+    );
+  }
 
   return jsonResponse(
     {
