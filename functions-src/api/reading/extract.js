@@ -413,7 +413,11 @@ export async function onRequest(context) {
       { 'X-Cache': 'MISS', ...getRateLimitHeaders(rateCheck.remaining, rateCheck.resetAt) }
     );
   } catch (error) {
-    const status = error?.status === 415 ? 415 : 502;
-    return reply({ error: error?.message || 'Could not extract page' }, status);
+    // Use 422 instead of 502 so Cloudflare's zone on voca.study does not
+    // overwrite the JSON error (and strip CORS headers) with "error code: 502".
+    const status = error?.status === 415 ? 415 : 422;
+    const payload = { error: error?.message || 'Could not extract page' };
+    if (typeof error?.status === 'number') payload.upstreamStatus = error.status;
+    return reply(payload, status);
   }
 }

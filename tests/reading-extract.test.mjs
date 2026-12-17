@@ -142,3 +142,27 @@ test('upsertDiscoveredBook updates existing curated public-domain books without 
   assert.equal(row.author, 'Bram Stoker');
   assert.equal(row.cover_url, 'https://example.com/dracula.jpg');
 });
+
+test('POST /api/reading/extract returns 422 with CORS headers when upstream blocks with 403', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Forbidden', { status: 403 });
+  try {
+    const req = new Request('https://voca.study/api/reading/extract', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://app.voca.study',
+        'CF-Connecting-IP': '203.0.113.11',
+      },
+      body: JSON.stringify({ url: 'https://kakuyomu.jp/works/123/episodes/456' }),
+    });
+    const res = await onRequest({ request: req, env: {} });
+    assert.equal(res.status, 422);
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://app.voca.study');
+    const body = await res.json();
+    assert.equal(body.upstreamStatus, 403);
+    assert.match(body.error, /403/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
