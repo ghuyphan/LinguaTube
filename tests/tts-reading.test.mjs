@@ -201,11 +201,14 @@ test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and ret
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
             return Response.json({ id: userId, subscription_tier: 'free', diamonds: 0 });
         }
+        if (strUrl.includes('/rest/v1/reading_ai_chapter_unlocks?')) {
+            return Response.json([]);
+        }
         if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
             return Response.json({ success: true });
         }
-        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
-            return Response.json({ success: false, diamonds: 0, reason: 'insufficient_diamonds' });
+        if (strUrl.endsWith('/rpc/authorize_reading_ai_chunk')) {
+            return Response.json({ allowed: false, reason: 'INSUFFICIENT_DIAMONDS', diamonds: 0, required_diamonds: 1 });
         }
         throw new Error(`Unexpected fetch: ${url}`);
     });
@@ -248,12 +251,12 @@ test('POST /api/tts reading mode (elevenlabs) rejects anonymous with 401 and ret
     assert.equal(data.requiredDiamonds, 1);
 });
 
-test('POST /api/tts reading mode (elevenlabs) charges 1 diamond per chapter idempotently and refunds on upstream error', async t => {
+test('POST /api/tts reading mode (elevenlabs) enforces tiered pricing, bounded char cap, price check, and atomic release on error', async t => {
     const userId = '11111111-1111-4111-8111-111111111192';
     invalidateUserTokenCache(userId);
     const token = makeAuthToken(userId);
-    const chargedJobs = new Set();
-    const refundCalls = [];
+    const unlocks = new Map();
+    const releaseCalls = [];
     let turnstileChecks = 0;
     let diamonds = 10;
     let failUpstream = false;
@@ -264,29 +267,66 @@ test('POST /api/tts reading mode (elevenlabs) charges 1 diamond per chapter idem
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
             return Response.json({ id: userId, subscription_tier: 'premium', diamonds });
         }
-        if (strUrl.includes('/rest/v1/transcription_credit_operations?')) {
-            const m = /job_id=eq\.([^&]+)/.exec(strUrl);
-            const jid = m ? decodeURIComponent(m[1]) : '';
-            return Response.json(chargedJobs.has(jid) ? [{ state: 'charged' }] : []);
+        if (strUrl.includes('/rest/v1/reading_ai_chapter_unlocks?')) {
+            const m = /chapter_hash=eq\.([^&]+)/.exec(strUrl);
+            const hash = m ? decodeURIComponent(m[1]) : '';
+            const row = unlocks.get(hash);
+            return Response.json(row ? [row] : []);
         }
         if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
             turnstileChecks++;
             return Response.json({ success: true });
         }
-        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
+        if (strUrl.endsWith('/rpc/authorize_reading_ai_chunk')) {
             const reqBody = JSON.parse(init.body);
-            if (chargedJobs.has(reqBody.p_job_id)) {
-                return Response.json({ success: true, state: 'charged', diamonds });
+            const existing = unlocks.get(reqBody.p_chapter_hash);
+            if (existing) {
+                if (existing.chars_synthesized + reqBody.p_chunk_chars > existing.char_limit) {
+                    return Response.json({
+                        allowed: false,
+                        reason: 'CHAPTER_CHAR_LIMIT_EXCEEDED',
+                        char_limit: existing.char_limit,
+                        remaining_chars: existing.char_limit - existing.chars_synthesized,
+                    });
+                }
+                existing.chars_synthesized += reqBody.p_chunk_chars;
+                return Response.json({
+                    allowed: true,
+                    fresh_charge: false,
+                    charge_job_id: existing.charge_job_id,
+                    diamond_cost: 0,
+                    diamonds,
+                    char_limit: existing.char_limit,
+                    remaining_chars: existing.char_limit - existing.chars_synthesized,
+                });
             }
-            chargedJobs.add(reqBody.p_job_id);
-            diamonds -= reqBody.p_amount;
-            return Response.json({ success: true, diamonds });
+            diamonds -= reqBody.p_diamond_cost;
+            const created = {
+                charge_job_id: `tts:${reqBody.p_chapter_hash}`,
+                diamond_cost: reqBody.p_diamond_cost,
+                char_limit: reqBody.p_char_limit,
+                chars_synthesized: reqBody.p_chunk_chars,
+            };
+            unlocks.set(reqBody.p_chapter_hash, created);
+            return Response.json({
+                allowed: true,
+                fresh_charge: true,
+                charge_job_id: created.charge_job_id,
+                diamond_cost: created.diamond_cost,
+                diamonds,
+                char_limit: created.char_limit,
+                remaining_chars: created.char_limit - created.chars_synthesized,
+            });
         }
-        if (strUrl.endsWith('/rpc/refund_transcription_credits')) {
+        if (strUrl.endsWith('/rpc/release_reading_ai_chunk')) {
             const reqBody = JSON.parse(init.body);
-            refundCalls.push(reqBody);
-            diamonds += reqBody.p_amount;
-            return Response.json({ success: true, state: 'refunded' });
+            releaseCalls.push(reqBody);
+            const existing = unlocks.get(reqBody.p_chapter_hash);
+            if (existing && reqBody.p_refund_unlock) {
+                diamonds += existing.diamond_cost;
+                unlocks.delete(reqBody.p_chapter_hash);
+            }
+            return Response.json({ released: true, refunded: Boolean(reqBody.p_refund_unlock) });
         }
         if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
             if (failUpstream) {
@@ -314,23 +354,38 @@ test('POST /api/tts reading mode (elevenlabs) charges 1 diamond per chapter idem
         TURNSTILE_SECRET_KEY: 'ts-secret',
     };
 
-    // 1. First chunk of chapter verifies Turnstile and charges 1 diamond
-    const ch1Chunk1 = {
-        mode: 'reading',
-        provider: 'elevenlabs',
-        text: '猫だ',
-        lang: 'ja',
-        chapterKey: 'book1:0',
-        turnstileToken: 'valid-ts-token',
-    };
-    const res1 = await ttsHandler({
+    const post = (payload) => ttsHandler({
         request: new Request('https://voca.study/api/tts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(ch1Chunk1),
+            body: JSON.stringify(payload),
         }),
         env,
-        data: { parsedBody: ch1Chunk1 },
+        data: { parsedBody: payload },
+    });
+
+    // 0. Quote scales by chapterChars (15,000 chars -> 2 diamonds) and rejects > 48,000 chars
+    const q2 = await (await post({ mode: 'reading', provider: 'elevenlabs', quoteOnly: true, text: '猫だ', lang: 'ja', chapterKey: 'book1:long', chapterChars: 15000 })).json();
+    assert.equal(q2.diamondCost, 2);
+    assert.equal(q2.canGenerate, true);
+    assert.equal(q2.charLimit, 24000);
+
+    const qTooLong = await (await post({ mode: 'reading', provider: 'elevenlabs', quoteOnly: true, text: '猫だ', lang: 'ja', chapterKey: 'book1:huge', chapterChars: 60000 })).json();
+    assert.equal(qTooLong.canGenerate, false);
+    assert.equal(qTooLong.reason, 'CHAPTER_TOO_LONG');
+
+    // Mismatched expectedDiamondCost rejected with 409 before charging
+    const priceMismatchRes = await post({
+        mode: 'reading', provider: 'elevenlabs', text: '猫だ', lang: 'ja',
+        chapterKey: 'book1:long', chapterChars: 15000, expectedDiamondCost: 1, turnstileToken: 'valid-ts-token',
+    });
+    assert.equal(priceMismatchRes.status, 409);
+    assert.equal((await priceMismatchRes.json()).error, 'DIAMOND_PRICE_CHANGED');
+
+    // 1. First chunk of chapter verifies Turnstile and charges 1 diamond
+    const res1 = await post({
+        mode: 'reading', provider: 'elevenlabs', text: '猫だ', lang: 'ja',
+        chapterKey: 'book1:0', chapterChars: 4000, expectedDiamondCost: 1, turnstileToken: 'valid-ts-token',
     });
     assert.equal(res1.status, 200);
     const data1 = await res1.json();
@@ -340,48 +395,26 @@ test('POST /api/tts reading mode (elevenlabs) charges 1 diamond per chapter idem
     assert.equal(data1.diamondCost, 1);
 
     // 2. Second chunk of the SAME chapterKey skips Turnstile and costs 0 extra diamonds
-    const ch1Chunk2 = { mode: 'reading', provider: 'elevenlabs', text: '犬だ', lang: 'ja', chapterKey: 'book1:0' };
-    const res2 = await ttsHandler({
-        request: new Request('https://voca.study/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(ch1Chunk2),
-        }),
-        env,
-        data: { parsedBody: ch1Chunk2 },
-    });
+    const res2 = await post({ mode: 'reading', provider: 'elevenlabs', text: '犬だ', lang: 'ja', chapterKey: 'book1:0', chapterChars: 4000 });
     assert.equal(res2.status, 200);
     const data2 = await res2.json();
     assert.equal(data2.diamonds, 9);
     assert.equal(data2.diamondCost, 0);
     assert.equal(turnstileChecks, 1, 'Unlocked chapter chunks must skip Turnstile');
-    assert.equal(refundCalls.length, 0);
+    assert.equal(releaseCalls.length, 0);
 
-    // 3. Upstream failure on a fresh chapter charge triggers atomic refund_transcription_credits
+    // 3. Upstream failure on a fresh chapter charge triggers atomic release + diamond refund
     failUpstream = true;
-    const failBody = {
-        mode: 'reading',
-        provider: 'elevenlabs',
-        text: '「助けて」',
-        lang: 'ja',
-        chapterKey: 'book1:1',
-        turnstileToken: 'valid-ts-token-2',
-    };
-    const failRes = await ttsHandler({
-        request: new Request('https://voca.study/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify(failBody),
-        }),
-        env,
-        data: { parsedBody: failBody },
+    const failRes = await post({
+        mode: 'reading', provider: 'elevenlabs', text: '「助けて」', lang: 'ja',
+        chapterKey: 'book1:1', chapterChars: 3000, expectedDiamondCost: 1, turnstileToken: 'valid-ts-token-2',
     });
     assert.equal(failRes.status, 502);
     const failData = await failRes.json();
     assert.equal(failData.reason, 'missing_permissions');
-    assert.equal(refundCalls.length, 1);
-    assert.equal(refundCalls[0].p_user_id, userId);
-    assert.equal(refundCalls[0].p_amount, 1);
+    assert.equal(releaseCalls.length, 1);
+    assert.equal(releaseCalls[0].p_user_id, userId);
+    assert.equal(releaseCalls[0].p_refund_unlock, true);
     assert.equal(diamonds, 9);
 });
 
@@ -399,15 +432,15 @@ test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and
         if (strUrl.endsWith('/rpc/get_user_access_state')) {
             return Response.json({ id: userId, subscription_tier: 'pro', diamonds: 10 });
         }
-        if (strUrl.includes('/rest/v1/transcription_credit_operations?')) {
+        if (strUrl.includes('/rest/v1/reading_ai_chapter_unlocks?')) {
             return Response.json([]);
         }
         if (strUrl.includes('/challenges.cloudflare.com/turnstile/')) {
             return Response.json({ success: true });
         }
-        if (strUrl.endsWith('/rpc/consume_transcription_credits')) {
+        if (strUrl.endsWith('/rpc/authorize_reading_ai_chunk')) {
             chargeCalls++;
-            return Response.json({ success: true, diamonds: 9 });
+            return Response.json({ allowed: true, fresh_charge: true, charge_job_id: 'tts:1', diamond_cost: 1, diamonds: 9, char_limit: 12000, remaining_chars: 11999 });
         }
         if (strUrl.startsWith('https://api.elevenlabs.io/v1/text-to-speech/')) {
             elevenLabsCalls++;
@@ -453,11 +486,15 @@ test('POST /api/tts reading mode (elevenlabs) caches synthesized audio in R2 and
     assert.equal(chargeCalls, 1);
     assert.equal(elevenLabsCalls, 1);
 
-    // quoteOnly returns cached:true, diamondCost:0 without charging or Turnstile
+    // quoteOnly returns cached:true, diamondCost:0 for single-chunk cached chapter without charging or Turnstile
     const quoteBody = { ...cachedBody, quoteOnly: true };
     const quoteRes = await ttsHandler({ request: makeReq(quoteBody), env, data: { parsedBody: quoteBody } });
     assert.equal(quoteRes.status, 200);
-    assert.deepEqual(await quoteRes.json(), { cached: true, unlocked: true, diamondCost: 0 });
+    const quoteJson = await quoteRes.json();
+    assert.equal(quoteJson.cached, true);
+    assert.equal(quoteJson.unlocked, true);
+    assert.equal(quoteJson.diamondCost, 0);
+    assert.equal(quoteJson.canGenerate, true);
 
     const second = await ttsHandler({ request: makeReq(cachedBody), env, data: { parsedBody: cachedBody } });
     assert.equal(second.status, 200);

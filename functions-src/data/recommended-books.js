@@ -596,37 +596,27 @@ export async function classifyKnownReadingBook({
 }
 
 /**
- * Best-effort auto-upsert for novels extracted from known reading domains.
- * Never overwrites curated metadata; bumps popularity and fills blank author/cover.
+ * Best-effort popularity bump & blank-metadata backfill for already-curated books.
+ * Never auto-inserts unmoderated user-pasted URLs into the public catalog.
  */
 export async function upsertDiscoveredBook(db, extracted) {
   if (!db || !extracted?.sourceUrl) return false;
   const book = await classifyKnownReadingBook(extracted);
   if (!book) return false;
   try {
-    await db
+    const res = await db
       .prepare(
-        `INSERT INTO recommended_books
-           (id, title, author, language, level, category, source_label, source_url, cover_url, starter_id, popularity)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1)
-         ON CONFLICT(id) DO UPDATE SET
-           popularity = popularity + 1,
-           author = CASE WHEN author IS NULL OR author = '' THEN excluded.author ELSE author END,
-           cover_url = CASE WHEN cover_url = '' THEN excluded.cover_url ELSE cover_url END`
+        `UPDATE recommended_books
+         SET popularity = popularity + 1,
+             author = CASE WHEN author IS NULL OR author = '' THEN ? ELSE author END,
+             cover_url = CASE WHEN cover_url = '' THEN ? ELSE cover_url END
+         WHERE id = ?`
       )
-      .bind(
-        book.id,
-        book.title,
-        book.author,
-        book.language,
-        book.level,
-        book.category,
-        book.sourceLabel,
-        book.sourceUrl,
-        book.coverUrl
-      )
+      .bind(book.author, book.coverUrl, book.id)
       .run();
-    return true;
+    return typeof res?.meta?.changes === 'number'
+      ? res.meta.changes > 0
+      : Boolean(res?.success);
   } catch {
     return false;
   }

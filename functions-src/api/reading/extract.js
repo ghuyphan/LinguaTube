@@ -216,17 +216,24 @@ export function extractArticleFromHtml(html, pageUrl) {
   const coverUrl = resolveSafeUrl(rawCover, pageUrl);
 
   let nextChapterUrl = null;
-  const nextPatterns = [
-    /<link\b[^>]*rel=["']next["'][^>]*href=["']([^"']+)["']/i,
-    /<a\b[^>]*class=["'][^"']*c-pager__item--next[^"']*["'][^>]*href=["']([^"']+)["']/i,
-    /<a\b[^>]*id=["']contentMain-readNextEpisode["'][^>]*href=["']([^"']+)["']/i,
-    /<a\b[^>]*href=["']([^"']+)["'][^>]*>\s*(?:次へ|次の話|次話|Next\s*Chapter)\b/i,
+  const extractHref = (tag) => /\bhref\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1] || null;
+  const nextTagPatterns = [
+    /<link\b(?=[^>]*\brel\s*=\s*["']next["'])[^>]*>/i,
+    /<a\b(?=[^>]*\bclass\s*=\s*["'][^"']*c-pager__item--next[^"']*["'])[^>]*>/i,
+    /<a\b(?=[^>]*\bid\s*=\s*["']contentMain-readNextEpisode["'])[^>]*>/i,
+    /<a\b(?=[^>]*\brel\s*=\s*["']next["'])[^>]*>/i,
   ];
-  for (const pat of nextPatterns) {
+  for (const pat of nextTagPatterns) {
     const m = pat.exec(safeHtml);
-    if (m && m[1]) {
-      nextChapterUrl = resolveSafeUrl(m[1], pageUrl);
+    if (m) {
+      nextChapterUrl = resolveSafeUrl(extractHref(m[0]), pageUrl);
       if (nextChapterUrl) break;
+    }
+  }
+  if (!nextChapterUrl) {
+    const labelMatch = /<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>\s*(?:次へ|次の話|次話|Next\s*Chapter)\b/i.exec(safeHtml);
+    if (labelMatch?.[1]) {
+      nextChapterUrl = resolveSafeUrl(labelMatch[1], pageUrl);
     }
   }
 

@@ -59,11 +59,40 @@ const READING_EDGE_RATE_LIMIT = {
   keyPrefix: 'tts-reading-edge',
 };
 
+const READING_EL_RATE_LIMIT = {
+  max: { free: 120, pro: 400, premium: 800 },
+  windowSeconds: 3600,
+  keyPrefix: 'tts-reading-el',
+};
+
 const READING_MAX_CHARS = 600;
 const READING_TTS_CACHE_TTL_SECONDS = 30 * 24 * 3600;
-const READING_EL_DIAMOND_COST = 1;
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const READING_EL_CHARS_PER_DIAMOND = 12000;
+const READING_EL_MAX_CHAPTER_CHARS = 48000;
 const PRIVATE_NO_STORE = { 'Cache-Control': 'private, no-store' };
+
+function resolveReadingChapterPricing(chapterChars, fallbackChars) {
+  const effectiveChars =
+    Number.isInteger(chapterChars) && chapterChars > 0 ? chapterChars : fallbackChars;
+  if (effectiveChars > READING_EL_MAX_CHAPTER_CHARS) {
+    return {
+      tooLong: true,
+      effectiveChars,
+      diamondCost: 4,
+      charLimit: READING_EL_MAX_CHAPTER_CHARS,
+    };
+  }
+  const diamondCost = Math.min(
+    4,
+    Math.max(1, Math.ceil(effectiveChars / READING_EL_CHARS_PER_DIAMOND))
+  );
+  return {
+    tooLong: false,
+    effectiveChars,
+    diamondCost,
+    charLimit: diamondCost * READING_EL_CHARS_PER_DIAMOND,
+  };
+}
 const AUDIO_CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -187,6 +216,8 @@ async function handleReadingTts(context, body) {
   const rawIncludeTimings = body?.includeTimings;
   const rawOperationId = body?.operationId;
   const rawChapterKey = body?.chapterKey;
+  const rawChapterChars = body?.chapterChars;
+  const rawExpectedDiamondCost = body?.expectedDiamondCost;
   const rawTurnstileToken = body?.turnstileToken;
   const rawQuoteOnly = body?.quoteOnly;
 
@@ -199,6 +230,9 @@ async function handleReadingTts(context, body) {
     typeof provider !== 'string' ||
     (rawOperationId != null && typeof rawOperationId !== 'string') ||
     (rawChapterKey != null && (typeof rawChapterKey !== 'string' || rawChapterKey.length > 160)) ||
+    (rawChapterChars != null && (!Number.isInteger(rawChapterChars) || rawChapterChars < 1)) ||
+    (rawExpectedDiamondCost != null &&
+      (!Number.isInteger(rawExpectedDiamondCost) || rawExpectedDiamondCost < 0 || rawExpectedDiamondCost > 4)) ||
     (rawTurnstileToken != null && typeof rawTurnstileToken !== 'string') ||
     (rawQuoteOnly != null && typeof rawQuoteOnly !== 'boolean')
   ) {
@@ -309,7 +343,7 @@ async function handleReadingTts(context, body) {
     }
   }
 
-  // Provider: ElevenLabs Flash v2.5 (1 Diamond per unlocked chapter; 0 on R2 cache hit)
+  // Provider: ElevenLabs Flash v2.5 (1-4 Diamonds per bounded chapter unlock; 0 on R2 cache hit)
   const authResult = await validateAuthToken(request, env, { accessState: 'live' });
   if (authResult.response) return authResult.response;
   if (!authResult.valid) return unauthorizedResponse(authResult.error);
@@ -317,16 +351,19 @@ async function handleReadingTts(context, body) {
   const resolvedVoice = resolveElevenLabsVoiceId(voice, cleanLang);
   if (!resolvedVoice) return reply({ error: 'Unsupported ElevenLabs voice' }, 400);
 
-  // Shared R2 + Edge Cache for ElevenLabs chunks (0 Diamonds & $0 upstream cost on repeat reads)
+  const pricing = resolveReadingChapterPricing(rawChapterChars, cleanText.length);
+  const userDiamonds = Number.isFinite(authResult.user?.diamonds) ? authResult.user.diamonds : 0;
+
+  // Shared R2 + Edge Cache for ElevenLabs chunks (0 Diamonds & 0 char allowance on hit)
   const elHash = await sha256(`${resolvedVoice}|${cleanLang}|${cleanText}`);
   const elEdgeKey = `reading-tts/el/v1/${elHash}`;
   const elR2Key = `tts-cache/el/v1/${elHash}.json`;
   const r2Opts = { r2: env?.TRANSCRIPT_STORAGE, r2Key: elR2Key };
   const cachedEl = await getEdgeCacheJson(elEdgeKey, { ...r2Opts, ttlSeconds: READING_TTS_CACHE_TTL_SECONDS, context });
-  if (cachedEl && typeof cachedEl.audioBase64 === 'string' && cachedEl.audioBase64.length > 0) {
-    if (rawQuoteOnly === true) {
-      return reply({ cached: true, unlocked: true, diamondCost: 0 }, 200);
-    }
+  const hasCachedChunk = Boolean(cachedEl && typeof cachedEl.audioBase64 === 'string' && cachedEl.audioBase64.length > 0);
+  const isSingleChunkCached = hasCachedChunk && pricing.effectiveChars <= cleanText.length;
+
+  if (hasCachedChunk && rawQuoteOnly !== true) {
     const cachedVoice = cachedEl.voice || resolvedVoice;
     return reply(
       {
@@ -335,6 +372,7 @@ async function handleReadingTts(context, body) {
         engine: 'elevenlabs',
         voice: cachedVoice,
         wordTimings: rawIncludeTimings !== false ? (cachedEl.wordTimings || []) : [],
+        diamonds: userDiamonds,
         diamondCost: 0,
       },
       200,
@@ -348,46 +386,128 @@ async function handleReadingTts(context, body) {
   }
 
   const cleanChapterKey = rawChapterKey?.trim() || '';
-  let jobId;
-  if (cleanChapterKey) {
-    const chHash = await sha256(`${authResult.userId}:${resolvedVoice}:${cleanChapterKey}`);
-    jobId = `tts:ch:${chHash.slice(0, 40)}`;
-  } else {
-    const operationId = rawOperationId || crypto.randomUUID();
-    if (!UUID_REGEX.test(operationId)) {
-      return reply({ error: 'Invalid operationId (UUID required)' }, 400);
+  const chapterHash = (
+    await sha256(
+      cleanChapterKey
+        ? `${resolvedVoice}:${cleanChapterKey}`
+        : `${resolvedVoice}:${cleanLang}:${cleanText}`
+    )
+  ).slice(0, 40);
+
+  // Inspect existing bounded chapter unlock for this user + voice + chapter.
+  let existingUnlock = null;
+  try {
+    const rows = await serviceRoleRequest(
+      env,
+      `reading_ai_chapter_unlocks?user_id=eq.${encodeURIComponent(authResult.userId)}&chapter_hash=eq.${encodeURIComponent(chapterHash)}&select=char_limit,chars_synthesized,diamond_cost&limit=1`,
+      { method: 'GET', timeoutMs: 4000 }
+    );
+    if (Array.isArray(rows) && rows[0]) {
+      existingUnlock = rows[0];
     }
-    jobId = `tts:op:${operationId}`;
+  } catch {
+    existingUnlock = null;
   }
 
-  // Check whether this chapter/job is already unlocked for this user.
-  // Brand-new uncached unlocks require Turnstile verification before charging a diamond.
-  let alreadyUnlocked = false;
-  if (cleanChapterKey) {
-    try {
-      const existing = await serviceRoleRequest(
-        env,
-        `transcription_credit_operations?job_id=eq.${encodeURIComponent(jobId)}&user_id=eq.${encodeURIComponent(authResult.userId)}&select=state&limit=1`,
-        { method: 'GET', timeoutMs: 4000 }
-      );
-      alreadyUnlocked = Array.isArray(existing) && existing[0]?.state === 'charged';
-    } catch {
-      alreadyUnlocked = false;
-    }
-  }
+  const remainingUnlockedChars = existingUnlock
+    ? Math.max(0, (existingUnlock.char_limit || 0) - (existingUnlock.chars_synthesized || 0))
+    : 0;
+  const alreadyUnlocked = Boolean(existingUnlock);
 
   if (rawQuoteOnly === true) {
+    if (isSingleChunkCached) {
+      return reply(
+        {
+          cached: true,
+          unlocked: true,
+          diamondCost: 0,
+          diamonds: userDiamonds,
+          canGenerate: true,
+          reason: null,
+          charLimit: pricing.charLimit,
+          remainingChars: pricing.charLimit,
+        },
+        200
+      );
+    }
+    if (alreadyUnlocked) {
+      const hasCapacity = remainingUnlockedChars >= cleanText.length;
+      return reply(
+        {
+          cached: false,
+          unlocked: true,
+          diamondCost: 0,
+          diamonds: userDiamonds,
+          canGenerate: hasCapacity,
+          reason: hasCapacity ? null : 'CHAPTER_CHAR_LIMIT_EXCEEDED',
+          charLimit: existingUnlock.char_limit,
+          remainingChars: remainingUnlockedChars,
+        },
+        200
+      );
+    }
+    if (pricing.tooLong) {
+      return reply(
+        {
+          cached: false,
+          unlocked: false,
+          diamondCost: pricing.diamondCost,
+          diamonds: userDiamonds,
+          canGenerate: false,
+          reason: 'CHAPTER_TOO_LONG',
+          charLimit: pricing.charLimit,
+          remainingChars: 0,
+        },
+        200
+      );
+    }
+    const canAfford = userDiamonds >= pricing.diamondCost;
     return reply(
       {
         cached: false,
-        unlocked: alreadyUnlocked,
-        diamondCost: alreadyUnlocked ? 0 : READING_EL_DIAMOND_COST,
+        unlocked: false,
+        diamondCost: pricing.diamondCost,
+        diamonds: userDiamonds,
+        canGenerate: canAfford,
+        reason: canAfford ? null : 'INSUFFICIENT_DIAMONDS',
+        charLimit: pricing.charLimit,
+        remainingChars: pricing.charLimit,
       },
       200
     );
   }
 
+  // Per-user rate limit on ElevenLabs synthesis calls.
+  const elTier = getUserTier(authResult.user);
+  const elRateCheck = await consumeRateLimit(
+    null,
+    getClientIdentifier(request, authResult),
+    getTieredConfig(READING_EL_RATE_LIMIT, elTier),
+    context
+  );
+  if (!elRateCheck.allowed) return rateLimitResponse(elRateCheck.resetAt);
+
   if (!alreadyUnlocked) {
+    if (pricing.tooLong) {
+      return reply(
+        {
+          error: 'CHAPTER_TOO_LONG',
+          charLimit: pricing.charLimit,
+          diamondCost: pricing.diamondCost,
+        },
+        422
+      );
+    }
+    if (rawExpectedDiamondCost != null && rawExpectedDiamondCost !== pricing.diamondCost) {
+      return reply(
+        {
+          error: 'DIAMOND_PRICE_CHANGED',
+          diamondCost: pricing.diamondCost,
+          diamonds: userDiamonds,
+        },
+        409
+      );
+    }
     const clientIP = request.headers.get('cf-connecting-ip') || '';
     const captchaCheck = await verifyTurnstileToken(
       rawTurnstileToken,
@@ -403,33 +523,45 @@ async function handleReadingTts(context, body) {
     }
   }
 
-  let charge;
+  let authz;
   try {
-    charge = await serviceRoleRequest(env, 'rpc/consume_transcription_credits', {
+    authz = await serviceRoleRequest(env, 'rpc/authorize_reading_ai_chunk', {
       method: 'POST',
       body: {
-        p_job_id: jobId,
         p_user_id: authResult.userId,
-        p_amount: READING_EL_DIAMOND_COST,
+        p_chapter_hash: chapterHash,
+        p_diamond_cost: pricing.diamondCost,
+        p_char_limit: pricing.charLimit,
+        p_chunk_chars: cleanText.length,
       },
       timeoutMs: 5000,
     });
   } catch (error) {
-    console.error('[TTS Diamonds] consume_transcription_credits failed:', error?.message || error);
+    console.error('[TTS Diamonds] authorize_reading_ai_chunk failed:', error?.message || error);
     return reply({ error: 'Diamond service unavailable' }, 503);
   }
 
-  if (!charge?.success) {
+  if (!authz?.allowed) {
+    if (authz?.reason === 'CHAPTER_CHAR_LIMIT_EXCEEDED') {
+      return reply(
+        {
+          error: 'CHAPTER_CHAR_LIMIT_EXCEEDED',
+          charLimit: authz.char_limit ?? pricing.charLimit,
+          remainingChars: authz.remaining_chars ?? 0,
+        },
+        422
+      );
+    }
     return reply(
       {
         error: 'INSUFFICIENT_DIAMONDS',
-        diamonds: Number.isFinite(charge?.diamonds) ? charge.diamonds : 0,
-        requiredDiamonds: READING_EL_DIAMOND_COST,
+        diamonds: Number.isFinite(authz?.diamonds) ? authz.diamonds : 0,
+        requiredDiamonds: authz?.required_diamonds ?? pricing.diamondCost,
       },
       402
     );
   }
-  const wasFreshCharge = charge.state !== 'charged';
+  const wasFreshCharge = authz.fresh_charge === true;
 
   try {
     const result = await new ElevenLabsProvider(elevenLabsApiKey).synthesizeSpeech(cleanText, {
@@ -454,31 +586,34 @@ async function handleReadingTts(context, body) {
         engine: 'elevenlabs',
         voice: result.voice,
         wordTimings: result.wordTimings,
-        diamonds: charge.diamonds,
-        diamondCost: wasFreshCharge ? READING_EL_DIAMOND_COST : 0,
+        diamonds: authz.diamonds,
+        diamondCost: wasFreshCharge ? (authz.diamond_cost ?? pricing.diamondCost) : 0,
+        charLimit: authz.char_limit,
+        remainingChars: authz.remaining_chars,
       },
       200,
       {
         'X-TTS-Engine': 'ElevenLabs-Flash',
         'X-TTS-Voice': result.voice,
         'X-Cache': 'MISS',
+        ...getRateLimitHeaders(elRateCheck.remaining, elRateCheck.resetAt),
       }
     );
   } catch (error) {
     console.warn('[ElevenLabs TTS] Synthesis failed:', error?.message || error);
-    if (wasFreshCharge) {
-      await serviceRoleRequest(env, 'rpc/refund_transcription_credits', {
-        method: 'POST',
-        body: {
-          p_job_id: jobId,
-          p_user_id: authResult.userId,
-          p_amount: READING_EL_DIAMOND_COST,
-        },
-        timeoutMs: 5000,
-      }).catch((refundError) => {
-        console.error('[TTS Diamonds] refund_transcription_credits failed:', refundError?.message || refundError);
-      });
-    }
+    await serviceRoleRequest(env, 'rpc/release_reading_ai_chunk', {
+      method: 'POST',
+      body: {
+        p_user_id: authResult.userId,
+        p_chapter_hash: chapterHash,
+        p_charge_job_id: authz.charge_job_id,
+        p_chunk_chars: cleanText.length,
+        p_refund_unlock: wasFreshCharge,
+      },
+      timeoutMs: 5000,
+    }).catch((refundError) => {
+      console.error('[TTS Diamonds] release_reading_ai_chunk failed:', refundError?.message || refundError);
+    });
     return reply(
       {
         error: 'ElevenLabs TTS synthesis failed',

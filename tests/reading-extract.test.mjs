@@ -36,7 +36,7 @@ test('extractArticleFromHtml strips <rt>/<rp> furigana, extracts Syosetsu prose 
           <p><ruby>魔法使い<rp>(</rp><rt>まほうつかい</rt><rp>)</rp></ruby>は静かに旅を続けた。</p>
           <p>「おはようございます」と彼女は微笑んだ。これは十分に長い本文のテスト文章です。物語はここから始まります。</p>
         </div>
-        <a class="c-pager__item--next" href="/n9636x/2/">次へ</a>
+        <a href="/n9636x/2/" class="c-pager__item c-pager__item--next">次へ</a>
       </body>
     </html>
   `;
@@ -82,26 +82,31 @@ test('classifyKnownReadingBook normalizes known reading domains and ignores unkn
   assert.equal(unknown, null);
 });
 
-test('upsertDiscoveredBook inserts new book and bumps popularity without overwriting curated metadata', async () => {
-  const rows = new Map();
+test('upsertDiscoveredBook updates existing curated books without inserting unmoderated URLs', async () => {
+  const rows = new Map([
+    [
+      'syosetu_n9669bk',
+      {
+        id: 'syosetu_n9669bk',
+        title: '無職転生',
+        author: '理不尽な孫の手',
+        cover_url: '',
+        popularity: 10,
+      },
+    ],
+  ]);
   const mockDb = {
     prepare() {
       return {
-        bind(id, title, author, language, level, category, sourceLabel, sourceUrl, coverUrl) {
+        bind(author, coverUrl, id) {
           return {
             async run() {
               const existing = rows.get(id);
-              if (existing) {
-                existing.popularity += 1;
-                if (!existing.author && author) existing.author = author;
-                if (!existing.cover_url && coverUrl) existing.cover_url = coverUrl;
-              } else {
-                rows.set(id, {
-                  id, title, author, language, level, category,
-                  source_label: sourceLabel, source_url: sourceUrl, cover_url: coverUrl, popularity: 1,
-                });
-              }
-              return { success: true };
+              if (!existing) return { success: true, meta: { changes: 0 } };
+              existing.popularity += 1;
+              if (!existing.author && author) existing.author = author;
+              if (!existing.cover_url && coverUrl) existing.cover_url = coverUrl;
+              return { success: true, meta: { changes: 1 } };
             },
           };
         },
@@ -109,25 +114,27 @@ test('upsertDiscoveredBook inserts new book and bumps popularity without overwri
     },
   };
 
+  // Unknown URL must not be inserted into public catalog
   assert.equal(await upsertDiscoveredBook(mockDb, {
     sourceUrl: 'https://kakuyomu.jp/works/16817330667519070884/episodes/123',
     title: '第1話',
-    bookTitle: '異世界テスト小説',
+    bookTitle: '未承認小説',
     author: '作者A',
     coverUrl: '',
-  }), true);
-  assert.equal(rows.get('kakuyomu_16817330667519070884').popularity, 1);
+  }), false);
+  assert.equal(rows.has('kakuyomu_16817330667519070884'), false);
 
+  // Curated book gets popularity bump + blank cover backfill without overwriting title/author
   assert.equal(await upsertDiscoveredBook(mockDb, {
-    sourceUrl: 'https://kakuyomu.jp/works/16817330667519070884/episodes/456',
+    sourceUrl: 'https://ncode.syosetu.com/n9669bk/2/',
     title: '第2話',
     bookTitle: '別のタイトル',
     author: '別の作者',
     coverUrl: 'https://example.com/cover.jpg',
   }), true);
-  const row = rows.get('kakuyomu_16817330667519070884');
-  assert.equal(row.popularity, 2);
-  assert.equal(row.title, '異世界テスト小説');
-  assert.equal(row.author, '作者A');
+  const row = rows.get('syosetu_n9669bk');
+  assert.equal(row.popularity, 11);
+  assert.equal(row.title, '無職転生');
+  assert.equal(row.author, '理不尽な孫の手');
   assert.equal(row.cover_url, 'https://example.com/cover.jpg');
 });
